@@ -5,8 +5,6 @@ import styles from "./Testimonials.module.css";
 
 type Review = { initials: string; name: string; text: string };
 
-const REVIEWS: Review[] = [...TESTIMONIALS_ROW1, ...TESTIMONIALS_ROW2].slice(0, 6);
-
 function Stars() {
   return (
     <svg className={styles.stars} viewBox="0 0 104 18" role="img" aria-label="5 out of 5 stars">
@@ -21,6 +19,42 @@ function Stars() {
   );
 }
 
+function Card({ review }: { review: Review }) {
+  return (
+    <figure className={`card ${styles.card}`}>
+      <Stars />
+      <blockquote className={styles.text}>{review.text}</blockquote>
+      <figcaption className={styles.author}>
+        <span className="avatar" aria-hidden="true">{review.initials}</span>
+        <span className={styles.name}>{review.name}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/**
+ * One auto-scrolling row. The list is rendered twice and the track slides by
+ * exactly one copy, so the loop is seamless; the second copy is hidden from
+ * assistive tech so each review is announced once.
+ */
+function Row({ reviews, reverse = false }: { reviews: Review[]; reverse?: boolean }) {
+  return (
+    <div className={styles.marquee}>
+      <div className={`${styles.track} ${reverse ? styles.reverse : ""}`}>
+        {[0, 1].map((copy) => (
+          <ul key={copy} className={styles.group} aria-hidden={copy === 1 ? true : undefined}>
+            {reviews.map((review) => (
+              <li key={review.name}>
+                <Card review={review} />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Testimonials() {
   return (
     <section id="testimonials" className={styles.section}>
@@ -30,19 +64,10 @@ export default function Testimonials() {
         subtitle="See how Prepmate has transformed users' performance and experience."
       />
 
-      {/* CSS columns give a masonry layout so reviews of any length fit. */}
-      <ul className={styles.grid}>
-        {REVIEWS.map((review) => (
-          <li key={review.name} className={`card ${styles.card}`}>
-            <Stars />
-            <blockquote className={styles.text}>{review.text}</blockquote>
-            <div className={styles.author}>
-              <span className="avatar" aria-hidden="true">{review.initials}</span>
-              <span className={styles.name}>{review.name}</span>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <div className={styles.rows}>
+        <Row reviews={TESTIMONIALS_ROW1} />
+        <Row reviews={TESTIMONIALS_ROW2} reverse />
+      </div>
 
       <DownloadButton />
     </section>
