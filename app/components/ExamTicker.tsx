@@ -3,28 +3,25 @@ import { TICKER_LOGOS } from "../data";
 import styles from "./ExamTicker.module.css";
 
 export default function ExamTicker() {
-  // duplicate logos for seamless marquee
-  const logos = [...TICKER_LOGOS, ...TICKER_LOGOS, ...TICKER_LOGOS];
-
   return (
-    <div className={styles.wrap}>
-      <h2 className={styles.heading}>20+ Exams Supported.</h2>
+    <div className={`container ${styles.wrap}`}>
+      <p className={styles.heading}>20+ exams supported</p>
+      <span className={styles.rule} aria-hidden="true" />
 
-      <div className={styles.marquee}>
-        <ul className={styles.track}>
-          {logos.map((logo, i) => (
-            <li key={i} className={styles.logo}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={logo} alt="Exam logo" />
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul className={styles.logos}>
+        {TICKER_LOGOS.map((logo) => (
+          <li key={logo} className={styles.logo}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={logo} alt="" width={44} height={42} />
+          </li>
+        ))}
+      </ul>
 
-      <Link className={styles.seeAll} href="/exams">
-        <span>See all Exams</span>
-        <svg width="14" height="14" viewBox="0 0 256 256" fill="var(--primary)">
-          <path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z" />
+      <Link className="btn btn-ghost" href="/exams">
+        See all exams
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m13 6 6 6-6 6" />
         </svg>
       </Link>
     </div>

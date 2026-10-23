@@ -61,15 +61,53 @@ export default function Home() {
         <ExamTicker />
       </section>
 
-      <div className={styles.body}>
-        <Proof />
-        <Features />
-        <CBTForSchools />
-        <HowToUse />
-        <Testimonials />
-        <ExploreScreens />
-        <FAQ />
-        <CTA />
+      {/* Each band is full width; content sits in the shared container. */}
+      <div className="section">
+        <div className="container">
+          <Proof />
+        </div>
+      </div>
+
+      <div className={`section ${styles.tight}`}>
+        <div className="container">
+          <Features />
+        </div>
+      </div>
+
+      <div className="section section-muted">
+        <div className="container">
+          <CBTForSchools />
+        </div>
+      </div>
+
+      <div className="section">
+        <div className="container">
+          <HowToUse />
+        </div>
+      </div>
+
+      <div className="section section-muted">
+        <div className="container">
+          <Testimonials />
+        </div>
+      </div>
+
+      <div className="section">
+        <div className="container">
+          <ExploreScreens />
+        </div>
+      </div>
+
+      <div className={`section ${styles.tight}`}>
+        <div className="container">
+          <FAQ />
+        </div>
+      </div>
+
+      <div className={styles.ctaBand}>
+        <div className="container">
+          <CTA />
+        </div>
       </div>
 
       <Footer />

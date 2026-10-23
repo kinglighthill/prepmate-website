@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { FAQS, IMG } from "../data";
+import { FAQS } from "../data";
+import SectionHeader from "./SectionHeader";
 import styles from "./FAQ.module.css";
 
 export default function FAQ() {
@@ -9,38 +10,41 @@ export default function FAQ() {
 
   return (
     <section id="faq" className={styles.section}>
-      <div className={styles.head}>
-        <div className={styles.tag}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={IMG.faqTagIcon} alt="" />
-          <span>FAQ&apos;s</span>
-        </div>
-        <h2 className="h2">Frequently Asked Questions</h2>
+      <div className={styles.intro}>
+        <SectionHeader tag="FAQ" title="Frequently asked questions" align="start" />
+        <p className="body-md">
+          Still need help? Email <a href="mailto:info@veracone.com">info@veracone.com</a> or call{" "}
+          <a href="tel:+2348107993604">+234 810 799 3604</a>.
+        </p>
       </div>
 
       <div className={styles.list}>
         {FAQS.map((faq, i) => {
           const isOpen = open === i;
           return (
-            <div
-              key={i}
-              className={styles.item}
-              onClick={() => setOpen(isOpen ? null : i)}
-            >
-              <div className={styles.question}>
-                <p className={styles.qText}>{faq.q}</p>
-                <div className={styles.icon}>
-                  <span className={`${styles.bar} ${styles.barH}`} />
-                  <span
-                    className={`${styles.bar} ${styles.barV} ${
-                      isOpen ? styles.barVOpen : ""
-                    }`}
-                  />
-                </div>
-              </div>
+            <div key={faq.q} className={`${styles.item} ${isOpen ? styles.open : ""}`}>
+              <h3 className={styles.heading}>
+                <button
+                  type="button"
+                  className={styles.question}
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${i}`}
+                  id={`faq-question-${i}`}
+                  onClick={() => setOpen(isOpen ? null : i)}
+                >
+                  {faq.q}
+                  <span className={styles.icon} aria-hidden="true">
+                    <span className={styles.barH} />
+                    <span className={styles.barV} />
+                  </span>
+                </button>
+              </h3>
               <div
+                id={`faq-answer-${i}`}
+                role="region"
+                aria-labelledby={`faq-question-${i}`}
                 className={styles.answerWrap}
-                style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
+                inert={!isOpen}
               >
                 <div className={styles.answerInner}>
                   <p className={styles.answer}>{faq.a}</p>

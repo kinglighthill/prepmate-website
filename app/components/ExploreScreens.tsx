@@ -77,7 +77,6 @@ export default function ExploreScreens({
       {variant === "section" && (
         <SectionHeader
           tag="User interface"
-          tagIcon={IMG.interfaceTagIcon}
           title="Explore Screens"
           subtitle="Checkout our App's beautiful user interface and user experience in pictures"
         />

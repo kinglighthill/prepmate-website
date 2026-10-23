@@ -3,33 +3,18 @@
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  width: 100%;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
 }
 
-.tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: var(--gray-100);
-  border: 1px solid var(--border-light);
-  border-radius: 100px;
-  padding: 8px 12px;
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 16px;
-  color: var(--ink-600);
+.start {
+  align-items: flex-start;
+  text-align: left;
+  margin: 0;
 }
 
-.tag img {
-  width: 20px;
-  height: 20px;
-}
-
-.text {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  width: 100%;
-  max-width: 794px;
+.start :global(.h2),
+.start :global(.body-lg) {
+  text-align: left;
 }

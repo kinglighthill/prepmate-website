@@ -1,90 +1,53 @@
 .wrap {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 30px;
-  width: 100%;
-  max-width: 826px;
-  margin: 0 auto;
-  padding: 0 24px;
+  justify-content: center;
+  gap: var(--space-4) var(--space-8);
+  padding-block: var(--space-12);
 }
 
 .heading {
-  font-family: var(--font-sans);
-  font-weight: 500;
+  font-family: var(--font-heading);
+  font-weight: 700;
   font-size: 18px;
-  line-height: 150%;
-  text-align: center;
-  color: var(--ink-800);
+  color: var(--ink-strong);
 }
 
-.marquee {
-  width: 100%;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    rgba(0, 0, 0, 0) 0%,
-    #000 12.5%,
-    #000 87.5%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    rgba(0, 0, 0, 0) 0%,
-    #000 12.5%,
-    #000 87.5%,
-    rgba(0, 0, 0, 0) 100%
-  );
+.rule {
+  width: 1px;
+  height: 28px;
+  background: var(--line-strong);
 }
 
-.track {
+.logos {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 80px;
-  width: max-content;
-  animation: scroll 58s linear infinite;
-}
-
-.logo {
-  flex-shrink: 0;
-  width: 44px;
-  height: 42px;
-  filter: grayscale(1);
-  opacity: 0.85;
-  transition: filter 0.3s ease, opacity 0.3s ease;
+  justify-content: center;
+  gap: var(--space-6);
 }
 
 .logo img {
-  width: 100%;
-  height: 100%;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.75;
+  transition: filter 0.2s ease, opacity 0.2s ease;
 }
 
-.logo:hover {
-  filter: grayscale(0);
+.logo:hover img {
+  filter: none;
   opacity: 1;
 }
 
-@keyframes scroll {
-  from {
-    transform: translateX(0);
+@media (max-width: 640px) {
+  .rule {
+    display: none;
   }
-  to {
-    transform: translateX(calc(-100% / 3));
+  .heading {
+    width: 100%;
+    text-align: center;
   }
-}
-
-.seeAll {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 16px;
-  color: var(--primary);
-}
-
-.seeAll svg {
-  width: 14px;
-  height: 14px;
 }

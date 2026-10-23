@@ -1,24 +1,26 @@
 import { IMG } from "../data";
 import styles from "./PhoneCard.module.css";
 
+/** A framed phone screenshot on a tinted panel, optionally headed by a step and title. */
 export default function PhoneCard({
+  eyebrow,
   title,
   screen,
+  alt = "App screen",
+  size = "md",
 }: {
+  eyebrow?: string;
   title?: string;
   screen: string;
+  alt?: string;
+  size?: "md" | "lg";
 }) {
   return (
-    <div className={styles.card}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img loading="lazy" decoding="async" className={styles.cardBg} src={IMG.cardBg} alt="" />
-      <div className={styles.gradient} />
-
+    <div className={`${styles.card} ${size === "lg" ? styles.lg : ""}`}>
       {title && (
         <div className={styles.textBox}>
-          <h3 className="h3" style={{ textAlign: "center" }}>
-            {title}
-          </h3>
+          {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
+          <h3 className="h3">{title}</h3>
         </div>
       )}
 
@@ -28,7 +30,7 @@ export default function PhoneCard({
           <img loading="lazy" decoding="async" className={styles.frame} src={IMG.phoneFrame} alt="" />
           <div className={styles.uiImage}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img loading="lazy" decoding="async" src={screen} alt="App screen" />
+            <img loading="lazy" decoding="async" src={screen} alt={alt} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img loading="lazy" decoding="async" className={styles.camera} src={IMG.phoneCamera} alt="" />
           </div>
