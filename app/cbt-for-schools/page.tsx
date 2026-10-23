@@ -136,7 +136,7 @@ export default function CBTForSchoolsPage() {
       />
       <Navbar />
 
-      <section className={styles.hero}>
+      <section className="page-hero">
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
             <span className="tag">CBT for Schools</span>

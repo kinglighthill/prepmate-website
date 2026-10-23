@@ -45,7 +45,7 @@ export default function ExamsPage() {
       />
       <Navbar />
 
-      <section className={styles.hero}>
+      <section className="page-hero">
         <div className={`container ${styles.head}`}>
           <span className="tag">Exams</span>
           <h1 className="h1">Prepare for your next Exam with Prepmate</h1>
@@ -83,7 +83,7 @@ export default function ExamsPage() {
                 <Link
                   href={exam.href}
                   className="btn btn-secondary"
-                  aria-label={`View ${exam.name} details`}
+                  aria-label={`View details for ${exam.name}`}
                 >
                   View details
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

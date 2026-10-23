@@ -6,14 +6,6 @@
   overflow-x: hidden;
 }
 
-/* ----- Hero: tinted panel like the homepage ----- */
-.hero {
-  width: 100%;
-  padding: 160px 0 var(--space-16);
-  background: var(--surface-tint);
-  border-radius: 0 0 40px 40px;
-}
-
 .head {
   display: flex;
   flex-direction: column;
@@ -115,11 +107,6 @@
 }
 
 @media (max-width: 809px) {
-  .hero {
-    padding-top: 116px;
-    padding-bottom: var(--space-12);
-    border-radius: 0 0 28px 28px;
-  }
   .browseGrid {
     grid-template-columns: 1fr;
   }

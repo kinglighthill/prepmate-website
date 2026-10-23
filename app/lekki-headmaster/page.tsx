@@ -66,7 +66,7 @@ export default function LekkiHeadmasterPage() {
       />
       <Navbar />
 
-      <section className={styles.hero}>
+      <section className="page-hero">
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
             <div className={styles.heroTitleRow}>

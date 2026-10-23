@@ -21,7 +21,7 @@ export default function LegalPage({
     <main className={styles.main}>
       <Navbar />
 
-      <header className={styles.head}>
+      <header className={`page-hero ${styles.head}`}>
         <div className={`container ${styles.headInner}`}>
           <span className="tag">{tag}</span>
           <h1 className={`h1 ${styles.title}`}>{title}</h1>

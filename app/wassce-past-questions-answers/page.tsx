@@ -114,7 +114,7 @@ export default function WasscePastQuestionsAnswersPage() {
       />
       <Navbar />
 
-      <section className={styles.hero}>
+      <section className={`page-hero ${styles.hero}`}>
         <div className={styles.heroCopy}>
           <span className="tag">WASSCE</span>
 

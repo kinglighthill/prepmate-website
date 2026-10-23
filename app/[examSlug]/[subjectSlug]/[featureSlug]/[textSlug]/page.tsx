@@ -141,7 +141,7 @@ export default async function LiteratureTextPage({
       <Navbar />
 
       <article className={styles.article}>
-        <header className={styles.hero}>
+        <header className={`page-hero ${styles.hero}`}>
           <div className={styles.heroInner}>
             <nav className={styles.crumbs} aria-label="Breadcrumb">
               <Link href="/">Home</Link>

@@ -18,7 +18,7 @@ const PLATFORMS = [
 
 export default function Hero() {
   return (
-    <section id="hero" className={styles.hero}>
+    <section id="hero" className={`page-hero ${styles.hero}`}>
       <div className={styles.content}>
         <ul className={styles.badges} aria-label="Supported exams include">
           {EXAM_BADGES.map((badge) => (

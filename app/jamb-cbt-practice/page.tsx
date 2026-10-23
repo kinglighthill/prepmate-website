@@ -61,7 +61,7 @@ export default function JambCbtPracticePage() {
       />
       <Navbar />
 
-      <section className={styles.hero}>
+      <section className={`page-hero ${styles.hero}`}>
         <div className={styles.heroCopy}>
           <span className="tag">UTME 2027</span>
 
