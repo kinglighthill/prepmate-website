@@ -204,12 +204,21 @@ export const DOWNLOAD_LINKS = {
   mac: "https://apps.apple.com/ng/app/prepmate-jamb-cbt-waec-prep/id6742456994",
 };
 
+// The four platforms Prepmate ships on
+export type Platform = "android" | "ios" | "windows" | "macos";
+
 // App store / direct download links, as shown in the download grids
-export const STORES = [
-  { icon: IMG.storeGooglePlay, small: "Get It On", big: "Google Play", href: DOWNLOAD_LINKS.googlePlay },
-  { icon: IMG.storeAppStore, small: "Download on the", big: "App Store", href: DOWNLOAD_LINKS.appStore },
-  { icon: IMG.storeWindows, small: "Download for", big: "Windows PC", href: DOWNLOAD_LINKS.windows },
-  { icon: IMG.storeMac, small: "Download for", big: "Mac OS", href: DOWNLOAD_LINKS.mac },
+export const STORES: {
+  platform: Platform;
+  icon: string;
+  small: string;
+  big: string;
+  href: string;
+}[] = [
+  { platform: "android", icon: IMG.storeGooglePlay, small: "Get It On", big: "Google Play", href: DOWNLOAD_LINKS.googlePlay },
+  { platform: "ios", icon: IMG.storeAppStore, small: "Download on the", big: "App Store", href: DOWNLOAD_LINKS.appStore },
+  { platform: "windows", icon: IMG.storeWindows, small: "Download for", big: "Windows PC", href: DOWNLOAD_LINKS.windows },
+  { platform: "macos", icon: IMG.storeMac, small: "Download for", big: "Mac OS", href: DOWNLOAD_LINKS.mac },
 ];
 
 // OS keys returned by the useOS() hook
@@ -224,4 +233,15 @@ export const OS_DOWNLOAD: Record<OS, { label: string; href: string }> = {
   macos: { label: "Download for macOS", href: DOWNLOAD_LINKS.mac },
   linux: { label: "Download for Linux", href: DOWNLOAD_LINKS.windows },
   unknown: { label: "Download for Android", href: DOWNLOAD_LINKS.googlePlay },
+};
+
+// Which platform the OS-aware primary button downloads for each OS
+// (Linux gets the Windows build; unknown falls back to Android, as above).
+export const OS_PLATFORM: Record<OS, Platform> = {
+  windows: "windows",
+  linux: "windows",
+  android: "android",
+  unknown: "android",
+  ios: "ios",
+  macos: "macos",
 };

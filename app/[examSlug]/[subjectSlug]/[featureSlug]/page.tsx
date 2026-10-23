@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
 import DownloadButton from "../../../components/DownloadButton";
+import HeroDownload from "../../../components/HeroDownload";
 import JsonLd from "../../../components/JsonLd";
 import { allPages, buildView, getPage, novelQuestionLabel } from "../../../pseo";
 import { breadcrumbJsonLd, faqJsonLd, makeMetadata } from "../../../seo";
@@ -113,7 +114,7 @@ export default async function PseoLeafPage({
             </span>
             <h1 className="h1">{view.h1}</h1>
             <p className={`body-lg ${styles.lead}`}>{view.description}</p>
-            <DownloadButton size="lg" />
+            <HeroDownload />
           </div>
         </header>
 

@@ -4,6 +4,7 @@ import Footer from "../components/Footer";
 import ExploreScreens from "../components/ExploreScreens";
 import Testimonials from "../components/Testimonials";
 import DownloadButton from "../components/DownloadButton";
+import HeroDownload from "../components/HeroDownload";
 import FeaturesSection from "../components/FeaturesSection";
 import { PlatformLinks } from "../components/StoreGrid";
 import SubjectLinks from "../components/SubjectLinks";
@@ -128,7 +129,7 @@ export default function WasscePastQuestionsAnswersPage() {
           </p>
 
           <div className={styles.heroActions}>
-            <DownloadButton size="lg" />
+            <HeroDownload />
             <PlatformLinks />
           </div>
         </div>

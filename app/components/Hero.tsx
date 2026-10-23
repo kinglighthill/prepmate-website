@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { DOWNLOAD_LINKS, IMG } from "../data";
-import DownloadButton from "./DownloadButton";
+import HeroDownload from "./HeroDownload";
 import HeroDevices from "./HeroDevices";
 import styles from "./Hero.module.css";
 
@@ -35,7 +35,7 @@ export default function Hero() {
         </p>
 
         <div className={styles.actions}>
-          <DownloadButton size="lg" />
+          <HeroDownload />
 
           <div className={styles.platforms}>
             <span>Available on</span>

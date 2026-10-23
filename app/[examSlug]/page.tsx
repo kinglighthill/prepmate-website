@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import DownloadButton from "../components/DownloadButton";
+import HeroDownload from "../components/HeroDownload";
 import JsonLd from "../components/JsonLd";
 import {
   allExamSlugs,
@@ -93,7 +93,7 @@ export default async function ExamHubPage({
             notes, review the syllabus, practise past questions ({exam.practiceQuestionFormat.toLowerCase()}) and,
             where available, prescribed novels.
           </p>
-          <DownloadButton size="lg" />
+          <HeroDownload />
         </div>
       </header>
 

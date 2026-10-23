@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
-import DownloadButton from "../../components/DownloadButton";
+import HeroDownload from "../../components/HeroDownload";
 import JsonLd from "../../components/JsonLd";
 import {
   allExamSubjectPairs,
@@ -110,7 +110,7 @@ export default async function SubjectHubPage({
             want to study below, then continue in the app for the full content
             and practice.
           </p>
-          <DownloadButton size="lg" />
+          <HeroDownload />
         </div>
       </header>
 

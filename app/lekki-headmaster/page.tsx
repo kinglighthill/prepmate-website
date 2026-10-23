@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import Testimonials from "../components/Testimonials";
 import StoreGrid from "../components/StoreGrid";
 import OSIcon from "../components/OSIcon";
+import OtherPlatforms from "../components/OtherPlatforms";
 import JsonLd from "../components/JsonLd";
 import { DOWNLOAD_LINKS, IMG } from "../data";
 import {
@@ -82,15 +83,18 @@ export default function LekkiHeadmasterPage() {
               200 Likely Questions, Answers and References
             </p>
 
-            <a
-              className="btn btn-primary btn-lg"
-              href={DOWNLOAD_LINKS.mac}
-              target="_blank"
-              rel="noopener"
-            >
-              <OSIcon os="macos" size={18} />
-              Download for Mac
-            </a>
+            <div className={styles.heroActions}>
+              <a
+                className="btn btn-primary btn-lg"
+                href={DOWNLOAD_LINKS.mac}
+                target="_blank"
+                rel="noopener"
+              >
+                <OSIcon os="macos" size={18} />
+                Download for Mac
+              </a>
+              <OtherPlatforms current="macos" />
+            </div>
 
             <div className={styles.availableRow}>
               <span>App Available For</span>
