@@ -1,51 +1,143 @@
+/* =====================================================================
+   Prepmate design system
+   Fonts are loaded in layout.tsx via next/font and exposed as
+   --font-display (Plus Jakarta Sans) and --font-body (Inter).
+   ===================================================================== */
 
 :root {
-  /* Brand colors from original Framer tokens */
-  --white: #ffffff;
-  --primary: #6466f2;
-  --primary-purple: #923cf6;
-  --primary-hover: #8789ff;
+  /* ----- Brand ----- */
+  --brand-50: #f4f4ff;
+  --brand-100: #eeeeff;
+  --brand-200: #dcdcfd;
+  --brand-300: #bcbdfa;
+  --brand-400: #8f90f3;
+  --brand-500: #6466f2;
+  --brand-600: #5354e8;
+  --brand-700: #4b4ce0;
+  --brand-800: #3a3bc2;
+  --brand-900: #2b2c8f;
 
-  --border-light: #dde5ed;
-  --border-soft: #e4ebf0;
-  --gray-50: #f8fafc;
-  --gray-100: #f4f7f9;
-  --gray-150: #f1f4f8;
-  --gray-200: #eef1f6;
-  --gray-250: #e3e3e3;
+  /* ----- Neutrals (ink = text, line = borders) ----- */
+  --ink-strong: #0b1020;
+  --ink: #2a3045;
+  --ink-muted: #4a5268;
+  --ink-subtle: #5b6378;
+  --ink-on-brand: #ffffff;
 
-  --ink-900: #0c0c0c;
-  --ink-800: #1c1c1c;
-  --ink-700: #262626;
-  --ink-600: #333333;
-  --ink-500: #4c4c4c;
-  --ink-400: #666666;
-  --ink-350: #797b85;
+  --line: #ecedf5;
+  --line-strong: #e6e8f0;
+  --line-faint: #f0f1f6;
 
-  --dark-card: #28282c;
+  --bg: #ffffff;
+  --surface: #f7f8fc;
+  --surface-tint: var(--brand-50);
+  --surface-inverse: #0b1020;
 
-  --radius-lg: 50px;
-  --radius-card: 20px;
-  --max-width: 1200px;
+  --star: #f5a524;
+
+  /* ----- Semantic ----- */
+  --accent: var(--brand-600);
+  --accent-hover: var(--brand-800);
+  --accent-soft: var(--brand-100);
+  --accent-text: var(--brand-700);
+  --focus-ring: 0 0 0 3px var(--bg), 0 0 0 5px var(--brand-500);
+
+  /* ----- Type ----- */
+  --font-sans: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-display), var(--font-body), system-ui, sans-serif;
+
+  --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4rem); /* 40 → 64 */
+  --text-h2: clamp(1.875rem, 1.45rem + 1.7vw, 2.75rem); /* 30 → 44 */
+  --text-h3: clamp(1.1875rem, 1.13rem + 0.25vw, 1.3125rem); /* 19 → 21 */
+  --text-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); /* 17 → 19 */
+  --text-md: 1rem;
+  --text-sm: 0.9375rem;
+  --text-xs: 0.8125rem;
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.3;
+  --leading-body: 1.6;
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.03em;
+
+  /* ----- Space, radius, shadow ----- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-section: clamp(64px, 6vw + 40px, 112px);
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --radius-3xl: 36px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(11, 16, 32, 0.04), 0 8px 24px rgba(11, 16, 32, 0.05);
+  --shadow-md: 0 24px 60px rgba(11, 16, 32, 0.14);
+  --shadow-brand: 0 8px 20px rgba(75, 76, 224, 0.28);
+
+  --max-width: 1168px; /* 1120 content + 2 × 24 gutter */
+  --gutter: 24px;
+
+  /* ----- Legacy aliases -----
+     Older component styles still use these names. They now resolve to the
+     tokens above, so every page picks up the new palette. Remove each one
+     once its last component is restyled. */
+  --white: var(--bg);
+  --primary: var(--accent);
+  --primary-hover: var(--accent-hover);
+  --primary-purple: var(--brand-700);
+  --border-light: var(--line);
+  --border-soft: var(--line);
+  --gray-50: var(--surface);
+  --gray-100: var(--surface);
+  --gray-150: var(--surface);
+  --gray-200: var(--line-faint);
+  --gray-250: var(--line-strong);
+  --ink-900: var(--ink-strong);
+  --ink-800: var(--ink-strong);
+  --ink-700: var(--ink);
+  --ink-600: var(--ink);
+  --ink-500: var(--ink-muted);
+  --ink-400: var(--ink-muted);
+  --ink-350: var(--ink-subtle);
+  --dark-card: var(--surface-inverse);
+  --radius-card: var(--radius-lg);
 }
 
-* {
+/* ===== Base ===== */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  font-family: var(--font-inter), sans-serif;
-  background: var(--white);
-  color: var(--ink-700);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+  background: var(--bg);
+  color: var(--ink);
   overflow-x: hidden;
   width: 100%;
   max-width: 100%;
@@ -65,69 +157,75 @@ ul {
   list-style: none;
 }
 
-/* ===== Typography presets ===== */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== Typography =====
+   Sizes are fluid (clamp), so there are no breakpoint overrides. */
+.h1,
+.h2,
+.h3 {
+  font-family: var(--font-heading);
+  color: var(--ink-strong);
+  text-wrap: balance;
+}
+
 .h1 {
-  font-family: var(--font-urbanist), sans-serif;
-  font-weight: 700;
-  font-size: 68px;
-  line-height: 120%;
-  color: var(--ink-900);
+  font-weight: 800;
+  font-size: var(--text-display);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
   text-align: center;
 }
 
 .h2 {
-  font-family: var(--font-urbanist), sans-serif;
-  font-weight: 700;
-  font-size: 58px;
-  line-height: 120%;
-  color: var(--ink-900);
+  font-weight: 800;
+  font-size: var(--text-h2);
+  line-height: 1.12;
+  letter-spacing: var(--tracking-heading);
   text-align: center;
 }
 
 .h3 {
-  font-family: var(--font-urbanist), sans-serif;
   font-weight: 700;
-  font-size: 24px;
-  line-height: 150%;
-  color: var(--ink-800);
+  font-size: var(--text-h3);
+  line-height: var(--leading-snug);
+  letter-spacing: -0.01em;
 }
 
 .body-lg {
-  font-family: var(--font-inter), sans-serif;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 150%;
-  color: var(--ink-400);
+  font-size: var(--text-lg);
+  line-height: var(--leading-body);
+  color: var(--ink-muted);
   text-align: center;
+  text-wrap: pretty;
 }
 
-/* Inter body text used for proof/feature/footer copy (Framer preset "wh6ug7").
-   18px desktop → 16px tablet → 16px mobile, weight 500, ink-700. */
 .body-md {
-  font-family: var(--font-inter), sans-serif;
-  font-weight: 500;
-  font-size: 18px;
-  line-height: 150%;
-  color: var(--ink-700);
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+  color: var(--ink-muted);
 }
 
-/* === Responsive type steps mirroring the original Framer breakpoints ===
-   Framer uses 1320 / 810 for layout but 1200 for some text presets; we
-   collapse to the two layout breakpoints to stay consistent and simple. */
-@media (max-width: 1319px) {
-  .h1 { font-size: 58px; }
-  .h2 { font-size: 45px; }
-  .h3 { font-size: 22px; }
-  .body-lg { font-size: 18px; }
-  .body-md { font-size: 16px; }
-}
-
-@media (max-width: 809px) {
-  .h1 { font-size: 38px; }
-  .h2 { font-size: 30px; }
-  .h3 { font-size: 20px; }
-  .body-lg { font-size: 18px; }
-  .body-md { font-size: 16px; }
+.text-sm {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
 }
 
 /* ===== Layout ===== */
@@ -135,49 +233,221 @@ ul {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--gutter);
 }
 
-/* ===== Buttons ===== */
-.btn-primary {
+.section {
+  padding-block: var(--space-section);
+}
+
+.section-muted {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+
+/* Heading block: label + title + optional lead, centered */
+.section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  margin-bottom: var(--space-12);
+}
+
+/* ===== Buttons =====
+   <a class="btn btn-primary">…</a>  sizes: btn-sm | (default) | btn-lg */
+.btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  background: var(--primary);
-  color: #fff;
-  border: none;
-  border-radius: 50px;
-  padding: 15px 24px;
-  cursor: pointer;
-  font-family: var(--font-inter), sans-serif;
-  font-size: 16px;
+  height: 50px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
   font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1em;
-  transition: background-color 0.2s ease;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
   width: max-content;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.btn svg,
+.btn img {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-sm {
+  height: 44px;
+  padding: 0 20px;
+  font-size: var(--text-sm);
+}
+
+.btn-lg {
+  height: 54px;
+  padding: 0 28px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--ink-on-brand);
 }
 
 .btn-primary:hover {
-  background: #5052e0;
+  background: var(--accent-hover);
 }
 
+.btn-lg.btn-primary {
+  box-shadow: var(--shadow-brand);
+}
+
+.btn-secondary {
+  background: var(--bg);
+  color: var(--ink-strong);
+  border-color: var(--line-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--surface);
+}
+
+.btn-dark {
+  background: var(--surface-inverse);
+  color: var(--ink-on-brand);
+}
+
+.btn-dark:hover {
+  background: #232a40;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--accent-text);
+  padding: 0 4px;
+}
+
+.btn-ghost:hover {
+  color: var(--accent-hover);
+}
+
+/* Round icon-only button (carousel arrows). Needs an aria-label. */
+.btn-icon {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: var(--bg);
+  border-color: var(--line-strong);
+  color: var(--ink-strong);
+}
+
+.btn-icon:hover {
+  background: var(--surface);
+}
+
+/* ===== Cards ===== */
+.card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+}
+
+.card-muted {
+  background: var(--surface);
+}
+
+.card-tint {
+  background: var(--surface-tint);
+  border-color: transparent;
+}
+
+.card-raised {
+  box-shadow: var(--shadow-sm);
+}
+
+.card-lg {
+  border-radius: var(--radius-2xl);
+}
+
+/* Big brand panel, e.g. the download banner */
+.panel-brand {
+  background: var(--accent);
+  color: var(--ink-on-brand);
+  border-radius: var(--radius-3xl);
+}
+
+/* ===== Tags ===== */
 .tag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--gray-100);
-  border: 1px solid var(--border-light);
-  border-radius: 100px;
-  padding: 8px 12px;
-  font-family: var(--font-inter), sans-serif;
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--ink-600);
+  width: max-content;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.4;
+  background: var(--accent-soft);
+  color: var(--accent-text);
 }
 
 .tag img,
 .tag svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tag-neutral {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+/* ===== Small pieces ===== */
+.icon-tile {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-tile svg {
   width: 20px;
   height: 20px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.divider {
+  height: 1px;
+  background: var(--line);
+  border: 0;
 }

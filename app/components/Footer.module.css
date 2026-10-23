@@ -35,7 +35,7 @@
   background: var(--gray-100);
   border: 1px solid var(--border-light);
   border-radius: 100px;
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 500;
   color: var(--ink-800);
@@ -60,7 +60,7 @@
 }
 
 .links a {
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 500;
   color: var(--ink-700);
@@ -89,7 +89,7 @@
 }
 
 .legal a {
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 500;
   color: var(--ink-800);
@@ -101,7 +101,7 @@
 }
 
 .copyright {
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 500;
   color: var(--ink-400);

@@ -34,7 +34,7 @@
   border: 1px solid var(--border-light);
   border-radius: 100px;
   padding: 8px 14px;
-  font-family: var(--font-instrument-sans), sans-serif;
+  font-family: var(--font-sans);
   font-weight: 500;
   font-size: 16px;
   color: var(--ink-600);
@@ -107,7 +107,7 @@
 .name {
   position: relative;
   z-index: 0;
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: 17px;
   line-height: 130%;
@@ -125,14 +125,14 @@
   color: #fff;
   border-radius: 100px;
   padding: 10px 18px;
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 600;
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .card:hover .download {
-  background: #5052e0;
+  background: var(--primary-hover);
   transform: translateY(-1px);
 }
 
@@ -203,7 +203,7 @@
 }
 
 .browseHead {
-  font-family: var(--font-urbanist), sans-serif;
+  font-family: var(--font-heading);
   font-weight: 700;
   font-size: 22px;
   color: var(--ink-800);

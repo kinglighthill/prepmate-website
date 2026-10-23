@@ -22,7 +22,7 @@
   border: 1px solid var(--border-light);
   border-radius: 999px;
   background: var(--gray-100);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 600;
   color: var(--ink-600);
@@ -41,7 +41,7 @@
 
 .heading p {
   max-width: 620px;
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: 20px;
   font-weight: 500;
   line-height: 1.55;
@@ -64,7 +64,7 @@
   border: 1px solid var(--border-light);
   border-radius: 999px;
   background: var(--gray-100);
-  font-family: var(--font-instrument-sans), sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 500;
   line-height: 1.35;
@@ -93,7 +93,7 @@
   padding: 15px 24px;
   border-radius: 999px;
   background: var(--primary);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   line-height: 1;
@@ -103,7 +103,7 @@
 
 .cta:hover {
   transform: translateY(-2px);
-  background: #5052e0;
+  background: var(--primary-hover);
   box-shadow: 0 14px 26px rgba(100, 102, 242, 0.22);
 }
 

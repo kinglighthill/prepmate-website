@@ -35,7 +35,7 @@
   border-radius: 999px;
   background: #fff;
   box-shadow: 0 10px 24px rgba(140, 150, 169, 0.08);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 600;
   line-height: 1;
@@ -59,7 +59,7 @@
 
 .text h1 {
   max-width: 1500px;
-  font-family: var(--font-urbanist), sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(46px, 5.4vw, 78px);
   font-weight: 700;
   line-height: 1.08;
@@ -69,7 +69,7 @@
 
 .text p {
   max-width: 740px;
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: 22px;
   font-weight: 600;
   line-height: 1.52;
@@ -109,7 +109,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-instrument-sans), sans-serif;
+  font-family: var(--font-sans);
   font-size: 20px;
   font-weight: 500;
   line-height: 1.2;
@@ -204,7 +204,7 @@
   border: 1px solid var(--border-light);
   border-radius: 100px;
   padding: 8px 16px 8px 10px;
-  font-family: var(--font-instrument-sans), sans-serif;
+  font-family: var(--font-sans);
   font-weight: 500;
   font-size: 16px;
   line-height: normal;

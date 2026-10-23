@@ -24,7 +24,7 @@
 }
 
 .code {
-  font-family: var(--font-urbanist), sans-serif;
+  font-family: var(--font-heading);
   font-weight: 900;
   font-size: 140px;
   line-height: 1;
@@ -33,7 +33,7 @@
 }
 
 .title {
-  font-family: var(--font-urbanist), sans-serif;
+  font-family: var(--font-heading);
   font-weight: 700;
   font-size: 32px;
   line-height: 120%;
@@ -42,7 +42,7 @@
 }
 
 .text {
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-weight: 500;
   font-size: 17px;
   line-height: 150%;
@@ -60,14 +60,14 @@
   background: var(--primary);
   color: #fff;
   border-radius: 100px;
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   transition: background 0.2s ease;
 }
 
 .cta:hover {
-  background: #5052e0;
+  background: var(--primary-hover);
 }
 
 @media (max-width: 809px) {

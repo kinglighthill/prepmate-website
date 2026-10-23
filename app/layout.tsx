@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter, Instrument_Sans, Urbanist } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { GoogleTagManager } from '@next/third-parties/google';
 import { IMG } from "./data";
 import JsonLd from "./components/JsonLd";
@@ -16,15 +16,14 @@ import {
 import "./globals.css";
 
 // Self-hosted at build time, so no render-blocking request to Google Fonts.
-const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
-// Only used in secondary UI, so skip the preload to keep bandwidth for the hero.
-const instrumentSans = Instrument_Sans({
+// Exposed as CSS variables consumed by the design tokens in globals.css.
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-body" });
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  weight: ["600", "700", "800"],
   display: "swap",
-  variable: "--font-instrument-sans",
-  preload: false,
+  variable: "--font-display",
 });
-const urbanist = Urbanist({ subsets: ["latin"], display: "swap", variable: "--font-urbanist" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -84,7 +83,7 @@ export default function RootLayout({
     <html
       lang="en-NG"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${instrumentSans.variable} ${urbanist.variable}`}
+      className={`${inter.variable} ${jakarta.variable}`}
     >
       <head>
         <noscript>

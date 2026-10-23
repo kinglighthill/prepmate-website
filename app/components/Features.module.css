@@ -45,7 +45,7 @@
 }
 
 .item p {
-  font-family: var(--font-instrument-sans), sans-serif;
+  font-family: var(--font-sans);
   font-weight: 500;
   font-size: 16px;
   line-height: 150%;

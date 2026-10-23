@@ -15,7 +15,7 @@
 
 .lead {
   max-width: 760px;
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.6;
   color: var(--ink-500);
@@ -32,7 +32,7 @@
   border-radius: 100px;
   background: var(--gray-50);
   border: 1px solid var(--border-light);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 500;
   color: var(--ink-700);
@@ -47,7 +47,7 @@
 
 .allLink {
   align-self: flex-start;
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 600;
   color: var(--primary);
