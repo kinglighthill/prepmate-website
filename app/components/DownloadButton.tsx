@@ -10,15 +10,18 @@ import styles from "./DownloadButton.module.css";
  * Detects the visitor's OS and shows the matching label, icon and link.
  *
  * variant:
- *  - "primary" (default): rounded purple pill button (page bodies)
- *  - "nav": navbar pill (same look, slightly different padding via class)
+ *  - "primary" (default): purple pill button (page bodies)
+ *  - "nav": compact pill for the navbar
+ * size "lg" is the larger hero button with a soft brand shadow.
  */
 export default function DownloadButton({
   variant = "primary",
+  size = "md",
   className = "",
   label: labelOverride,
 }: {
   variant?: "primary" | "nav";
+  size?: "md" | "lg";
   className?: string;
   label?: string;
 }) {
@@ -27,12 +30,12 @@ export default function DownloadButton({
 
   return (
     <a
-      className={`${styles.btn} ${variant === "nav" ? styles.nav : ""} ${className}`}
+      className={`${styles.btn} ${variant === "nav" ? styles.nav : ""} ${size === "lg" ? styles.lg : ""} ${className}`}
       href={href}
       target="_blank"
       rel="noopener"
     >
-      <OSIcon os={os} />
+      <OSIcon os={os} size={variant === "nav" ? 16 : 18} />
       {labelOverride ?? label}
     </a>
   );

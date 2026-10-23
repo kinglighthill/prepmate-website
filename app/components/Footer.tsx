@@ -1,43 +1,92 @@
+import Image from "next/image";
 import Link from "next/link";
+import { IMG, STORES } from "../data";
 import styles from "./Footer.module.css";
+
+const LINK_GROUPS = [
+  {
+    title: "Exams",
+    links: [
+      { href: "/exams", label: "All exams" },
+      { href: "/jamb-cbt-practice", label: "UTME 2027" },
+      { href: "/wassce-past-questions-answers", label: "WASSCE" },
+    ],
+  },
+  {
+    title: "Prepmate",
+    links: [
+      { href: "/cbt-for-schools", label: "CBT for Schools" },
+      { href: "/lekki-headmaster", label: "Lekki Headmaster" },
+      { href: "/jamb-cbt-practice-software-download", label: "Download for PC" },
+    ],
+  },
+];
 
 export default function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.container}>
-        <div className={styles.contactRow}>
-          <span className={styles.line} />
-          <a className={styles.contact} href="mailto:info@veracone.com">
-            <svg width="24" height="24" viewBox="0 0 256 256" fill="#212121">
-              <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z" />
-            </svg>
-            <span>info@veracone.com</span>
-          </a>
-          <a className={styles.contact} href="tel:+2348107993604">
-            <svg width="24" height="24" viewBox="0 0 256 256" fill="#212121">
-              <path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z" />
-            </svg>
-            <span>+2348107993604</span>
-          </a>
-          <span className={styles.line} />
-        </div>
+      <div className={`container ${styles.inner}`}>
+        <div className={styles.top}>
+          <div className={styles.brand}>
+            <Link href="/" className={styles.logo} aria-label="Prepmate home">
+              <Image src={IMG.logo} alt="Prepmate" width={960} height={173} sizes="144px" />
+            </Link>
+            <p className="text-sm">JAMB CBT, WAEC past questions and exam preparation on every device.</p>
+            <ul className={styles.contact}>
+              <li>
+                <a href="mailto:info@veracone.com">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 6 9-6" />
+                  </svg>
+                  info@veracone.com
+                </a>
+              </li>
+              <li>
+                <a href="tel:+2348107993604">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+                  </svg>
+                  +234 810 799 3604
+                </a>
+              </li>
+            </ul>
+          </div>
 
-        <div className={styles.links}>
-          <Link href="/exams">Exams</Link>
-          <Link href="/jamb-cbt-practice">UTME 2027</Link>
-          <Link href="/wassce-past-questions-answers">WASSCE</Link>
-          <Link href="/cbt-for-schools">CBT for Schools</Link>
-          <Link href="/lekki-headmaster">Lekki Headmaster</Link>
+          <nav className={styles.groups} aria-label="Footer">
+            {LINK_GROUPS.map((group) => (
+              <div key={group.title} className={styles.group}>
+                <h2 className={styles.groupTitle}>{group.title}</h2>
+                <ul>
+                  {group.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href}>{l.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div className={styles.group}>
+              <h2 className={styles.groupTitle}>Download</h2>
+              <ul>
+                {STORES.map((store) => (
+                  <li key={store.big}>
+                    <a href={store.href} target="_blank" rel="noopener">
+                      {store.big}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </nav>
         </div>
 
         <div className={styles.bottom}>
+          <p>© {new Date().getFullYear()} Veracone Technologies Ltd. All rights reserved.</p>
           <div className={styles.legal}>
-            <Link href="/terms-of-use">Terms Of Use</Link>
+            <Link href="/terms-of-use">Terms of Use</Link>
             <Link href="/privacy-policy">Privacy Policy</Link>
           </div>
-          <p className={styles.copyright}>
-           © {new Date().getFullYear()} Veracone Technologies Ltd. All rights reserved.
-          </p>
         </div>
       </div>
     </footer>

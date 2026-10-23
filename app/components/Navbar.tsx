@@ -18,7 +18,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className={styles.nav}>
+    <nav className={styles.nav} aria-label="Main">
       <div className={styles.bar}>
         <Link href="/" className={styles.logo} aria-label="Prepmate home">
           <Image
@@ -27,7 +27,7 @@ export default function Navbar() {
             width={960}
             height={173}
             priority
-            sizes="224px"
+            sizes="150px"
             style={{ width: "100%", height: "auto" }}
           />
         </Link>
@@ -45,8 +45,9 @@ export default function Navbar() {
         {/* Mobile hamburger */}
         <button
           className={styles.burger}
-          aria-label="Toggle menu"
+          aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
+          aria-controls="mobile-menu"
           onClick={() => setOpen((o) => !o)}
         >
           <span className={`${styles.line} ${open ? styles.line1 : ""}`} />
@@ -56,7 +57,11 @@ export default function Navbar() {
       </div>
 
       {/* Mobile dropdown */}
-      <div className={`${styles.mobileMenu} ${open ? styles.mobileOpen : ""}`}>
+      <div
+        id="mobile-menu"
+        className={`${styles.mobileMenu} ${open ? styles.mobileOpen : ""}`}
+        inert={!open}
+      >
         <div className={styles.mobileInner}>
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>

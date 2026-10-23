@@ -4,7 +4,6 @@ export const IMG = {
   logo: "/images/branding/logo.png",
   navIcon: "/images/branding/nav-icon.svg",
   favicon: "/images/branding/favicon.png",
-  heroBackdropDots: "/images/hero/backdrop-dots.svg",
   heroImage: "/images/hero/app-hero.webp",
 
   // exam badges in hero pill row
@@ -46,8 +45,6 @@ export const IMG = {
   screenMobileCbt: "/images/screens/mobile/cbt.avif",
   screenMobileHome: "/images/screens/mobile/home.avif",
   screenMobileSubjects: "/images/screens/mobile/subjects.avif",
-  screenArrowLeft: "/images/screens/arrow-left.svg",
-  screenArrowRight: "/images/screens/arrow-right.svg",
 
   // store badges (CTA, StoreGrid)
   storeGooglePlay: "/images/store/google-play.svg",
