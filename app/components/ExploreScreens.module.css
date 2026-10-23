@@ -19,40 +19,40 @@
   width: 100%;
 }
 
+/* Device sizes; the laptop itself is drawn by LaptopFrame */
 .laptop {
-  position: relative;
   flex: 0 1 auto;
   width: min(900px, 100% - 128px);
-  aspect-ratio: 2048 / 1257;
-  filter: drop-shadow(0 24px 40px rgba(11, 16, 32, 0.12));
 }
 
 .compact .laptop {
   width: min(820px, 100% - 128px);
 }
 
-.device {
+/* Phone (mobile screenshots on small screens) */
+.phone {
+  position: relative;
+  flex: 0 1 auto;
+  width: min(260px, 100% - 112px);
+  aspect-ratio: 364 / 735;
+  filter: drop-shadow(0 24px 40px rgba(11, 16, 32, 0.16));
+}
+
+/* frame.svg has an opaque screen, so the screenshot is layered above it */
+.phoneFrame {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: contain;
   pointer-events: none;
 }
 
-.mobileFrame {
-  display: none;
-}
-
-.screenArea {
+.phoneScreen {
   position: absolute;
-  top: 3.42%;
-  left: 9.33%;
+  inset: 1.65% 3.85%;
   z-index: 2;
-  width: 81.4%;
-  height: 86.08%;
-  border-radius: 4px;
+  border-radius: 30px;
   overflow: hidden;
   background: var(--bg);
 }
@@ -150,42 +150,12 @@
 
   .laptop,
   .compact .laptop {
-    width: min(260px, 100% - 112px);
-    aspect-ratio: 364 / 735;
+    width: calc(100% - 112px);
   }
 
   .arrow {
     width: 44px;
     height: 44px;
-  }
-
-  .mobileSlider .device {
-    display: none;
-  }
-
-  .mobileSlider .mobileFrame {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    pointer-events: none;
-  }
-
-  .mobileSlider .screenArea {
-    inset: 1.65% 3.85%;
-    z-index: 3;
-    width: auto;
-    height: auto;
-    border-radius: 30px;
-  }
-
-  /* desktop-only mode keeps the laptop on small screens */
-  .desktopMode .laptop {
-    width: min(900px, 100% - 112px);
-    aspect-ratio: 2048 / 1257;
   }
 }
 

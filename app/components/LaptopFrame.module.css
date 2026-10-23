@@ -1,0 +1,96 @@
+/* Overall box; lid, screen and base are % of it. Screen works out to 16:10. */
+.laptop {
+  position: relative;
+  aspect-ratio: 1.72;
+  filter: drop-shadow(0 30px 40px rgba(11, 16, 32, 0.16));
+}
+
+/* Lid: graphite glass bezel inside a thin silver aluminium rim */
+.lid {
+  position: absolute;
+  top: 0;
+  left: 8%;
+  width: 84%;
+  height: 93.5%;
+  z-index: 1;
+  border-radius: clamp(8px, 1.8vw, 20px) clamp(8px, 1.8vw, 20px) 3px 3px;
+  background: linear-gradient(180deg, #23252b 0%, #121317 100%);
+  box-shadow:
+    0 0 0 1.5px #c7cad1,
+    0 0 0 2.5px #9da1aa,
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.camera {
+  position: absolute;
+  top: 1.6%;
+  left: 50%;
+  width: 0.9%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #4b5670 0%, #0a0c10 70%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Screen sits inside the bezel (slightly thicker at the top for the camera) */
+.screen {
+  position: absolute;
+  top: 3.6%;
+  left: 9.6%;
+  z-index: 2;
+  width: 80.8%;
+  height: 86.6%;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.screen > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Faint diagonal glare so the screen reads as glass */
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 38%);
+}
+
+/* Base: flat aluminium slab seen edge-on (MacBook Pro style), a little wider
+   than the lid, with square-ish corners, a bright top edge and a darker
+   underside; the hinge casts a soft shadow along the top. */
+.base {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 6.5%;
+  z-index: 2;
+  border-radius: 2px 2px clamp(4px, 0.9vw, 12px) clamp(4px, 0.9vw, 12px);
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0) 18%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0) 4%, rgba(0, 0, 0, 0) 96%, rgba(0, 0, 0, 0.14) 100%),
+    linear-gradient(180deg, #e6e8ec 0%, #f3f4f6 30%, #d3d6dc 78%, #a9adb5 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Shallow thumb scoop centred on the front edge */
+.notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 13%;
+  height: 34%;
+  transform: translateX(-50%);
+  border-radius: 0 0 clamp(4px, 0.8vw, 10px) clamp(4px, 0.8vw, 10px);
+  background: linear-gradient(180deg, #b4b8c0 0%, #d6d9de 100%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}

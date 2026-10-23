@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { DOWNLOAD_LINKS, IMG } from "../data";
 import DownloadButton from "./DownloadButton";
+import HeroDevices from "./HeroDevices";
 import styles from "./Hero.module.css";
 
 const EXAM_BADGES = [
@@ -53,16 +54,8 @@ export default function Hero() {
       </div>
 
       <div className={styles.imageContainer}>
-        {/* LCP element - load eagerly with high priority */}
-        <Image
-          className={styles.heroImage}
-          src={IMG.heroImage}
-          alt="Prepmate app dashboard on laptop and phone"
-          width={1610}
-          height={1104}
-          priority
-          sizes="(max-width: 809px) 92vw, 940px"
-        />
+        {/* LCP: both device screens are preloaded */}
+        <HeroDevices priority />
       </div>
     </section>
   );

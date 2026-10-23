@@ -90,17 +90,15 @@
   object-fit: contain;
 }
 
-/* Product shot rises from the bottom edge of the panel */
+/* Laptop + phone product shot, cropped by the panel's bottom edge so only the
+   top ~60% shows (like the original hero). A ratio rather than a fixed height
+   keeps the same crop at every width: ~400px tall at 940px wide. */
 .imageContainer {
   width: 100%;
   max-width: 940px;
+  aspect-ratio: 2.35;
   margin-top: var(--space-10);
-}
-
-.heroImage {
-  display: block;
-  width: 100%;
-  height: auto;
+  overflow: hidden;
 }
 
 @media (max-width: 809px) {

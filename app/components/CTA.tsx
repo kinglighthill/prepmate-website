@@ -1,4 +1,5 @@
-import { IMG, STORES } from "../data";
+import { STORES } from "../data";
+import HeroDevices from "./HeroDevices";
 import styles from "./CTA.module.css";
 
 export default function CTA() {
@@ -21,8 +22,7 @@ export default function CTA() {
         ))}
       </div>
 
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img loading="lazy" decoding="async" className={styles.hero} src={IMG.heroImage} alt="" width={1610} height={1104} />
+      <HeroDevices className={styles.hero} />
     </section>
   );
 }

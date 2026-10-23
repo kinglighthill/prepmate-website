@@ -64,11 +64,9 @@
 }
 
 .hero {
-  width: 100%;
   max-width: 720px;
-  height: auto;
   margin-top: var(--space-2);
-  margin-bottom: -40px;
+  margin-bottom: var(--space-12);
 }
 
 @media (max-width: 640px) {

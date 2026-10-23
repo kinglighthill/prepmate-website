@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { IMG } from "../data";
 import DownloadButton from "./DownloadButton";
+import LaptopFrame from "./LaptopFrame";
 import SectionHeader from "./SectionHeader";
 import styles from "./ExploreScreens.module.css";
 
@@ -40,6 +41,7 @@ export default function ExploreScreens({
   const prev = () => setIndex((i) => (i - 1 + slideCount) % slideCount);
   const next = () => setIndex((i) => (i + 1) % slideCount);
   const activeSlide = slides[activeIndex];
+  const screenAlt = `Prepmate app screen ${activeIndex + 1} of ${slideCount}`;
   // The compact variant is a page hero (LCP); the full section sits below the fold.
   const imgLoading =
     variant === "compact"
@@ -68,9 +70,7 @@ export default function ExploreScreens({
 
   return (
     <section
-      className={`${styles.section} ${variant === "compact" ? styles.compact : ""} ${
-        deviceMode === "desktop" ? styles.desktopMode : ""
-      }`}
+      className={`${styles.section} ${variant === "compact" ? styles.compact : ""}`}
     >
       {variant === "section" && (
         <SectionHeader
@@ -96,23 +96,21 @@ export default function ExploreScreens({
           </svg>
         </button>
 
-        <div className={`${styles.laptop} ${useMobileSlides ? styles.mobileSlider : ""}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img {...imgLoading} className={styles.device} src={IMG.laptopDevice} alt="" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img {...imgLoading} className={styles.mobileFrame} src={IMG.phoneFrame} alt="" />
-
-          <div className={styles.screenArea}>
+        {useMobileSlides ? (
+          <div className={styles.phone}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              {...imgLoading}
-              key={activeSlide}
-              className={styles.screen}
-              src={activeSlide}
-              alt={`Prepmate app screen ${activeIndex + 1} of ${slideCount}`}
-            />
+            <img {...imgLoading} className={styles.phoneFrame} src={IMG.phoneFrame} alt="" />
+            <div className={styles.phoneScreen}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img {...imgLoading} key={activeSlide} className={styles.screen} src={activeSlide} alt={screenAlt} />
+            </div>
           </div>
-        </div>
+        ) : (
+          <LaptopFrame className={styles.laptop}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img {...imgLoading} key={activeSlide} className={styles.screen} src={activeSlide} alt={screenAlt} />
+          </LaptopFrame>
+        )}
 
         <button type="button" className={`${styles.arrow} ${styles.right}`} onClick={next} aria-label="Next screen">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

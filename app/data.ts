@@ -4,7 +4,6 @@ export const IMG = {
   logo: "/images/branding/logo.png",
   navIcon: "/images/branding/nav-icon.svg",
   favicon: "/images/branding/favicon.png",
-  heroImage: "/images/hero/app-hero.webp",
 
   // exam badges in hero pill row
   jamb: "/images/exams/jamb.png",
@@ -34,7 +33,6 @@ export const IMG = {
   featurePhone: "/images/phone/feature-phone.webp",
 
   // explore screens
-  laptopDevice: "/images/screens/laptop-device.webp",
   screen1: "/images/screens/screen-1.webp",
   screen2: "/images/screens/screen-2.webp",
   screenPastQuestions: "/images/screens/past-questions.webp",
