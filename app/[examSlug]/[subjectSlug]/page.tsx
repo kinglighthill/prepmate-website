@@ -89,50 +89,52 @@ export default async function SubjectHubPage({
       />
       <Navbar />
 
-      <div className={styles.body}>
-        <nav className={styles.crumbs} aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span>/</span>
-          <Link href={`/${examSlug}`}>{exam.name}</Link>
-          <span>/</span>
-          <span aria-current="page">{subject.name}</span>
-        </nav>
+      <header className={styles.hero}>
+        <div className={styles.heroInner}>
+          <nav className={styles.crumbs} aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link href={`/${examSlug}`}>{exam.name}</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{subject.name}</span>
+          </nav>
 
-        <header className={styles.hero}>
-          <span className={styles.tag}>
+          <span className="tag">
             {exam.name} · {subject.name}
           </span>
-          <h1 className={styles.h1}>
+          <h1 className="h1">
             {exam.name} {subject.name}
           </h1>
-          <p className={styles.lead}>
+          <p className={`body-lg ${styles.lead}`}>
             Prepare for {exam.name} {subject.name} on Prepmate. Pick what you
             want to study below, then continue in the app for the full content
             and practice.
           </p>
-          <DownloadButton />
-        </header>
+          <DownloadButton size="lg" />
+        </div>
+      </header>
 
+      <div className={`container section ${styles.body}`}>
         <section className={styles.section} aria-labelledby="features-title">
-          <h2
-            id="features-title"
-            className="h2"
-            style={{ textAlign: "left" }}
-          >
+          <h2 id="features-title" className={`h2 ${styles.sectionTitle}`}>
             Study {exam.name} {subject.name}
           </h2>
           <div className={styles.grid}>
             {features.map((f) => (
-              <Link key={f.route} href={f.route} className={styles.card}>
-                <h3 className={styles.cardTitle}>
+              <Link key={f.route} href={f.route} className={`card ${styles.card}`}>
+                <h3 className="h3">
                   {subject.name} {f.feature.name}
                 </h3>
-                <p className={styles.cardText}>
+                <p className="body-md">
                   {featureBlurb[f.feature.name] ??
                     `Study ${subject.name} ${f.feature.name.toLowerCase()} on Prepmate.`}
                 </p>
                 <span className={styles.cardLink}>
-                  View {f.feature.name.toLowerCase()} →
+                  View {f.feature.name.toLowerCase()}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
                 </span>
               </Link>
             ))}

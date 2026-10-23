@@ -140,89 +140,93 @@ export default async function LiteratureTextPage({
       />
       <Navbar />
 
-      <article className={styles.body}>
-        <nav className={styles.crumbs} aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span>/</span>
-          <Link href={`/${p.examSlug}`}>{exam.name}</Link>
-          <span>/</span>
-          <Link href={`/${p.examSlug}/${p.subjectSlug}`}>{subject.name}</Link>
-          <span>/</span>
-          <Link href={novelsRoute}>Novels</Link>
-          <span>/</span>
-          <span aria-current="page">{text.title}</span>
-        </nav>
-
+      <article className={styles.article}>
         <header className={styles.hero}>
-          <span className={styles.tag}>
-            {exam.name} · Literature-in-English
-          </span>
-          <h1 className={styles.h1}>{text.title}</h1>
-          <p className={styles.lead}>{description}</p>
-          <DownloadButton />
+          <div className={styles.heroInner}>
+            <nav className={styles.crumbs} aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${p.examSlug}`}>{exam.name}</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${p.examSlug}/${p.subjectSlug}`}>{subject.name}</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={novelsRoute}>Novels</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{text.title}</span>
+            </nav>
+
+            <span className="tag">
+              {exam.name} · Literature-in-English
+            </span>
+            <h1 className="h1">{text.title}</h1>
+            <p className={`body-lg ${styles.lead}`}>{description}</p>
+            <DownloadButton size="lg" />
+          </div>
         </header>
 
-        {text.outline && text.outline.length > 0 && (
-          <section className={styles.section} aria-labelledby="outline-title">
-            <h2 id="outline-title" className="h2" style={{ textAlign: "left" }}>
-              {text.title} study outline
-            </h2>
-            {questionLabel && (
-              <p className={styles.outlineIntro}>
-                {text.title} includes {questionLabel} on Prepmate, covering the
-                sections below.
-              </p>
-            )}
-            <div className={styles.groups}>
-              <div className={styles.group}>
-                <ul className={styles.topicList}>
-                  {text.outline.map((item) => (
-                    <li key={item.slug}>{item.title}</li>
-                  ))}
-                </ul>
+        <div className={`container ${styles.content}`}>
+          {text.outline && text.outline.length > 0 && (
+            <section className={styles.section} aria-labelledby="outline-title">
+              <h2 id="outline-title" className={`h2 ${styles.sectionTitle}`}>
+                {text.title} study outline
+              </h2>
+              {questionLabel && (
+                <p className={styles.outlineIntro}>
+                  {text.title} includes {questionLabel} on Prepmate, covering the
+                  sections below.
+                </p>
+              )}
+              <div className={styles.groups}>
+                <div className={styles.group}>
+                  <ul className={styles.topicList}>
+                    {text.outline.map((item) => (
+                      <li key={item.slug}>{item.title}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
+            </section>
+          )}
+
+          <section className={styles.section} aria-labelledby="how-title">
+            <h2 id="how-title" className={`h2 ${styles.sectionTitle}`}>
+              How to study {text.title} on Prepmate
+            </h2>
+            <ol className={styles.steps}>
+              {TEXT_STEPS(exam.name).map((line, i) => (
+                <li key={i}>
+                  <span className={styles.stepNum}>{i + 1}</span>
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section className={styles.section} aria-labelledby="faq-title">
+            <h2 id="faq-title" className={`h2 ${styles.sectionTitle}`}>
+              Frequently Asked Questions
+            </h2>
+            <div className={styles.faqList}>
+              {faqs.map((faq, i) => (
+                <details key={i} className={styles.faqItem}>
+                  <summary>{faq.q}</summary>
+                  <p>{faq.a}</p>
+                </details>
+              ))}
             </div>
           </section>
-        )}
 
-        <section className={styles.section} aria-labelledby="how-title">
-          <h2 id="how-title" className="h2" style={{ textAlign: "left" }}>
-            How to study {text.title} on Prepmate
-          </h2>
-          <ol className={styles.steps}>
-            {TEXT_STEPS(exam.name).map((line, i) => (
-              <li key={i}>
-                <span className={styles.stepNum}>{i + 1}</span>
-                <span>{line}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className={styles.section} aria-labelledby="faq-title">
-          <h2 id="faq-title" className="h2" style={{ textAlign: "left" }}>
-            Frequently Asked Questions
-          </h2>
-          <div className={styles.faqList}>
-            {faqs.map((faq, i) => (
-              <details key={i} className={styles.faqItem}>
-                <summary>{faq.q}</summary>
-                <p>{faq.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        <section className={styles.ctaBand}>
-          <div>
-            <h2>Continue in Prepmate</h2>
-            <p>
-              Download Prepmate to study {text.title} in full, practise
-              questions and track your exam preparation.
-            </p>
-          </div>
-          <DownloadButton label="Download Prepmate App" />
-        </section>
+          <section className={styles.ctaBand}>
+            <div>
+              <h2>Continue in Prepmate</h2>
+              <p>
+                Download Prepmate to study {text.title} in full, practise
+                questions and track your exam preparation.
+              </p>
+            </div>
+            <DownloadButton label="Download Prepmate App" />
+          </section>
+        </div>
       </article>
 
       <Footer />

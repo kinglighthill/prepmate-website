@@ -1,7 +1,7 @@
 .rows {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-2);
   width: 100%;
   min-width: 0;
 }
@@ -28,7 +28,7 @@
 .track {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   width: max-content;
   margin: 0;
   padding: 0;
@@ -40,7 +40,8 @@
   animation: scrollRight 40s linear infinite;
 }
 
-.marquee:hover .track {
+.marquee:hover .track,
+.marquee:focus-within .track {
   animation-play-state: paused;
 }
 
@@ -55,23 +56,24 @@
 }
 
 .chip {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   white-space: nowrap;
-  padding: 9px 16px;
-  border-radius: 100px;
-  background: #fff;
-  border: 1px solid var(--border-light);
-  font-family: var(--font-sans);
-  font-size: 14px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--ink-600);
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  color: var(--ink);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .chip:hover {
-  background: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
+  background: var(--accent-soft);
+  border-color: var(--brand-200);
+  color: var(--accent-text);
 }
 
 @media (prefers-reduced-motion: reduce) {

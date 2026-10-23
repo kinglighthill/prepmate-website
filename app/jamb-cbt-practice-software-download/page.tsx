@@ -5,10 +5,11 @@ import ExploreScreens from "../components/ExploreScreens";
 import Testimonials from "../components/Testimonials";
 import DownloadButton from "../components/DownloadButton";
 import FeaturesSection from "../components/FeaturesSection";
+import { PlatformLinks } from "../components/StoreGrid";
 import SubjectLinks from "../components/SubjectLinks";
 import JambSeoContent from "../components/JambSeoContent";
 import JsonLd from "../components/JsonLd";
-import { DOWNLOAD_LINKS, IMG } from "../data";
+import { DOWNLOAD_LINKS } from "../data";
 import {
   breadcrumbJsonLd,
   makeMetadata,
@@ -42,34 +43,9 @@ export const metadata: Metadata = makeMetadata({
   ],
 });
 
-function PlatformAvailability() {
-  return (
-    <div className={styles.availableRow}>
-      <span className={styles.availableLabel}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG.availableIcon} alt="" />
-        App Available For
-      </span>
-      <div className={styles.platforms}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG.platformAndroid} alt="Android" />
-        <span className={styles.platformDivider} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG.platformApple} alt="Apple" />
-        <span className={styles.platformDivider} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG.platformWindows} alt="Windows" />
-        <span className={styles.platformDivider} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG.platformMac} alt="Mac" />
-      </div>
-    </div>
-  );
-}
-
 export default function JambCbtPracticeSoftwareDownloadPage() {
   return (
-    <main className={`${styles.main} ${styles.desktopOnly}`}>
+    <main className={styles.main}>
       <JsonLd
         data={[
           breadcrumbJsonLd([
@@ -92,27 +68,24 @@ export default function JambCbtPracticeSoftwareDownloadPage() {
 
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
-          <div className={styles.badge}>
-            <span className={styles.badgeDot} />
-            UTME 2027
-          </div>
+          <span className="tag">UTME 2027</span>
 
-          <div className={styles.text}>
-            <h1>Download Offline JAMB CBT Software</h1>
-            <p>{description}</p>
-          </div>
+          <h1 className="h1">Download Offline JAMB CBT Software</h1>
+          <p className={`body-lg ${styles.lead}`}>{description}</p>
 
-          <DownloadButton className={styles.cta} />
-          <PlatformAvailability />
+          <div className={styles.heroActions}>
+            <DownloadButton size="lg" />
+            <PlatformLinks />
+          </div>
         </div>
 
         <div className={styles.slider}>
           <ExploreScreens variant="compact" deviceMode="desktop" />
-          <DownloadButton className={styles.sliderCta} />
+          <DownloadButton />
         </div>
       </section>
 
-      <div className={styles.body}>
+      <div className={`container ${styles.body}`}>
         <FeaturesSection features={FEATURES} />
 
         <JambSeoContent />

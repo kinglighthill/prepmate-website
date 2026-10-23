@@ -16,7 +16,6 @@ export const IMG = {
   platformApple: "/images/platforms/apple.svg",
   platformWindows: "/images/platforms/windows.webp",
   platformMac: "/images/platforms/mac.png",
-  availableIcon: "/images/platforms/available.svg",
 
   // exam ticker logos
   ticker1: "/images/exams/ticker-1.webp",

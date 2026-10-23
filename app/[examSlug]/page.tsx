@@ -76,41 +76,45 @@ export default async function ExamHubPage({
       />
       <Navbar />
 
-      <div className={styles.body}>
-        <nav className={styles.crumbs} aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span>/</span>
-          <span aria-current="page">{exam.name}</span>
-        </nav>
+      <header className={styles.hero}>
+        <div className={styles.heroInner}>
+          <nav className={styles.crumbs} aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{exam.name}</span>
+          </nav>
 
-        <header className={styles.hero}>
-          <span className={styles.tag}>{exam.name}</span>
-          <h1 className={styles.h1}>
+          <span className="tag">{exam.name}</span>
+          <h1 className="h1">
             {`${exam.name} Subjects, Notes, Past Questions & Syllabus`}
           </h1>
-          <p className={styles.lead}>
+          <p className={`body-lg ${styles.lead}`}>
             Prepare for {exam.name} on Prepmate. Choose a subject below to study
             notes, review the syllabus, practise past questions ({exam.practiceQuestionFormat.toLowerCase()}) and,
             where available, prescribed novels.
           </p>
-          <DownloadButton />
-        </header>
+          <DownloadButton size="lg" />
+        </div>
+      </header>
 
+      <div className={`container section ${styles.body}`}>
         <section className={styles.section} aria-labelledby="subjects-title">
-          <h2 id="subjects-title" className="h2" style={{ textAlign: "left" }}>
+          <h2 id="subjects-title" className={`h2 ${styles.sectionTitle}`}>
             {subjects.length} {exam.name} subjects
           </h2>
           <div className={styles.grid}>
             {subjects.map((s) => {
               const features = featuresForExamSubject(examSlug, s.slug);
               return (
-                <article key={s.slug} className={styles.card}>
-                  <Link
-                    href={`/${examSlug}/${s.slug}`}
-                    className={styles.cardTitle}
-                  >
-                    {exam.name} {s.name}
-                  </Link>
+                <article key={s.slug} className={`card ${styles.card}`}>
+                  <h3 className={styles.cardHeading}>
+                    <Link
+                      href={`/${examSlug}/${s.slug}`}
+                      className={styles.cardTitle}
+                    >
+                      {exam.name} {s.name}
+                    </Link>
+                  </h3>
                   <div className={styles.featureLinks}>
                     {features.map((f) => (
                       <Link key={f.route} href={f.route}>

@@ -10,10 +10,10 @@ export default function SubjectLinks({ examSlug }: { examSlug: string }) {
   return (
     <section className={styles.wrap} aria-labelledby="subject-links-title">
       <div className={styles.head}>
-        <h2 id="subject-links-title" className="h2" style={{ textAlign: "left" }}>
+        <h2 id="subject-links-title" className={`h2 ${styles.title}`}>
           {`${exam.name} subjects: notes, past questions & syllabus`}
         </h2>
-        <p className={styles.lead}>
+        <p className={`body-md ${styles.lead}`}>
           Browse all {subjects.length} {exam.name} subjects and study notes,
           past questions and the syllabus for each on Prepmate.
         </p>
@@ -27,8 +27,12 @@ export default function SubjectLinks({ examSlug }: { examSlug: string }) {
         ))}
       </div>
 
-      <Link href={`/${examSlug}`} className={styles.allLink}>
-        View all {exam.name} subjects →
+      <Link href={`/${examSlug}`} className={`btn btn-ghost ${styles.allLink}`}>
+        View all {exam.name} subjects
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m13 6 6 6-6 6" />
+        </svg>
       </Link>
     </section>
   );

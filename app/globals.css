@@ -88,31 +88,6 @@
 
   --max-width: 1168px; /* 1120 content + 2 × 24 gutter */
   --gutter: 24px;
-
-  /* ----- Legacy aliases -----
-     Older component styles still use these names. They now resolve to the
-     tokens above, so every page picks up the new palette. Remove each one
-     once its last component is restyled. */
-  --white: var(--bg);
-  --primary: var(--accent);
-  --primary-hover: var(--accent-hover);
-  --primary-purple: var(--brand-700);
-  --border-light: var(--line);
-  --border-soft: var(--line);
-  --gray-50: var(--surface);
-  --gray-100: var(--surface);
-  --gray-150: var(--surface);
-  --gray-200: var(--line-faint);
-  --gray-250: var(--line-strong);
-  --ink-900: var(--ink-strong);
-  --ink-800: var(--ink-strong);
-  --ink-700: var(--ink);
-  --ink-600: var(--ink);
-  --ink-500: var(--ink-muted);
-  --ink-400: var(--ink-muted);
-  --ink-350: var(--ink-subtle);
-  --dark-card: var(--surface-inverse);
-  --radius-card: var(--radius-lg);
 }
 
 /* ===== Base ===== */

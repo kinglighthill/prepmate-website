@@ -56,7 +56,7 @@ export default function JambSeoContent() {
       <JsonLd data={faqJsonLd(JAMB_FAQS)} />
 
       <section className={seo.prose} aria-labelledby="jamb-about">
-        <h2 id="jamb-about" className="h2" style={{ textAlign: "left" }}>
+        <h2 id="jamb-about" className="h2">
           Prepare for JAMB UTME with real past questions
         </h2>
         {JAMB_INTRO_PARAGRAPHS.map((para, i) => (

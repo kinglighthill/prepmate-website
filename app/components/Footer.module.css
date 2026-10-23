@@ -28,8 +28,10 @@
 }
 
 .logo {
-  display: block;
+  display: flex;
+  align-items: center;
   width: 144px;
+  min-height: 44px;
 }
 
 .logo img {
@@ -122,6 +124,9 @@
 }
 
 .legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   color: var(--ink);
 }
 

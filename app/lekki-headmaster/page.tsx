@@ -30,6 +30,13 @@ export const metadata: Metadata = makeMetadata({
   image: IMG.lekkiHeroScreen,
 });
 
+const PLATFORMS = [
+  { icon: IMG.platformAndroid, label: "Android", href: DOWNLOAD_LINKS.googlePlay },
+  { icon: IMG.platformApple, label: "Apple", href: DOWNLOAD_LINKS.appStore },
+  { icon: IMG.platformWindows, label: "Windows", href: DOWNLOAD_LINKS.windows },
+  { icon: IMG.platformMac, label: "Mac", href: DOWNLOAD_LINKS.mac },
+];
+
 const FEATURES = [
   "Up-to-date past and modelled questions",
   "CBT practice interface",
@@ -60,79 +67,77 @@ export default function LekkiHeadmasterPage() {
       <Navbar />
 
       <section className={styles.hero}>
-        <div className={styles.heroCopy}>
-          <div className={styles.heroTitleRow}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className={styles.jambLogo} src={IMG.jamb} alt="JAMB logo" />
-            <h1 className={styles.heroTitle}>Lekki Headmaster</h1>
-          </div>
-          <p className={styles.heroText}>
-            Chapter by Chapter Summary and Analysis including
-            <br />
-            200 Likely Questions, Answers and References
-          </p>
+        <div className={`container ${styles.heroInner}`}>
+          <div className={styles.heroCopy}>
+            <div className={styles.heroTitleRow}>
+              <span className={styles.jambBadge}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={IMG.jamb} alt="JAMB logo" width={34} height={32} />
+              </span>
+              <h1 className={`h1 ${styles.heroTitle}`}>Lekki Headmaster</h1>
+            </div>
+            <p className={`body-lg ${styles.heroText}`}>
+              Chapter by Chapter Summary and Analysis including
+              <br />
+              200 Likely Questions, Answers and References
+            </p>
 
-          <a
-            className={styles.heroCta}
-            href={DOWNLOAD_LINKS.mac}
-            target="_blank"
-            rel="noopener"
-          >
-            <OSIcon os="macos" />
-            Download for Mac
-          </a>
+            <a
+              className="btn btn-primary btn-lg"
+              href={DOWNLOAD_LINKS.mac}
+              target="_blank"
+              rel="noopener"
+            >
+              <OSIcon os="macos" size={18} />
+              Download for Mac
+            </a>
 
-          <div className={styles.availableRow}>
-            <span className={styles.availableLabel}>
-              <span className={styles.infoIcon}>i</span>
-              App Available For
-            </span>
-            <div className={styles.platforms}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={IMG.platformAndroid} alt="Android" />
-              <span className={styles.platformDivider} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={IMG.platformApple} alt="Apple" />
-              <span className={styles.platformDivider} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={IMG.platformWindows} alt="Windows" />
-              <span className={styles.platformDivider} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={IMG.platformMac} alt="Mac" />
+            <div className={styles.availableRow}>
+              <span>App Available For</span>
+              <ul className={styles.platforms}>
+                {PLATFORMS.map((p) => (
+                  <li key={p.label}>
+                    <a href={p.href} target="_blank" rel="noopener" aria-label={`Download for ${p.label}`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={p.icon} alt="" width={22} height={22} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-        </div>
 
-        <div className={styles.heroImage}>
-          <Image
-            src={IMG.lekkiHeroScreen}
-            alt="Lekki Headmaster on Prepmate"
-            width={2919}
-            height={1983}
-            priority
-            sizes="(max-width: 809px) 100vw, 900px"
-            style={{ width: "100%", height: "auto", objectFit: "contain" }}
-          />
+          <div className={styles.heroImage}>
+            <Image
+              src={IMG.lekkiHeroScreen}
+              alt="Lekki Headmaster on Prepmate"
+              width={2919}
+              height={1983}
+              priority
+              sizes="(max-width: 960px) 100vw, 640px"
+              style={{ width: "100%", height: "auto", objectFit: "contain" }}
+            />
+          </div>
         </div>
       </section>
 
-      <div className={styles.body}>
-        {/* Other Useful Features + portrait */}
-        <section className={styles.features}>
+      {/* Other Useful Features + portrait */}
+      <div className="section">
+        <section className={`container ${styles.features}`}>
           <div className={styles.featuresLeft}>
             <h2 className="h2" style={{ textAlign: "left" }}>
               Other Useful Features
             </h2>
-            <div className={styles.pills}>
-              {FEATURES.map((f, i) => (
-                <span key={i} className={styles.pill}>
-                  <svg width="20" height="20" viewBox="0 0 256 256" fill="var(--ink-700)">
-                    <path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z" />
+            <ul className={styles.list}>
+              {FEATURES.map((f) => (
+                <li key={f} className={styles.item}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m5 12 5 5 9-10" />
                   </svg>
                   {f}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
             <StoreGrid />
           </div>
 
@@ -141,13 +146,17 @@ export default function LekkiHeadmasterPage() {
               src={IMG.lekkiStudent}
               alt="Student preparing for exams with Prepmate"
               fill
-              sizes="(max-width: 809px) 100vw, 50vw"
+              sizes="(max-width: 960px) 100vw, 50vw"
               style={{ objectFit: "cover" }}
             />
           </div>
         </section>
+      </div>
 
-        <Testimonials />
+      <div className="section section-muted">
+        <div className="container">
+          <Testimonials />
+        </div>
       </div>
 
       <Footer />

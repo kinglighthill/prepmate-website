@@ -1,193 +1,94 @@
 .main {
   display: flex;
   flex-direction: column;
-  align-items: center;
   width: 100%;
-  background: #fff;
-  overflow: hidden;
+  background: var(--bg);
+  overflow-x: hidden;
 }
 
-.body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 80px;
+/* ----- Hero: tinted panel like the homepage ----- */
+.hero {
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 160px 24px 0;
+  padding: 160px 0 var(--space-16);
+  background: var(--surface-tint);
+  border-radius: 0 0 40px 40px;
 }
 
 .head {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  width: 100%;
-  max-width: 900px;
+  gap: 18px;
+  max-width: 860px;
+  text-align: center;
 }
 
-.tag {
-  display: inline-flex;
-  align-items: center;
-  background: var(--gray-100);
-  border: 1px solid var(--border-light);
-  border-radius: 100px;
-  padding: 8px 14px;
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 16px;
-  color: var(--ink-600);
+.head :global(.body-lg) {
+  max-width: 40em;
 }
 
-/* Grid */
+/* ----- Exam cards ----- */
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-5);
 }
 
 .card {
-  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 30px 24px;
-  background: var(--gray-50);
-  border: 1px solid var(--border-soft);
-  border-radius: 20px;
-  cursor: pointer;
-  outline: none;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease,
-    background-color 0.22s ease;
-}
-
-.detailsLink {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .card:hover {
-  background: #fff;
-  border-color: rgba(100, 102, 242, 0.28);
-  transform: translateY(-6px) scale(1.015);
-  box-shadow: 0 18px 34px rgba(100, 102, 242, 0.16);
-}
-
-.card:has(.detailsLink:focus-visible) {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(100, 102, 242, 0.18);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
 }
 
 .logoBox {
-  position: relative;
-  z-index: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 110px;
-  height: 110px;
-  transition: transform 0.22s ease;
-}
-
-.card:hover .logoBox {
-  transform: scale(1.06) rotate(-1deg);
-}
-
-.logoBox img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+  width: 88px;
+  height: 88px;
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
 }
 
 .name {
-  position: relative;
-  z-index: 0;
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 17px;
-  line-height: 130%;
-  text-align: center;
-  color: var(--ink-700);
+  flex: 1;
 }
 
-.download {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--primary);
-  color: #fff;
-  border-radius: 100px;
-  padding: 10px 18px;
-  font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 600;
-  transition: background 0.2s ease, transform 0.2s ease;
+/* Stacked, full-width buttons so long OS labels never overflow the card */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  margin-top: auto;
 }
 
-.card:hover .download {
-  background: var(--primary-hover);
-  transform: translateY(-1px);
+.actions > * {
+  width: 100%;
 }
 
-@media (max-width: 1100px) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 809px) {
-  .body {
-    gap: 50px;
-    padding: 130px 16px 0;
-  }
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-  .card {
-    padding: 20px 14px;
-  }
-  .logoBox {
-    width: 80px;
-    height: 80px;
-  }
-}
-
-@media (max-width: 480px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Browse-by-subject block (links into pSEO hubs) */
+/* ----- Browse-by-subject block (links into pSEO hubs) ----- */
 .browse {
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-  text-align: left;
+  gap: var(--space-10);
 }
 
 .browseGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
   align-items: start;
-}
-
-@media (max-width: 809px) {
-  .browseGrid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .browseExam {
@@ -195,21 +96,31 @@
   flex-direction: column;
   gap: 14px;
   min-width: 0;
-  padding: 28px;
-  border: 1px solid var(--border-light);
-  border-radius: 20px;
-  background: var(--gray-50);
   overflow: hidden;
 }
 
 .browseHead {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 22px;
-  color: var(--ink-800);
-  transition: color 0.2s ease;
+  font-size: var(--text-h3);
+  color: var(--ink-strong);
+  transition: color 0.15s ease;
 }
 
 .browseHead:hover {
-  color: var(--primary);
+  color: var(--accent-text);
+}
+
+@media (max-width: 809px) {
+  .hero {
+    padding-top: 116px;
+    padding-bottom: var(--space-12);
+    border-radius: 0 0 28px 28px;
+  }
+  .browseGrid {
+    grid-template-columns: 1fr;
+  }
 }

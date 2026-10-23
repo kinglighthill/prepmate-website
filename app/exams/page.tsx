@@ -45,32 +45,29 @@ export default function ExamsPage() {
       />
       <Navbar />
 
-      <div className={styles.body}>
-        <section className={styles.head}>
-          <span className={styles.tag}>Exams</span>
-          <h1 className="h2">Prepare for your next Exam with Prepmate</h1>
+      <section className={styles.hero}>
+        <div className={`container ${styles.head}`}>
+          <span className="tag">Exams</span>
+          <h1 className="h1">Prepare for your next Exam with Prepmate</h1>
           <p className="body-lg">
             Explore a growing list of exams currently available on the Prepmate
             app. App covers content including Past Questions, Notes, Novels and
             syllabus for the exams below
           </p>
-        </section>
+        </div>
+      </section>
 
-        <section className={styles.grid}>
+      <div className="section">
+        <section className={`container ${styles.grid}`} aria-label="Supported exams">
           {EXAMS.map((exam, i) => (
-            <article key={i} className={styles.card}>
-              <Link
-                href={exam.href}
-                className={styles.detailsLink}
-                aria-label={`View ${exam.name} details`}
-              />
+            <article key={i} className={`card ${styles.card}`}>
               <div className={styles.logoBox}>
                 <Image
                   src={exam.logo}
                   alt={`${exam.name} logo`}
                   width={110}
                   height={110}
-                  sizes="110px"
+                  sizes="72px"
                   loading={i < 8 ? "eager" : "lazy"}
                   style={{
                     width: "auto",
@@ -81,13 +78,28 @@ export default function ExamsPage() {
                   }}
                 />
               </div>
-              <p className={styles.name}>{exam.name}</p>
-              <DownloadButton className={styles.download} />
+              <h2 className={`h3 ${styles.name}`}>{exam.name}</h2>
+              <div className={styles.actions}>
+                <Link
+                  href={exam.href}
+                  className="btn btn-secondary"
+                  aria-label={`View ${exam.name} details`}
+                >
+                  View details
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </Link>
+                <DownloadButton />
+              </div>
             </article>
           ))}
         </section>
+      </div>
 
-        <section className={styles.browse} aria-labelledby="browse-title">
+      <div className="section section-muted">
+        <section className={`container ${styles.browse}`} aria-labelledby="browse-title">
           <h2 id="browse-title" className="h2">
             Browse subjects, notes, past questions &amp; syllabus
           </h2>
@@ -97,7 +109,7 @@ export default function ExamsPage() {
               const subjects = subjectsForExam(slug);
               if (!exam) return null;
               return (
-                <div key={slug} className={styles.browseExam}>
+                <div key={slug} className={`card ${styles.browseExam}`}>
                   <Link href={`/${slug}`} className={styles.browseHead}>
                     {exam.name} Subjects →
                   </Link>
@@ -107,8 +119,12 @@ export default function ExamsPage() {
             })}
           </div>
         </section>
+      </div>
 
-        <Testimonials />
+      <div className="section">
+        <div className="container">
+          <Testimonials />
+        </div>
       </div>
 
       <Footer />

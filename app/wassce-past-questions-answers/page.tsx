@@ -5,9 +5,9 @@ import ExploreScreens from "../components/ExploreScreens";
 import Testimonials from "../components/Testimonials";
 import DownloadButton from "../components/DownloadButton";
 import FeaturesSection from "../components/FeaturesSection";
+import { PlatformLinks } from "../components/StoreGrid";
 import SubjectLinks from "../components/SubjectLinks";
 import JsonLd from "../components/JsonLd";
-import { IMG } from "../data";
 import {
   breadcrumbJsonLd,
   faqJsonLd,
@@ -91,31 +91,6 @@ export const metadata: Metadata = makeMetadata({
   ],
 });
 
-function PlatformAvailability() {
-  return (
-    <div className={styles.availableRow}>
-      <span className={styles.availableLabel}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG.availableIcon} alt="" />
-        App Available For
-      </span>
-      <div className={styles.platforms}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG.platformAndroid} alt="Android" />
-        <span className={styles.platformDivider} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG.platformApple} alt="Apple" />
-        <span className={styles.platformDivider} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG.platformWindows} alt="Windows" />
-        <span className={styles.platformDivider} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG.platformMac} alt="Mac" />
-      </div>
-    </div>
-  );
-}
-
 export default function WasscePastQuestionsAnswersPage() {
   return (
     <main className={styles.main}>
@@ -141,33 +116,30 @@ export default function WasscePastQuestionsAnswersPage() {
 
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
-          <div className={styles.badge}>
-            <span className={styles.badgeDot} />
-            WASSCE
-          </div>
+          <span className="tag">WASSCE</span>
 
-          <div className={styles.text}>
-            <h1>WAEC Past Questions and Answers</h1>
-            <p>
-              Prepare for <strong>WASSCE</strong>{" "}
-              <br />
-              with <strong>Past Questions, Answers, Notes,</strong>
-              <br />
-              <strong>Novels and Syllabus</strong>
-            </p>
-          </div>
+          <h1 className="h1">WAEC Past Questions and Answers</h1>
+          <p className={`body-lg ${styles.lead}`}>
+            Prepare for <strong>WASSCE</strong>{" "}
+            <br />
+            with <strong>Past Questions, Answers, Notes,</strong>
+            <br />
+            <strong>Novels and Syllabus</strong>
+          </p>
 
-          <DownloadButton className={styles.cta} />
-          <PlatformAvailability />
+          <div className={styles.heroActions}>
+            <DownloadButton size="lg" />
+            <PlatformLinks />
+          </div>
         </div>
 
         <div className={styles.slider}>
           <ExploreScreens variant="compact" />
-          <DownloadButton className={styles.sliderCta} />
+          <DownloadButton />
         </div>
       </section>
 
-      <div className={styles.body}>
+      <div className={`container ${styles.body}`}>
         <FeaturesSection
           features={FEATURES}
           portraitAlt="Student practising WAEC past questions on Prepmate"
