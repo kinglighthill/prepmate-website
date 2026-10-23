@@ -147,7 +147,7 @@ export default function WasscePastQuestionsAnswersPage() {
         />
 
         <section className={seo.prose} aria-labelledby="wassce-about">
-          <h2 id="wassce-about" className="h2" style={{ textAlign: "left" }}>
+          <h2 id="wassce-about" className="h2">
             Prepare for WASSCE with real WAEC past questions
           </h2>
           {INTRO_PARAGRAPHS.map((para, i) => (

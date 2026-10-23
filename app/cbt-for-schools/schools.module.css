@@ -46,11 +46,6 @@
   box-shadow: var(--shadow-sm);
 }
 
-/* ----- About ----- */
-.about {
-  max-width: 760px;
-  margin: 0 auto;
-}
 
 /* ----- Features grid ----- */
 .features {

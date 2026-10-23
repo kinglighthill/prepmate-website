@@ -166,12 +166,8 @@ export default function CBTForSchoolsPage() {
 
       <div className="section">
         <div className="container">
-          <section className={`${seo.prose} ${styles.about}`} aria-labelledby="cbt-schools-about">
-            <h2
-              id="cbt-schools-about"
-              className="h2"
-              style={{ textAlign: "left" }}
-            >
+          <section className={seo.prose} aria-labelledby="cbt-schools-about">
+            <h2 id="cbt-schools-about" className="h2">
               Computer based testing for schools and learning centres
             </h2>
             {INTRO_PARAGRAPHS.map((para, i) => (
