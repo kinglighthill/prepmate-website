@@ -61,7 +61,7 @@
   border-radius: 100px;
   background: #fff;
   border: 1px solid var(--border-light);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 14px;
   font-weight: 500;
   color: var(--ink-600);

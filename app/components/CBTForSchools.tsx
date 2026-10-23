@@ -54,7 +54,7 @@ export default function CBTForSchools() {
 
       <div className={styles.visual}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG.venlearnCbtLan} alt="CBT exams connected over LAN" />
+        <img loading="lazy" decoding="async" src={IMG.venlearnCbtLan} alt="CBT exams connected over LAN" />
       </div>
     </section>
   );

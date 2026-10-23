@@ -9,16 +9,16 @@ function Card({ review }: { review: Review }) {
   return (
     <div className={styles.card}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={styles.cardBg} src={IMG.testimonialBg} alt="" />
+      <img loading="lazy" decoding="async" className={styles.cardBg} src={IMG.testimonialBg} alt="" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={styles.comma} src={IMG.comma} alt="" />
+      <img loading="lazy" decoding="async" className={styles.comma} src={IMG.comma} alt="" />
 
       <div className={styles.head}>
         <div className={styles.avatar}>{review.initials}</div>
         <div className={styles.meta}>
           <div className={styles.name}>{review.name}</div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={styles.stars} src={IMG.stars} alt="5 stars" />
+          <img loading="lazy" decoding="async" className={styles.stars} src={IMG.stars} alt="5 stars" />
         </div>
       </div>
 

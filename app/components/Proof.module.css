@@ -46,7 +46,7 @@
 .number {
   position: relative;
   z-index: 1;
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-urbanist), sans-serif;
   font-weight: 700;
   font-size: 40px;
   line-height: 120%;
@@ -57,7 +57,7 @@
 .text {
   position: relative;
   z-index: 1;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 500;
   font-size: 18px;
   line-height: 150%;

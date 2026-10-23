@@ -24,7 +24,7 @@
 }
 
 .code {
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-urbanist), sans-serif;
   font-weight: 900;
   font-size: 140px;
   line-height: 1;
@@ -33,7 +33,7 @@
 }
 
 .title {
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-urbanist), sans-serif;
   font-weight: 700;
   font-size: 32px;
   line-height: 120%;
@@ -42,7 +42,7 @@
 }
 
 .text {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 500;
   font-size: 17px;
   line-height: 150%;
@@ -60,7 +60,7 @@
   background: var(--primary);
   color: #fff;
   border-radius: 100px;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   font-weight: 700;
   transition: background 0.2s ease;

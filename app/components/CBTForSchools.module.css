@@ -22,7 +22,7 @@
   border: 1px solid var(--border-light);
   border-radius: 999px;
   background: var(--gray-100);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   font-weight: 600;
   color: var(--ink-600);
@@ -41,7 +41,7 @@
 
 .heading p {
   max-width: 620px;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 20px;
   font-weight: 500;
   line-height: 1.55;
@@ -64,7 +64,7 @@
   border: 1px solid var(--border-light);
   border-radius: 999px;
   background: var(--gray-100);
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-instrument-sans), sans-serif;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.35;
@@ -93,7 +93,7 @@
   padding: 15px 24px;
   border-radius: 999px;
   background: var(--primary);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   font-weight: 700;
   line-height: 1;

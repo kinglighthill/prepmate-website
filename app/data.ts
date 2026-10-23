@@ -5,7 +5,7 @@ export const IMG = {
   navIcon: "/images/branding/nav-icon.svg",
   favicon: "/images/branding/favicon.png",
   heroBackdropDots: "/images/hero/backdrop-dots.svg",
-  heroImage: "/images/hero/app-hero.png",
+  heroImage: "/images/hero/app-hero.webp",
 
   // exam badges in hero pill row
   jamb: "/images/exams/jamb.png",
@@ -20,12 +20,12 @@ export const IMG = {
   availableIcon: "/images/platforms/available.svg",
 
   // exam ticker logos
-  ticker1: "/images/exams/ticker-1.png",
-  ticker2: "/images/exams/ticker-2.png",
-  ticker3: "/images/exams/ticker-3.png",
-  ticker4: "/images/exams/ticker-4.png",
-  ticker5: "/images/exams/ticker-5.png",
-  ticker6: "/images/exams/ticker-6.png",
+  ticker1: "/images/exams/ticker-1.webp",
+  ticker2: "/images/exams/ticker-2.webp",
+  ticker3: "/images/exams/ticker-3.webp",
+  ticker4: "/images/exams/ticker-4.webp",
+  ticker5: "/images/exams/ticker-5.webp",
+  ticker6: "/images/exams/ticker-6.webp",
 
   // proof card decorative dots
   proofDots: "/images/proof/dots.svg",
@@ -35,9 +35,9 @@ export const IMG = {
   phoneCamera: "/images/phone/camera.svg",
   cardBg: "/images/phone/card-bg.svg",
   howUse1: "/images/phone/how-use-1.png",
-  howUse2: "/images/phone/how-use-2.png",
+  howUse2: "/images/phone/how-use-2.webp",
   howUse3: "/images/phone/how-use-3.png",
-  featurePhone: "/images/phone/feature-phone.png",
+  featurePhone: "/images/phone/feature-phone.webp",
 
   // testimonials
   testimonialBg: "/images/testimonials/card-bg.svg",
@@ -45,13 +45,13 @@ export const IMG = {
   stars: "/images/testimonials/stars.svg",
 
   // explore screens
-  laptopDevice: "/images/screens/laptop-device.png",
-  screen1: "/images/screens/screen-1.png",
-  screen2: "/images/screens/screen-2.png",
-  screenPastQuestions: "/images/screens/past-questions.png",
-  screenStudyPastQuestions: "/images/screens/study-past-questions.png",
-  screenStudyNotes: "/images/screens/study-notes.png",
-  screenLekkiSummary: "/images/screens/lekki-summary.png",
+  laptopDevice: "/images/screens/laptop-device.webp",
+  screen1: "/images/screens/screen-1.webp",
+  screen2: "/images/screens/screen-2.webp",
+  screenPastQuestions: "/images/screens/past-questions.webp",
+  screenStudyPastQuestions: "/images/screens/study-past-questions.webp",
+  screenStudyNotes: "/images/screens/study-notes.webp",
+  screenLekkiSummary: "/images/screens/lekki-summary.webp",
   screenMobileCbt: "/images/screens/mobile/cbt.avif",
   screenMobileHome: "/images/screens/mobile/home.avif",
   screenMobileSubjects: "/images/screens/mobile/subjects.avif",
@@ -72,7 +72,7 @@ export const IMG = {
   // section icons
   interfaceTagIcon: "/images/section-icons/interface.svg",
   howToUseTagIcon: "/images/section-icons/how-to-use.svg",
-  venlearnCbtLan: "/images/venlearn/cbt-lan-generated.png",
+  venlearnCbtLan: "/images/venlearn/cbt-lan-generated.webp",
 
   // page-specific images
   lekkiStudent: "/images/lekki/boy-student-prepmate.avif",

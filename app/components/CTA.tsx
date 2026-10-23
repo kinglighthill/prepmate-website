@@ -14,9 +14,9 @@ export default function CTA() {
       <div className={styles.container}>
         <div className={styles.imageBox}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={styles.abstract} src={IMG.ctaAbstract} alt="" />
+          <img loading="lazy" decoding="async" className={styles.abstract} src={IMG.ctaAbstract} alt="" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={styles.hero} src={IMG.heroImage} alt="Prepmate app" />
+          <img loading="lazy" decoding="async" className={styles.hero} src={IMG.heroImage} alt="Prepmate app" />
         </div>
 
         <div className={styles.text}>
@@ -33,7 +33,7 @@ export default function CTA() {
               >
                 <div className={styles.storeIcon}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={store.icon} alt="" />
+                  <img loading="lazy" decoding="async" src={store.icon} alt="" />
                 </div>
                 <div className={styles.storeText}>
                   <span className={styles.storeSmall}>{store.small}</span>

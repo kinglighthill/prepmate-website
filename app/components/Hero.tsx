@@ -18,6 +18,7 @@ export default function Hero() {
             alt=""
             aria-hidden="true"
             loading="eager"
+            fetchPriority="high"
             decoding="async"
           />
           <div className={styles.radial} />

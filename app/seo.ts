@@ -24,7 +24,8 @@ export const DEFAULT_KEYWORDS = [
   "Nigeria exam prep",
 ];
 
-export const DEFAULT_OG_IMAGE = IMG.heroImage;
+// PNG kept for social crawlers that handle WebP poorly.
+export const DEFAULT_OG_IMAGE = "/images/hero/app-hero.png";
 
 export const CANONICAL_ROUTES = [
   { path: "/", priority: 1, changeFrequency: "weekly" },

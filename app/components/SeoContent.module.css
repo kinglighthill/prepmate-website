@@ -14,7 +14,7 @@
 
 .prose h3 {
   margin-top: 12px;
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-urbanist), sans-serif;
   font-weight: 700;
   font-size: 24px;
   line-height: 1.3;
@@ -22,7 +22,7 @@
 }
 
 .prose p {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 17px;
   font-weight: 400;
   line-height: 1.7;
@@ -42,7 +42,7 @@
 .subjectList li {
   position: relative;
   padding-left: 26px;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   font-weight: 500;
   color: var(--ink-700);
@@ -100,7 +100,7 @@
   padding: 18px 0;
   cursor: pointer;
   list-style: none;
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-urbanist), sans-serif;
   font-weight: 700;
   font-size: 19px;
   line-height: 1.4;
@@ -134,7 +134,7 @@
 
 .faqItem p {
   margin: 0 0 20px;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   line-height: 1.7;
   color: var(--ink-500);

@@ -40,6 +40,11 @@ export default function ExploreScreens({
   const prev = () => setIndex((i) => (i - 1 + slideCount) % slideCount);
   const next = () => setIndex((i) => (i + 1) % slideCount);
   const activeSlide = slides[activeIndex];
+  // The compact variant is a page hero (LCP); the full section sits below the fold.
+  const imgLoading =
+    variant === "compact"
+      ? ({ fetchPriority: "high" } as const)
+      : ({ loading: "lazy", decoding: "async" } as const);
   const previousSlide = slides[(activeIndex - 1 + slideCount) % slideCount];
   const nextSlide = slides[(activeIndex + 1) % slideCount];
 
@@ -89,6 +94,8 @@ export default function ExploreScreens({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             key={`left-${previousSlide}`}
+            loading="lazy"
+            decoding="async"
             className={`${styles.preview} ${styles.previewLeft}`}
             src={previousSlide}
             alt=""
@@ -96,19 +103,21 @@ export default function ExploreScreens({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             key={`right-${nextSlide}`}
+            loading="lazy"
+            decoding="async"
             className={`${styles.preview} ${styles.previewRight}`}
             src={nextSlide}
             alt=""
           />
 
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={styles.device} src={IMG.laptopDevice} alt="Laptop" />
+          <img {...imgLoading} className={styles.device} src={IMG.laptopDevice} alt="Laptop" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={styles.mobileFrame} src={IMG.phoneFrame} alt="" />
+          <img {...imgLoading} className={styles.mobileFrame} src={IMG.phoneFrame} alt="" />
 
           <div className={styles.screenArea}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img key={activeSlide} className={styles.screen} src={activeSlide} alt="App screen" />
+            <img {...imgLoading} key={activeSlide} className={styles.screen} src={activeSlide} alt="App screen" />
           </div>
 
           <button className={`${styles.arrow} ${styles.left}`} onClick={prev} aria-label="Previous">

@@ -11,7 +11,7 @@ export default function PhoneCard({
   return (
     <div className={styles.card}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={styles.cardBg} src={IMG.cardBg} alt="" />
+      <img loading="lazy" decoding="async" className={styles.cardBg} src={IMG.cardBg} alt="" />
       <div className={styles.gradient} />
 
       {title && (
@@ -25,12 +25,12 @@ export default function PhoneCard({
       <div className={styles.phoneArea}>
         <div className={styles.phone}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={styles.frame} src={IMG.phoneFrame} alt="" />
+          <img loading="lazy" decoding="async" className={styles.frame} src={IMG.phoneFrame} alt="" />
           <div className={styles.uiImage}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={screen} alt="App screen" />
+            <img loading="lazy" decoding="async" src={screen} alt="App screen" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className={styles.camera} src={IMG.phoneCamera} alt="" />
+            <img loading="lazy" decoding="async" className={styles.camera} src={IMG.phoneCamera} alt="" />
           </div>
         </div>
       </div>

@@ -61,7 +61,7 @@
 }
 
 .heroTitle {
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-urbanist), sans-serif;
   font-size: clamp(52px, 6vw, 76px);
   font-weight: 700;
   line-height: 1;
@@ -71,7 +71,7 @@
 
 .heroText {
   max-width: 760px;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: clamp(18px, 1.8vw, 24px);
   font-weight: 500;
   line-height: 1.5;
@@ -88,7 +88,7 @@
   border-radius: 999px;
   background: var(--primary);
   color: #fff;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 18px;
   font-weight: 700;
   line-height: 1;
@@ -106,7 +106,7 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 18px;
   font-weight: 500;
   color: #737782;
@@ -210,7 +210,7 @@
   border: 1px solid var(--border-light);
   border-radius: 100px;
   padding: 8px 16px 8px 10px;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-instrument-sans), sans-serif;
   font-weight: 500;
   font-size: 16px;
   line-height: normal;
