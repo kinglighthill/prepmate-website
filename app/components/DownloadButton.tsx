@@ -13,20 +13,24 @@ import styles from "./DownloadButton.module.css";
  *  - "primary" (default): purple pill button (page bodies)
  *  - "nav": compact pill for the navbar
  * size "lg" is the larger hero button with a soft brand shadow.
+ * withAppName reads "Download Prepmate for <OS>" instead of "Download for <OS>".
  */
 export default function DownloadButton({
   variant = "primary",
   size = "md",
   className = "",
   label: labelOverride,
+  withAppName = false,
 }: {
   variant?: "primary" | "nav";
   size?: "md" | "lg";
   className?: string;
   label?: string;
+  withAppName?: boolean;
 }) {
   const os = useOS();
-  const { label, href } = OS_DOWNLOAD[os];
+  const { label: osLabel, href } = OS_DOWNLOAD[os];
+  const label = withAppName ? osLabel.replace("Download for", "Download Prepmate for") : osLabel;
 
   return (
     <a

@@ -1,0 +1,18 @@
+.logo {
+  object-fit: contain;
+}
+
+/* Brand-coloured tile with the exam's abbreviation */
+.monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}

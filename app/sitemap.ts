@@ -6,6 +6,7 @@ import {
   allLiteratureTextParams,
   allPages,
 } from "./pseo";
+import { POST_UTME_EXAMS, postUtmePath } from "./postUtme";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -56,8 +57,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
+  // Post UTME exam pages
+  const postUtmePages: MetadataRoute.Sitemap = POST_UTME_EXAMS.map((exam) => ({
+    url: absoluteUrl(postUtmePath(exam.slug)),
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
   return [
     ...staticRoutes,
+    ...postUtmePages,
     ...examHubs,
     ...subjectHubs,
     ...leafPages,

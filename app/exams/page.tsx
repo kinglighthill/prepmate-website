@@ -7,6 +7,8 @@ import Testimonials from "../components/Testimonials";
 import DownloadButton from "../components/DownloadButton";
 import SubjectMarquee from "../components/SubjectMarquee";
 import JsonLd from "../components/JsonLd";
+import ExamCrest from "../components/ExamCrest";
+import { POST_UTME_EXAMS, postUtmePath } from "../postUtme";
 import { EXAMS } from "../data";
 import { allExamSlugs, getExam, subjectsForExam } from "../pseo";
 import {
@@ -31,6 +33,42 @@ export const metadata: Metadata = makeMetadata({
   ],
 });
 
+/** One exam: crest, name, a short download prompt and the two actions. */
+function ExamCard({
+  name,
+  subtitle,
+  href,
+  crest,
+}: {
+  name: string;
+  subtitle?: string;
+  href: string;
+  crest: React.ReactNode;
+}) {
+  return (
+    <article className={`card ${styles.card}`}>
+      <div className={styles.logoBox}>{crest}</div>
+      <div className={styles.cardText}>
+        <h3 className="h3">{name}</h3>
+        {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+        <p className={styles.prompt}>
+          Download Prepmate App to prepare for {name}. Click Download below.
+        </p>
+      </div>
+      <div className={styles.actions}>
+        <Link href={href} className="btn btn-secondary" aria-label={`View details for ${name}`}>
+          View details
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+        </Link>
+        <DownloadButton withAppName />
+      </div>
+    </article>
+  );
+}
+
 export default function ExamsPage() {
   return (
     <main className={styles.main}>
@@ -40,7 +78,10 @@ export default function ExamsPage() {
             { name: "Home", path: "/" },
             { name: "Exams", path: "/exams" },
           ]),
-          examItemListJsonLd(EXAMS),
+          examItemListJsonLd([
+            ...EXAMS,
+            ...POST_UTME_EXAMS.map((e) => ({ name: `${e.abbr} Post UTME`, href: postUtmePath(e.slug) })),
+          ]),
         ]}
       />
       <Navbar />
@@ -58,47 +99,56 @@ export default function ExamsPage() {
       </section>
 
       <div className="section">
-        <section className={`container ${styles.grid}`} aria-label="Supported exams">
-          {EXAMS.map((exam, i) => (
-            <article key={i} className={`card ${styles.card}`}>
-              <div className={styles.logoBox}>
+        <section className={`container ${styles.grid}`} aria-labelledby="main-exams-title">
+          <h2 id="main-exams-title" className="sr-only">
+            UTME and WASSCE
+          </h2>
+          {EXAMS.map((exam) => (
+            <ExamCard
+              key={exam.href}
+              name={exam.name}
+              href={exam.href}
+              crest={
                 <Image
                   src={exam.logo}
                   alt={`${exam.name} logo`}
                   width={110}
                   height={110}
                   sizes="72px"
-                  loading={i < 8 ? "eager" : "lazy"}
-                  style={{
-                    width: "auto",
-                    height: "auto",
-                    maxWidth: "100%",
-                    maxHeight: "100%",
-                    objectFit: "contain",
-                  }}
+                  style={{ width: "auto", height: "auto", maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }}
                 />
-              </div>
-              <h2 className={`h3 ${styles.name}`}>{exam.name}</h2>
-              <div className={styles.actions}>
-                <Link
-                  href={exam.href}
-                  className="btn btn-secondary"
-                  aria-label={`View details for ${exam.name}`}
-                >
-                  View details
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M5 12h14" />
-                    <path d="m13 6 6 6-6 6" />
-                  </svg>
-                </Link>
-                <DownloadButton />
-              </div>
-            </article>
+              }
+            />
           ))}
         </section>
       </div>
 
       <div className="section section-muted">
+        <section className={`container ${styles.postUtme}`} aria-labelledby="post-utme-title">
+          <div className={styles.postUtmeHead}>
+            <span className="tag">Post UTME</span>
+            <h2 id="post-utme-title" className="h2">
+              Post UTME exams
+            </h2>
+            <p className="body-lg">
+              Past questions and answers for university screening exams across Nigeria.
+            </p>
+          </div>
+          <div className={styles.grid}>
+            {POST_UTME_EXAMS.map((exam) => (
+              <ExamCard
+                key={exam.slug}
+                name={`${exam.abbr} Post UTME`}
+                subtitle={`${exam.fullName}, ${exam.location}`}
+                href={postUtmePath(exam.slug)}
+                crest={<ExamCrest abbr={exam.abbr} logo={exam.logo} size={64} />}
+              />
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <div className="section">
         <section className={`container ${styles.browse}`} aria-labelledby="browse-title">
           <h2 id="browse-title" className="h2">
             Browse subjects, notes, past questions &amp; syllabus
@@ -121,7 +171,7 @@ export default function ExamsPage() {
         </section>
       </div>
 
-      <div className="section">
+      <div className="section section-muted">
         <div className="container">
           <Testimonials />
         </div>
