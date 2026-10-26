@@ -1,0 +1,48 @@
+/* Centred promo band: heading, short pitch, key points and one call to action */
+.section {
+  display: flex;
+  justify-content: center;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  max-width: 720px;
+  text-align: center;
+}
+
+.title {
+  max-width: 14em;
+}
+
+/* Ticks stay left-aligned inside a centred block */
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  text-align: left;
+}
+
+.points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 500;
+  color: var(--ink-strong);
+}
+
+.points svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-2);
+}

@@ -17,6 +17,7 @@ const LINK_GROUPS = [
     links: [
       { href: "/cbt-for-schools", label: "CBT for Schools" },
       { href: "/lekki-headmaster", label: "Lekki Headmaster" },
+      { href: "/partner", label: "Become a partner" },
       { href: "/jamb-cbt-practice-software-download", label: "Download for PC" },
     ],
   },

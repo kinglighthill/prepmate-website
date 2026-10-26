@@ -149,7 +149,7 @@
   background: var(--accent-hover);
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1180px) { /* five links need ~1180px on one line */
   .links,
   .cta {
     display: none !important;

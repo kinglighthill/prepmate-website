@@ -12,6 +12,7 @@ const LINKS = [
   { href: "/jamb-cbt-practice", label: "UTME 2027" },
   { href: "/jamb-cbt-practice-software-download", label: "Download for PC" },
   { href: "/cbt-for-schools", label: "CBT for Schools" },
+  { href: "/partner", label: "Become a Partner" },
 ];
 
 export default function Navbar() {

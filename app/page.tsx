@@ -9,6 +9,7 @@ import HowToUse from "./components/HowToUse";
 import Testimonials from "./components/Testimonials";
 import ExploreScreens from "./components/ExploreScreens";
 import FAQ from "./components/FAQ";
+import PartnerPromo from "./components/PartnerPromo";
 import CTA from "./components/CTA";
 import Footer from "./components/Footer";
 import JsonLd from "./components/JsonLd";
@@ -98,7 +99,13 @@ export default function Home() {
         </div>
       </div>
 
-      <div className={`section ${styles.tight}`}>
+      <div className="section section-muted">
+        <div className="container">
+          <PartnerPromo />
+        </div>
+      </div>
+
+      <div className="section">
         <div className="container">
           <FAQ />
         </div>
