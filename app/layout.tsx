@@ -108,6 +108,7 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-WTTDPT9NLT');
+gtag('config', 'G-FCBRBND8KK');
 
 function gtag_report_conversion(url) {
   var callback = function () {
