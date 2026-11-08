@@ -46,6 +46,41 @@ const FEATURES = [
   },
 ];
 
+const BENEFITS = [
+  "Students get used to the computer based format of exams like JAMB UTME before exam day",
+  "Less time and money spent printing, invigilating and marking paper scripts",
+  "Exams run over your own local network (LAN), with no internet or data needed",
+  "Your own questions, subjects and marking schemes, or imported UTME and WASSCE questions",
+  "Results published for students to review online",
+];
+
+const USE_CASES = [
+  {
+    title: "Internal tests and exams",
+    text: "Run continuous assessments, termly tests and end-of-term exams in CBT mode with your own questions.",
+  },
+  {
+    title: "JAMB UTME mock exams",
+    text: "Import UTME questions and run timed JAMB-style mock exams in your computer lab.",
+  },
+  {
+    title: "WAEC / WASSCE mock exams",
+    text: "Prepare SS3 students with WASSCE practice exams built from imported question banks.",
+  },
+  {
+    title: "Entrance and screening exams",
+    text: "Conduct admission, scholarship or placement tests using questions your school sets.",
+  },
+  {
+    title: "Tutorial and learning centres",
+    text: "Give candidates realistic CBT practice and organise them into exam groups by class or batch.",
+  },
+  {
+    title: "Computer labs without internet",
+    text: "Host the exam on one computer and let the other computers in the lab connect over LAN.",
+  },
+];
+
 const STEPS = [
   "Prepare questions or import exam content",
   "Create students and assign exams",
@@ -60,6 +95,10 @@ const INTRO_PARAGRAPHS = [
 ];
 
 const SCHOOL_FAQS = [
+  {
+    q: "What is CBT software for schools?",
+    a: "CBT (computer based testing) software lets a school set exams on a computer and have students answer them on computers instead of on paper. Venlearn CBT is a CBT software for schools, tutorial centres and learning centres in Nigeria that handles questions, students, exams and results in one place.",
+  },
   {
     q: "Does Venlearn CBT work without internet?",
     a: "Yes. Venlearn CBT is designed to run completely offline over a local area network (LAN). You host the exam on one computer and students connect from other devices on the same network, so no public internet is needed during the exam. It can also be hosted online when remote access is required.",
@@ -80,14 +119,45 @@ const SCHOOL_FAQS = [
     q: "Who is Venlearn CBT for?",
     a: "It is built for schools, tutorial centres and learning centres that want to conduct internal exams, mock exams and assessments in CBT mode, whether for a single class or a full hall of candidates.",
   },
+  {
+    q: "What do we need to set up CBT in our school?",
+    a: "A computer to host the exam and the computers or devices students will write on, all connected to the same local area network (LAN) in your lab or hall. No internet connection is needed to conduct the exam offline.",
+  },
+  {
+    q: "Can we conduct JAMB and WAEC mock exams with Venlearn CBT?",
+    a: "Yes. You can import UTME and WASSCE questions and set timed mock exams, so students practise in the same computer based format they will meet in JAMB UTME, while you track how each class performs.",
+  },
+  {
+    q: "Can we use it for entrance or screening exams?",
+    a: "Yes. Because you can set exams with your own questions, subjects and marking schemes, Venlearn CBT works for entrance exams, scholarship tests and placement tests as well as regular school exams.",
+  },
+  {
+    q: "Can Venlearn CBT be used for online exams?",
+    a: "Yes. Besides running offline over LAN, Venlearn CBT can be hosted online when you need students to take exams or check results remotely.",
+  },
+  {
+    q: "Why should schools switch from paper exams to CBT?",
+    a: "CBT saves the time and cost of printing, invigilating and marking paper scripts, makes results available faster, and gets students comfortable with computer based exams such as JAMB UTME long before exam day.",
+  },
+  {
+    q: "How is Venlearn CBT different from the Prepmate app?",
+    a: "Prepmate is a study app students use on their own phone or computer to practise past questions for exams like JAMB and WAEC. Venlearn CBT is for institutions: it lets a school or learning centre set and conduct its own CBT exams for many students at once.",
+  },
+  {
+    q: "How do we get started with Venlearn CBT?",
+    a: "Visit the Venlearn CBT website to see the full feature list and get your school set up. You can then prepare or import questions, add students, assign exams and start your first CBT session.",
+  },
 ];
 
 const description =
   "Venlearn CBT helps schools, tutorials and learning centres conduct computer based testing offline or online for students or candidates using their own questions.";
 
+const metaDescription =
+  "Offline CBT software for schools in Nigeria. Venlearn CBT helps schools, tutorials and learning centres conduct computer based testing over LAN or online, using their own questions or UTME and WASSCE question banks.";
+
 export const metadata: Metadata = makeMetadata({
-  title: "CBT for Schools and Learning Centres",
-  description,
+  title: "CBT Software for Schools and Learning Centres",
+  description: metaDescription,
   path: "/cbt-for-schools",
   keywords: [
     "CBT for schools",
@@ -95,6 +165,14 @@ export const metadata: Metadata = makeMetadata({
     "offline CBT software",
     "LAN CBT exams",
     "computer based testing for schools",
+    "CBT software for schools",
+    "CBT software for schools in Nigeria",
+    "offline CBT software for schools",
+    "school CBT exam software",
+    "computer based test software",
+    "CBT exam software for tutorial centres",
+    "JAMB mock exam CBT software",
+    "LAN based CBT software",
   ],
   image: IMG.venlearnCbtLan,
 });
@@ -123,11 +201,11 @@ export default function CBTForSchoolsPage() {
         data={[
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
-            { name: "CBT for Schools", path: "/cbt-for-schools" },
+            { name: "CBT Software for Schools", path: "/cbt-for-schools" },
           ]),
           serviceJsonLd({
-            name: "Venlearn CBT for Schools",
-            description,
+            name: "Venlearn CBT Software for Schools",
+            description: metaDescription,
             path: "/cbt-for-schools",
             serviceUrl: VENLEARN_CBT_URL,
           }),
@@ -140,7 +218,7 @@ export default function CBTForSchoolsPage() {
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
             <span className="tag">CBT for Schools</span>
-            <h1 className={`h1 ${styles.title}`}>Conduct CBT for your School</h1>
+            <h1 className={`h1 ${styles.title}`}>CBT Software for Schools: Conduct CBT Offline or Online</h1>
             <p className={`body-lg ${styles.lead}`}>
               Venlearn CBT helps schools, tutorials and learning centres conduct
               computer based testing offline or online for students or candidates
@@ -159,7 +237,7 @@ export default function CBTForSchoolsPage() {
 
           <div className={styles.heroImage}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={IMG.venlearnCbtLan} alt="CBT exams connected over LAN" width={1568} height={1003} />
+            <img src={IMG.venlearnCbtLan} alt="CBT exams connected over LAN" fetchPriority="high" width={1568} height={1003} />
           </div>
         </div>
       </section>
@@ -178,6 +256,38 @@ export default function CBTForSchoolsPage() {
       </div>
 
       <div className="section section-muted">
+        <section className={`container ${styles.why}`} aria-labelledby="cbt-schools-why">
+          <div className={styles.whyImage}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              loading="lazy"
+              decoding="async"
+              src="/images/jamb/students-jamb-cbt-computer-lab.webp"
+              alt="Secondary school students writing a CBT exam on desktop computers in a school computer lab"
+              width={1254}
+              height={1254}
+            />
+          </div>
+          <div className={styles.whyCopy}>
+            <span className="tag">Why CBT</span>
+            <h2 id="cbt-schools-why" className={`h2 ${styles.left}`}>
+              Why schools are switching to CBT software
+            </h2>
+            <ul className={styles.benefits}>
+              {BENEFITS.map((benefit) => (
+                <li key={benefit}>
+                  <span className="icon-tile">
+                    <CheckIcon />
+                  </span>
+                  {benefit}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <div className="section">
         <section id="features" className={`container ${styles.features}`}>
           <div className="section-head">
             <span className="tag">What Venlearn CBT Supports</span>
@@ -201,9 +311,30 @@ export default function CBTForSchoolsPage() {
           </div>
 
           <a className="btn btn-dark" href={VENLEARN_CBT_URL} target="_blank" rel="noopener">
-            Learn more
+            Explore Venlearn CBT features
             <ArrowIcon />
           </a>
+        </section>
+      </div>
+
+      <div className="section section-muted">
+        <section className={`container ${styles.features}`} aria-labelledby="cbt-schools-uses">
+          <div className="section-head">
+            <span className="tag">Use cases</span>
+            <h2 id="cbt-schools-uses" className="h2">What schools use Venlearn CBT for</h2>
+            <p className="body-lg">
+              One CBT software for every kind of exam your school or learning centre runs.
+            </p>
+          </div>
+
+          <div className={styles.grid}>
+            {USE_CASES.map((useCase) => (
+              <article key={useCase.title} className={`card ${styles.card}`}>
+                <h3 className="h3">{useCase.title}</h3>
+                <p className="body-md">{useCase.text}</p>
+              </article>
+            ))}
+          </div>
         </section>
       </div>
 
@@ -250,7 +381,7 @@ export default function CBTForSchoolsPage() {
         <div className="container">
           <section className={seo.faq} aria-labelledby="cbt-schools-faq">
             <h2 id="cbt-schools-faq" className="h2">
-              CBT for Schools - Frequently Asked Questions
+              CBT Software for Schools: Frequently Asked Questions
             </h2>
             <div className={seo.faqList}>
               {SCHOOL_FAQS.map((faq) => (
