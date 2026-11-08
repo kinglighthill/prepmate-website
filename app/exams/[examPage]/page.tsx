@@ -8,6 +8,7 @@ import Testimonials from "../../components/Testimonials";
 import DownloadButton from "../../components/DownloadButton";
 import HeroDownload from "../../components/HeroDownload";
 import FeaturesSection from "../../components/FeaturesSection";
+import { CORE_FEATURES } from "../../data";
 import ExamCrest from "../../components/ExamCrest";
 import { PlatformLinks } from "../../components/StoreGrid";
 import JsonLd from "../../components/JsonLd";
@@ -44,6 +45,7 @@ function describe(exam: PostUtmeExam) {
 function featuresFor(exam: PostUtmeExam) {
   return [
     `${exam.abbr} Post UTME past questions and answers`,
+    ...CORE_FEATURES,
     "CBT practice interface",
     "Built-in timer feature",
     "Detailed results breakdown",

@@ -46,6 +46,9 @@ export default function Home() {
             path: "/",
             featureList: [
               "JAMB CBT practice questions",
+              "Practice by topics",
+              "AI explanations for answers",
+              "In-app content updates without app updates",
               "WAEC and WASSCE past questions",
               "Offline exam preparation",
               "Study notes, novels and syllabus",

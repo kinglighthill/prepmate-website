@@ -7,7 +7,7 @@ import StoreGrid from "../components/StoreGrid";
 import OSIcon from "../components/OSIcon";
 import OtherPlatforms from "../components/OtherPlatforms";
 import JsonLd from "../components/JsonLd";
-import { DOWNLOAD_LINKS, IMG } from "../data";
+import { DOWNLOAD_LINKS, IMG, CORE_FEATURES } from "../data";
 import {
   breadcrumbJsonLd,
   learningResourceJsonLd,
@@ -40,6 +40,7 @@ const PLATFORMS = [
 
 const FEATURES = [
   "Up-to-date past and modelled questions",
+  ...CORE_FEATURES,
   "CBT practice interface",
   "Built-in timer feature",
   "Concise study notes on various subjects",

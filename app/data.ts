@@ -67,9 +67,19 @@ export const TICKER_LOGOS = [
   IMG.jamb,
 ];
 
+// Newer app features, shared by every page's feature list.
+export const CORE_FEATURES = [
+  "Practice questions by topic",
+  "AI explanations for questions and answers",
+  "In-app content updates: get new content without updating the app",
+];
+
 export const FEATURES = [
   "Fully Customizable to Simulate Exam Environment",
   "CBT Mode, Study Mode, Mock Mode and Game Mode",
+  "Practice by Topics to master one area at a time",
+  "AI Explanations that break down every answer",
+  "In-app content updates: no need to update the app to see new content",
   "Verified Content: Novels, Syllabus and thousands of Practice Questions",
   "No internet? No worries. Offline support is available",
   "Content is regularly updated to stay in sync with the syllabus",

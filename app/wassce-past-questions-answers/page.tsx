@@ -9,6 +9,7 @@ import FeaturesSection from "../components/FeaturesSection";
 import { PlatformLinks } from "../components/StoreGrid";
 import SubjectLinks from "../components/SubjectLinks";
 import JsonLd from "../components/JsonLd";
+import { CORE_FEATURES } from "../data";
 import {
   breadcrumbJsonLd,
   faqJsonLd,
@@ -23,6 +24,7 @@ const description =
 
 const FEATURES = [
   "Up-to-date WAEC past questions and answers",
+  ...CORE_FEATURES,
   "CBT practice interface",
   "Built-in timer feature",
   "Concise study notes on various subjects",

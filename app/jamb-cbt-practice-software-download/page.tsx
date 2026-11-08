@@ -11,7 +11,7 @@ import SubjectLinks from "../components/SubjectLinks";
 import JambSeoContent, { JAMB_FAQS, JAMB_SUBJECTS } from "../components/JambSeoContent";
 import InlineCta from "../components/InlineCta";
 import JsonLd from "../components/JsonLd";
-import { DOWNLOAD_LINKS } from "../data";
+import { DOWNLOAD_LINKS, CORE_FEATURES } from "../data";
 import {
   breadcrumbJsonLd,
   makeMetadata,
@@ -25,6 +25,7 @@ const description =
 
 const FEATURES = [
   "Up-to-date past and modelled questions",
+  ...CORE_FEATURES,
   "CBT practice interface",
   "Built-in timer feature",
   "Concise study notes on various subjects",
