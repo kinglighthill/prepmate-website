@@ -182,3 +182,15 @@
 .subjectList.checkList {
   grid-template-columns: 1fr;
 }
+
+/* Inline links inside prose */
+.prose p a {
+  font-weight: 600;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose p a:hover {
+  color: var(--accent-hover);
+}
