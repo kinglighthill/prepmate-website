@@ -1,7 +1,8 @@
 /* Panel and top padding come from the global .page-hero. The homepage hero
-   adds the original's decoration: a dot grid that's hidden at the top centre
-   and emerges towards the edges and base, a soft violet glow along the
-   bottom, and a deeper rounded base lifted by a white ring and shadow. */
+   adds depth: a soft highlight at the top, an airy brand-tinted dot grid
+   that's clear behind the headline and emerges towards the edges and base,
+   a violet glow along the bottom, and a deeper rounded base lifted by a
+   white ring and shadow. */
 .hero {
   position: relative;
   isolation: isolate; /* keeps the ::before/::after layers behind the content */
@@ -14,22 +15,29 @@
   border: 1px solid var(--line);
   border-top: 0;
   border-radius: 0 0 50px 50px;
+  /* top highlight + faint indigo glow behind the product shot, over the tint */
+  background:
+    radial-gradient(60% 45% at 50% 0%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(45% 35% at 50% 78%, rgba(83, 84, 232, 0.1) 0%, rgba(83, 84, 232, 0) 70%),
+    var(--surface-tint);
   box-shadow:
     0 0 0 6px var(--bg),
     0 22px 30px rgba(140, 150, 169, 0.1),
     0 7px 6px rgba(140, 150, 169, 0.12);
 }
 
-/* Dots (10px grid), with a radial wash of the panel colour on top that fades
-   them out at the top centre */
+/* Dot grid (20px, centred on the page) masked by a spotlight: no dots behind
+   the headline and buttons, fading in towards the sides and the base */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(100% 100% at 50% 0, var(--surface-tint) 15%, rgba(244, 244, 255, 0) 100%),
-    radial-gradient(circle, rgba(120, 124, 150, 0.36) 1px, transparent 1.5px) 0 0 / 10px 10px;
+  background-image: radial-gradient(circle, rgba(83, 84, 232, 0.26) 1.25px, transparent 1.75px);
+  background-size: 20px 20px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 58% 52% at 50% 34%, transparent 30%, #000 100%);
+  mask-image: radial-gradient(ellipse 58% 52% at 50% 34%, transparent 30%, #000 100%);
   pointer-events: none;
 }
 
