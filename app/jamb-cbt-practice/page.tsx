@@ -66,7 +66,7 @@ export default function JambCbtPracticePage() {
         <div className={styles.heroCopy}>
           <span className="tag">UTME 2027</span>
 
-          <h1 className="h1">2026 JAMB CBT Practice Software</h1>
+          <h1 className="h1">2027 JAMB CBT Practice Software</h1>
           <p className={`body-lg ${styles.lead}`}>
             Computer Based Testing Software for <strong>UTME</strong>
             <br />
