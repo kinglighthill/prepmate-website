@@ -140,3 +140,12 @@
     aspect-ratio: 1 / 1.05;
   }
 }
+
+/* "For PC and laptop" line under the PC download page lead */
+.platformNote {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent-text);
+  text-align: center;
+  text-wrap: balance;
+}

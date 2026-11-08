@@ -1,5 +1,6 @@
 import JsonLd from "./JsonLd";
 import { faqJsonLd } from "../seo";
+import { subjectsForExam } from "../pseo";
 import seo from "./SeoContent.module.css";
 
 export const JAMB_INTRO_PARAGRAPHS = [
@@ -8,20 +9,8 @@ export const JAMB_INTRO_PARAGRAPHS = [
   "You can rehearse full UTME papers under timed conditions, review detailed result breakdowns to find your weak topics, and study the JAMB syllabus and recommended novel for each subject, all in the same place, so you walk into the exam ready to score.",
 ];
 
-export const JAMB_SUBJECTS = [
-  "English Language",
-  "Mathematics",
-  "Biology",
-  "Chemistry",
-  "Physics",
-  "Economics",
-  "Government",
-  "Literature-in-English",
-  "Commerce",
-  "Financial Accounting",
-  "Geography",
-  "Agricultural Science",
-];
+// Every JAMB subject on Prepmate, from the same dataset as the subject pages.
+export const JAMB_SUBJECTS = subjectsForExam("jamb").map((s) => s.name);
 
 export const JAMB_FAQS = [
   {
@@ -50,24 +39,42 @@ export const JAMB_FAQS = [
   },
 ];
 
-export default function JambSeoContent() {
+type Faq = { q: string; a: string };
+
+/**
+ * JAMB prose + FAQ block. Defaults serve /jamb-cbt-practice; pages can swap
+ * the heading, intro and FAQs, and insert extra sections (`children`) between
+ * the prose and the FAQ.
+ */
+export default function JambSeoContent({
+  heading = "Prepare for JAMB UTME with real past questions",
+  paragraphs = JAMB_INTRO_PARAGRAPHS,
+  subjectsIntro = `Prepmate covers JAMB past questions and answers across all ${JAMB_SUBJECTS.length} UTME subjects:`,
+  faqHeading = "JAMB / UTME Frequently Asked Questions",
+  faqs = JAMB_FAQS,
+  children,
+}: {
+  heading?: string;
+  paragraphs?: string[];
+  subjectsIntro?: string;
+  faqHeading?: string;
+  faqs?: Faq[];
+  children?: React.ReactNode;
+}) {
   return (
     <>
-      <JsonLd data={faqJsonLd(JAMB_FAQS)} />
+      <JsonLd data={faqJsonLd(faqs)} />
 
       <section className={seo.prose} aria-labelledby="jamb-about">
         <h2 id="jamb-about" className="h2">
-          Prepare for JAMB UTME with real past questions
+          {heading}
         </h2>
-        {JAMB_INTRO_PARAGRAPHS.map((para, i) => (
+        {paragraphs.map((para, i) => (
           <p key={i}>{para}</p>
         ))}
 
         <h3>JAMB subjects you can practise on Prepmate</h3>
-        <p>
-          Prepmate covers JAMB past questions and answers across the core UTME
-          subjects, including:
-        </p>
+        <p>{subjectsIntro}</p>
         <ul className={seo.subjectList}>
           {JAMB_SUBJECTS.map((subject) => (
             <li key={subject}>{subject}</li>
@@ -80,12 +87,14 @@ export default function JambSeoContent() {
         </p>
       </section>
 
+      {children}
+
       <section className={seo.faq} aria-labelledby="jamb-faq">
         <h2 id="jamb-faq" className="h2">
-          JAMB / UTME Frequently Asked Questions
+          {faqHeading}
         </h2>
         <div className={seo.faqList}>
-          {JAMB_FAQS.map((faq) => (
+          {faqs.map((faq) => (
             <details key={faq.q} className={seo.faqItem}>
               <summary>{faq.q}</summary>
               <p>{faq.a}</p>

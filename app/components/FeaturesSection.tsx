@@ -5,10 +5,12 @@ import styles from "../jamb-cbt-practice-download/download.module.css";
 export default function FeaturesSection({
   features,
   heading = "Features",
+  portraitSrc = IMG.lekkiStudent,
   portraitAlt = "Student using Prepmate",
 }: {
   features: string[];
   heading?: string;
+  portraitSrc?: string;
   portraitAlt?: string;
 }) {
   return (
@@ -32,7 +34,7 @@ export default function FeaturesSection({
 
       <div className={styles.portrait}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img loading="lazy" decoding="async" src={IMG.lekkiStudent} alt={portraitAlt} />
+        <img loading="lazy" decoding="async" src={portraitSrc} alt={portraitAlt} />
       </div>
     </section>
   );

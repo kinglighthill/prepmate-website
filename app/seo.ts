@@ -199,12 +199,14 @@ export function softwareApplicationJsonLd({
   description,
   path,
   downloadUrl = DOWNLOAD_LINKS.googlePlay,
+  operatingSystem = "Android, iOS, Windows, macOS",
   featureList,
 }: {
   name: string;
   description: string;
   path: string;
   downloadUrl?: string;
+  operatingSystem?: string;
   featureList: string[];
 }) {
   return {
@@ -215,7 +217,7 @@ export function softwareApplicationJsonLd({
     url: absoluteUrl(path),
     image: absoluteUrl(DEFAULT_OG_IMAGE),
     applicationCategory: "EducationalApplication",
-    operatingSystem: "Android, iOS, Windows, macOS",
+    operatingSystem,
     downloadUrl,
     featureList,
     offers: {
