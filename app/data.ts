@@ -177,17 +177,6 @@ export const FAQS = [
   },
 ];
 
-// Exam logos used for grid + ticker
-const EXAM_LOGOS = [
-  IMG.jamb, // JAMB
-  IMG.ticker1,
-  IMG.ticker2,
-  IMG.ticker3,
-  IMG.ticker4,
-  IMG.ticker5,
-  IMG.ticker6,
-];
-
 const EXAM_NAMES = [
   "UTME (JAMB CBT)",
   "WASSCE",
@@ -198,9 +187,12 @@ const EXAM_ROUTES = [
   "/wassce-past-questions-answers",
 ];
 
+// Exam-card logos, tightly cropped so they fill the card's logo box
+const EXAM_CARD_LOGOS = [IMG.jamb, "/images/exams/waec-logo.webp"];
+
 export const EXAMS = EXAM_NAMES.map((name, i) => ({
   name,
-  logo: EXAM_LOGOS[i % EXAM_LOGOS.length],
+  logo: EXAM_CARD_LOGOS[i],
   href: EXAM_ROUTES[i],
 }));
 

@@ -10,6 +10,7 @@ const LINK_GROUPS = [
       { href: "/exams", label: "All exams" },
       { href: "/jamb-cbt-practice", label: "UTME 2027" },
       { href: "/wassce-past-questions-answers", label: "WASSCE" },
+      { href: "/exams#post-utme", label: "Post UTME" },
     ],
   },
   {
