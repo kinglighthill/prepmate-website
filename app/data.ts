@@ -208,7 +208,7 @@ export const DOWNLOAD_LINKS = {
   googlePlay:
     "https://play.google.com/store/apps/details?id=com.veracone.prepmate",
   appStore:
-    "https://apps.apple.com/ng/app/prepmate-cbt-practice-exams/id6742456994",
+    "https://apps.apple.com/ng/app/prepmate-jamb-cbt-waec-prep/id6742456994",
   windows:
     "https://prepmate.fra1.cdn.digitaloceanspaces.com/apps/windows/prepmate-x86_64.exe",
   mac: "https://apps.apple.com/ng/app/prepmate-jamb-cbt-waec-prep/id6742456994",
@@ -235,21 +235,22 @@ export const STORES: {
 export type OS = "windows" | "android" | "ios" | "macos" | "linux" | "unknown";
 
 // Per-OS download label + destination used by OS-aware download buttons.
-// "unknown" falls back to the Android store (the original site's default CTA).
+// There is no Linux build, so Linux (incl. ChromeOS, which runs Android apps)
+// and "unknown" fall back to the Android store (the original site's default CTA).
 export const OS_DOWNLOAD: Record<OS, { label: string; href: string }> = {
   windows: { label: "Download for Windows", href: DOWNLOAD_LINKS.windows },
   android: { label: "Download for Android", href: DOWNLOAD_LINKS.googlePlay },
   ios: { label: "Download for iOS", href: DOWNLOAD_LINKS.appStore },
   macos: { label: "Download for macOS", href: DOWNLOAD_LINKS.mac },
-  linux: { label: "Download for Linux", href: DOWNLOAD_LINKS.windows },
+  linux: { label: "Download for Android", href: DOWNLOAD_LINKS.googlePlay },
   unknown: { label: "Download for Android", href: DOWNLOAD_LINKS.googlePlay },
 };
 
 // Which platform the OS-aware primary button downloads for each OS
-// (Linux gets the Windows build; unknown falls back to Android, as above).
+// (Linux and unknown fall back to Android, as above).
 export const OS_PLATFORM: Record<OS, Platform> = {
   windows: "windows",
-  linux: "windows",
+  linux: "android",
   android: "android",
   unknown: "android",
   ios: "ios",
