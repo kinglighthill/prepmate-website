@@ -27,6 +27,10 @@ export const DEFAULT_KEYWORDS = [
 // PNG kept for social crawlers that handle WebP poorly.
 export const DEFAULT_OG_IMAGE = "/images/hero/app-hero.png";
 
+// Link-preview card shared by every page without its own (1200 × 630 JPG,
+// a format every social app and messenger displays).
+export const SHARE_IMAGE = "/images/og/prepmate-share.jpg";
+
 export const CANONICAL_ROUTES = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/exams", priority: 0.9, changeFrequency: "weekly" },
@@ -64,8 +68,8 @@ export function makeMetadata({
   description: string;
   path: string;
   keywords?: string[];
-  // Optional page-specific social image. When omitted, the generated
-  // app/opengraph-image.tsx card is used automatically.
+  // Optional page-specific social image (1200 × 630 JPG or PNG). When
+  // omitted, the shared SHARE_IMAGE card is used.
   image?: string;
 }): Metadata {
   const fullTitle = title.includes(SITE_NAME)
@@ -75,19 +79,17 @@ export function makeMetadata({
     new Set([...DEFAULT_KEYWORDS, ...keywords])
   );
 
-  const imageMeta = image
-    ? {
-        openGraph: { images: [{ url: absoluteUrl(image), alt: fullTitle }] },
-        twitter: { images: [absoluteUrl(image)] },
-      }
-    : {
-        // Setting openGraph on a page replaces the root one, so point at the
-        // generated app/opengraph-image.tsx card explicitly.
-        openGraph: {
-          images: [{ url: absoluteUrl("/opengraph-image"), width: 1200, height: 630, alt: fullTitle }],
-        },
-        twitter: { images: [absoluteUrl("/opengraph-image")] },
-      };
+  // Setting openGraph on a page replaces the root one, so every page sets
+  // its image explicitly.
+  const shareImage = absoluteUrl(image ?? SHARE_IMAGE);
+  // Share cards live in /images/og at 1200 × 630; other images keep their own size.
+  const isShareCard = !image || image.startsWith("/images/og/");
+  const imageMeta = {
+    openGraph: {
+      images: [{ url: shareImage, ...(isShareCard && { width: 1200, height: 630 }), alt: fullTitle }],
+    },
+    twitter: { images: [shareImage] },
+  };
 
   return {
     title,

@@ -7,6 +7,7 @@ import JsonLd from "./components/JsonLd";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_KEYWORDS,
+  SHARE_IMAGE,
   SITE_NAME,
   SITE_URL,
   absoluteUrl,
@@ -54,12 +55,13 @@ export const metadata: Metadata = {
     url: absoluteUrl("/"),
     title: "Prepmate - JAMB CBT, WAEC Past Questions and Exam Prep App",
     description: DEFAULT_DESCRIPTION,
-    // OG image supplied by the app/opengraph-image.tsx file convention.
+    images: [{ url: absoluteUrl(SHARE_IMAGE), width: 1200, height: 630, alt: "Prepmate: prepare for your exams with ease" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Prepmate - JAMB CBT, WAEC Past Questions and Exam Prep App",
     description: DEFAULT_DESCRIPTION,
+    images: [absoluteUrl(SHARE_IMAGE)],
   },
   robots: {
     index: true,

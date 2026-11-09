@@ -174,7 +174,7 @@ export const metadata: Metadata = makeMetadata({
     "JAMB mock exam CBT software",
     "LAN based CBT software",
   ],
-  image: IMG.venlearnCbtLan,
+  image: "/images/og/cbt-for-schools-share.jpg",
 });
 
 function ArrowIcon() {
