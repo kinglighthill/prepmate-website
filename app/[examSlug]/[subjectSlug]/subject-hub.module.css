@@ -55,6 +55,7 @@
 .body {
   display: flex;
   flex-direction: column;
+  gap: var(--space-section);
   max-width: 1000px;
 }
 

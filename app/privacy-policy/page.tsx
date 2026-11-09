@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "../components/JsonLd";
 import LegalPage, { LegalSection } from "../components/LegalPage";
-import { makeMetadata, webPageJsonLd } from "../seo";
+import { breadcrumbJsonLd, makeMetadata, webPageJsonLd } from "../seo";
 
 const description =
   "Read the Prepmate Privacy Policy to understand how Veracone Technologies Ltd. collects, uses and protects personal information.";
@@ -68,11 +68,17 @@ export default function PrivacyPage() {
   return (
     <>
       <JsonLd
-        data={webPageJsonLd({
-          name: "Prepmate Privacy Policy",
-          description,
-          path: "/privacy-policy",
-        })}
+        data={[
+          webPageJsonLd({
+            name: "Prepmate Privacy Policy",
+            description,
+            path: "/privacy-policy",
+          }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Privacy Policy", path: "/privacy-policy" },
+          ]),
+        ]}
       />
       <LegalPage
         tag="Privacy Policy"

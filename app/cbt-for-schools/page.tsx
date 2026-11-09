@@ -153,7 +153,7 @@ const description =
   "Venlearn CBT helps schools, tutorials and learning centres conduct computer based testing offline or online for students or candidates using their own questions.";
 
 const metaDescription =
-  "Offline CBT software for schools in Nigeria. Venlearn CBT helps schools, tutorials and learning centres conduct computer based testing over LAN or online, using their own questions or UTME and WASSCE question banks.";
+  "Offline CBT software for schools in Nigeria. Venlearn CBT lets schools and learning centres run computer based tests over LAN or online with their own questions.";
 
 export const metadata: Metadata = makeMetadata({
   title: "CBT Software for Schools and Learning Centres",

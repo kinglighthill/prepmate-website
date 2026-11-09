@@ -39,7 +39,7 @@ export function generateStaticParams(): Params[] {
 }
 
 function describe(exam: PostUtmeExam) {
-  return `Prepare for ${exam.fullName} (${exam.abbr}) Post UTME with past questions and answers, timed CBT practice and detailed results on Prepmate. Free on Android, iOS, Windows and macOS.`;
+  return `Prepare for ${exam.fullName} (${exam.abbr}) Post UTME with past questions, answers and timed CBT practice. Free on Android, iOS, Windows and macOS.`;
 }
 
 function featuresFor(exam: PostUtmeExam) {

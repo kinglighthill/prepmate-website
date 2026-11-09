@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import HeroDownload from "../components/HeroDownload";
 import JsonLd from "../components/JsonLd";
+import FaqSection from "../components/FaqSection";
 import {
   allExamSlugs,
   featuresForExamSubject,
@@ -127,6 +128,33 @@ export default async function ExamHubPage({
             })}
           </div>
         </section>
+
+        <FaqSection
+          id="exam-faq"
+          heading={`${exam.name} on Prepmate: Frequently Asked Questions`}
+          faqs={[
+            {
+              q: `How many ${exam.name} subjects are on Prepmate?`,
+              a: `Prepmate covers ${subjects.length} ${exam.name} subjects, including ${subjects.slice(0, 5).map((s) => s.name).join(", ")} and more. Each subject has notes, past questions and the syllabus.`,
+            },
+            {
+              q: `Does Prepmate have ${exam.name} past questions with answers?`,
+              a: `Yes. Every ${exam.name} subject has past questions (${exam.practiceQuestionFormat.toLowerCase()}) with correct answers and AI explanations, which you can practise by topic or as full timed papers.`,
+            },
+            {
+              q: `Can I practise ${exam.name} questions offline?`,
+              a: `Yes. After you download your ${exam.name} subjects in the app, you can study notes and practise past questions without internet. New questions and notes arrive in the app without an app update.`,
+            },
+            {
+              q: `Which devices can I use to prepare for ${exam.name}?`,
+              a: `Prepmate is available on Android phones and tablets, iPhone, Windows PCs and laptops, and macOS. Download the version for your device from this page.`,
+            },
+            {
+              q: `How do I start preparing for ${exam.name} on Prepmate?`,
+              a: `Download Prepmate, sign up and choose ${exam.name}. Then pick your subjects, follow the syllabus, study the notes and practise past questions until you are ready for timed mock exams.`,
+            },
+          ]}
+        />
       </div>
 
       <Footer />

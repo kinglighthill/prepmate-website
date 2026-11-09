@@ -80,7 +80,14 @@ export function makeMetadata({
         openGraph: { images: [{ url: absoluteUrl(image), alt: fullTitle }] },
         twitter: { images: [absoluteUrl(image)] },
       }
-    : { openGraph: {}, twitter: {} };
+    : {
+        // Setting openGraph on a page replaces the root one, so point at the
+        // generated app/opengraph-image.tsx card explicitly.
+        openGraph: {
+          images: [{ url: absoluteUrl("/opengraph-image"), width: 1200, height: 630, alt: fullTitle }],
+        },
+        twitter: { images: [absoluteUrl("/opengraph-image")] },
+      };
 
   return {
     title,
@@ -126,6 +133,8 @@ export function organizationJsonLd() {
     legalName: "Veracone Technologies Ltd.",
     url: SITE_URL,
     logo: absoluteUrl(IMG.logo),
+    description: DEFAULT_DESCRIPTION,
+    sameAs: [DOWNLOAD_LINKS.googlePlay, DOWNLOAD_LINKS.appStore],
     email: "info@veracone.com",
     telephone: "+2348107993604",
     contactPoint: [
@@ -148,6 +157,7 @@ export function websiteJsonLd() {
     name: SITE_NAME,
     url: SITE_URL,
     description: DEFAULT_DESCRIPTION,
+    inLanguage: "en-NG",
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,

@@ -8,6 +8,7 @@ import DownloadButton from "../components/DownloadButton";
 import SubjectMarquee from "../components/SubjectMarquee";
 import JsonLd from "../components/JsonLd";
 import ExamCrest from "../components/ExamCrest";
+import FaqSection from "../components/FaqSection";
 import { POST_UTME_EXAMS, postUtmePath } from "../postUtme";
 import { EXAMS } from "../data";
 import { allExamSlugs, getExam, subjectsForExam } from "../pseo";
@@ -124,7 +125,7 @@ export default function ExamsPage() {
       </div>
 
       <div className="section section-muted">
-        <section className={`container ${styles.postUtme}`} aria-labelledby="post-utme-title">
+        <section id="post-utme" className={`container ${styles.postUtme}`} aria-labelledby="post-utme-title">
           <div className={styles.postUtmeHead}>
             <span className="tag">Post UTME</span>
             <h2 id="post-utme-title" className="h2">
@@ -169,6 +170,41 @@ export default function ExamsPage() {
             })}
           </div>
         </section>
+      </div>
+
+      <div className="section">
+        <div className="container">
+          <FaqSection
+            id="exams-faq"
+            heading="Exams on Prepmate: Frequently Asked Questions"
+            faqs={[
+              {
+                q: "Which exams does Prepmate support?",
+                a: `Prepmate supports JAMB UTME (CBT), WAEC WASSCE and Post UTME screening exams for ${POST_UTME_EXAMS.length} Nigerian universities and institutions, including ${POST_UTME_EXAMS.slice(0, 4).map((e) => e.abbr).join(", ")} and more.`,
+              },
+              {
+                q: "Does Prepmate have Post UTME past questions?",
+                a: "Yes. Prepmate has Post UTME past questions and answers for each supported university, with timed CBT practice so you can prepare for the screening exam after JAMB.",
+              },
+              {
+                q: "What do I get for each exam?",
+                a: "Each exam comes with past questions and answers, practice by topic, AI explanations, timed CBT and mock modes and detailed results. JAMB and WAEC also include study notes, the syllabus and the recommended Literature novels.",
+              },
+              {
+                q: "Can I prepare for more than one exam?",
+                a: "Yes. You can add several exams in the Prepmate app, for example JAMB, WAEC and your chosen university's Post UTME. Each exam is activated separately.",
+              },
+              {
+                q: "Can I practise for my exams offline?",
+                a: "Yes. Once your exam content is downloaded, you can practise questions and study notes without internet. New content arrives in the app without an app update.",
+              },
+              {
+                q: "Which devices can I use?",
+                a: "Prepmate is available on Android phones and tablets, iPhone, Windows PCs and laptops, and macOS.",
+              },
+            ]}
+          />
+        </div>
       </div>
 
       <div className="section section-muted">

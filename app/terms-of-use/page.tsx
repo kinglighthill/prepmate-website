@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "../components/JsonLd";
 import LegalPage, { LegalSection } from "../components/LegalPage";
-import { makeMetadata, webPageJsonLd } from "../seo";
+import { breadcrumbJsonLd, makeMetadata, webPageJsonLd } from "../seo";
 
 const description =
   "Read the Prepmate Terms of Use for Veracone Technologies Ltd. products, services, accounts, intellectual property and user responsibilities.";
@@ -84,11 +84,17 @@ export default function TermsPage() {
   return (
     <>
       <JsonLd
-        data={webPageJsonLd({
-          name: "Prepmate Terms Of Use",
-          description,
-          path: "/terms-of-use",
-        })}
+        data={[
+          webPageJsonLd({
+            name: "Prepmate Terms Of Use",
+            description,
+            path: "/terms-of-use",
+          }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Terms of Use", path: "/terms-of-use" },
+          ]),
+        ]}
       />
       <LegalPage
         tag="Terms"
