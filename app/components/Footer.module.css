@@ -118,6 +118,18 @@
   color: var(--ink-subtle);
 }
 
+/* Minimal footer (signup): centred copyright and legal links */
+.bottomMinimal {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  font-size: var(--text-sm);
+  color: var(--ink-subtle);
+  text-align: center;
+}
+
 .legal {
   display: flex;
   gap: var(--space-6);

@@ -15,7 +15,8 @@ const LINKS = [
   { href: "/partner", label: "Become a Partner" },
 ];
 
-export default function Navbar() {
+/** `minimal` (used on /signup) shows only the logo. */
+export default function Navbar({ minimal = false }: { minimal?: boolean }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -33,45 +34,51 @@ export default function Navbar() {
           />
         </Link>
 
-        <div className={styles.links}>
-          {LINKS.map((l) => (
-            <Link key={l.href} href={l.href}>
-              {l.label}
-            </Link>
-          ))}
-        </div>
+        {!minimal && (
+          <>
+            <div className={styles.links}>
+              {LINKS.map((l) => (
+                <Link key={l.href} href={l.href}>
+                  {l.label}
+                </Link>
+              ))}
+            </div>
 
-        <DownloadButton variant="nav" className={styles.cta} />
+            <DownloadButton variant="nav" className={styles.cta} />
 
-        {/* Mobile hamburger */}
-        <button
-          className={styles.burger}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((o) => !o)}
-        >
-          <span className={`${styles.line} ${open ? styles.line1 : ""}`} />
-          <span className={`${styles.line} ${open ? styles.line2 : ""}`} />
-          <span className={`${styles.line} ${open ? styles.line3 : ""}`} />
-        </button>
+            {/* Mobile hamburger */}
+            <button
+              className={styles.burger}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((o) => !o)}
+            >
+              <span className={`${styles.line} ${open ? styles.line1 : ""}`} />
+              <span className={`${styles.line} ${open ? styles.line2 : ""}`} />
+              <span className={`${styles.line} ${open ? styles.line3 : ""}`} />
+            </button>
+          </>
+        )}
       </div>
 
       {/* Mobile dropdown */}
-      <div
-        id="mobile-menu"
-        className={`${styles.mobileMenu} ${open ? styles.mobileOpen : ""}`}
-        inert={!open}
-      >
-        <div className={styles.mobileInner}>
-          {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>
-              {l.label}
-            </Link>
-          ))}
-          <DownloadButton className={styles.mobileDownload} label="Download" />
+      {!minimal && (
+        <div
+          id="mobile-menu"
+          className={`${styles.mobileMenu} ${open ? styles.mobileOpen : ""}`}
+          inert={!open}
+        >
+          <div className={styles.mobileInner}>
+            {LINKS.map((l) => (
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>
+                {l.label}
+              </Link>
+            ))}
+            <DownloadButton className={styles.mobileDownload} label="Download" />
+          </div>
         </div>
-      </div>
+      )}
     </nav>
   );
 }
