@@ -30,7 +30,9 @@ export default function DownloadButton({
 }) {
   const os = useOS();
   const { label: osLabel, href } = OS_DOWNLOAD[os];
-  const label = withAppName ? osLabel.replace("Download for", "Download Prepmate for") : osLabel;
+  const label = withAppName
+    ? osLabel.replace("Download for", "Download Prepmate for")
+    : osLabel;
 
   return (
     <a

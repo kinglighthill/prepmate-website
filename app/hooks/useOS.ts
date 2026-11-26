@@ -18,6 +18,9 @@ export function useOS(): OS {
 }
 
 function detectOS(): OS {
+  const os: OS = "windows";
+  return os
+
   if (typeof navigator === "undefined") return "unknown";
 
   const ua = navigator.userAgent || "";

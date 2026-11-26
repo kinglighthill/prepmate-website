@@ -98,7 +98,7 @@ export default function RootLayout({
           />
         </noscript>
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <GoogleTagManager gtmId="GTM-NF24M56G" />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         {children}

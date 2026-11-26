@@ -7,6 +7,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        // Redirect and server endpoints, not pages
+        disallow: ["/download/", "/api/"],
       },
     ],
     sitemap: absoluteUrl("/sitemap.xml"),

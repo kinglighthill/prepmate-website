@@ -10,6 +10,8 @@ import { PlatformLinks } from "../components/StoreGrid";
 import SubjectLinks from "../components/SubjectLinks";
 import JambSeoContent, { JAMB_FAQS, JAMB_SUBJECTS } from "../components/JambSeoContent";
 import InlineCta from "../components/InlineCta";
+import WindowsDownload from "../components/WindowsDownload";
+import InstallerLink from "../components/InstallerLink";
 import JsonLd from "../components/JsonLd";
 import { DOWNLOAD_LINKS, CORE_FEATURES } from "../data";
 import {
@@ -58,7 +60,7 @@ const PC_FAQS = [
   },
   {
     q: "Does the JAMB CBT software work on Windows 10 and Windows 11?",
-    a: "Yes. The Windows version of Prepmate runs on 64-bit Windows 10 and Windows 11 desktop computers and laptops. Download the installer (.exe) from this page, run it and follow the setup steps.",
+    a: "Yes. Prepmate runs on 64-bit (x64) desktop computers and laptops with Windows 10 version 1809 or later, or Windows 11. Get it free from the Microsoft Store using the button on this page. If your PC can't use the Microsoft Store, download the installer (.exe) instead.",
   },
   {
     q: "Is there a JAMB CBT software for Mac (macOS)?",
@@ -66,7 +68,7 @@ const PC_FAQS = [
   },
   {
     q: "How do I install the JAMB CBT software on my laptop?",
-    a: "On a Windows laptop or PC, click Download for Windows, open the downloaded prepmate-x86_64.exe file and follow the installer, then open Prepmate from the Start menu or desktop shortcut. On a Mac, click Download for macOS, install Prepmate from the Mac App Store and open it from Launchpad or Applications.",
+    a: "On a Windows laptop or PC, click Download for Windows to open Prepmate in the Microsoft Store, click Get or Install, then open Prepmate from the Start menu. On a Mac, click Download for macOS, install Prepmate from the Mac App Store and open it from Launchpad or Applications.",
   },
   {
     q: "Does the JAMB CBT software for PC work offline?",
@@ -86,25 +88,24 @@ const PC_FAQS = [
   },
 ];
 
-const PC_INSTALL = [
-  {
-    os: "Windows PC or laptop",
-    steps: [
-      "Click Download for Windows (or choose Windows under Other platforms) to get the Prepmate installer (prepmate-x86_64.exe).",
-      "Open the downloaded file and follow the setup steps.",
-      "Launch Prepmate from the Start menu or desktop shortcut and sign in.",
-      "Download your JAMB subjects once, then practise offline anytime.",
-    ],
-  },
-  {
-    os: "Mac (MacBook or iMac)",
-    steps: [
-      "Click Download for macOS (or choose macOS under Other platforms) to open Prepmate on the Mac App Store.",
-      "Click Get, then Install.",
-      "Open Prepmate from Launchpad or the Applications folder and sign in.",
-      "Download your JAMB subjects once, then practise offline anytime.",
-    ],
-  },
+const WINDOWS_STORE_STEPS = [
+  "Click Get it from Microsoft above. The Microsoft Store opens on the Prepmate page.",
+  "Click Get (or Install) and wait for it to finish.",
+  "Open Prepmate from the Start menu and log in.",
+  "Download your JAMB subjects once, then practise offline anytime.",
+];
+
+const WINDOWS_INSTALLER_STEPS = [
+  "Open the downloaded file (prepmate-x86_64.exe).",
+  "If Windows shows \"Windows protected your PC\", click More info, then Run anyway.",
+  "Follow the setup steps, then open Prepmate from the Start menu or desktop shortcut and log in.",
+];
+
+const MAC_STEPS = [
+  "Click Download for macOS (or choose macOS under Other platforms) to open Prepmate on the Mac App Store.",
+  "Click Get, then Install.",
+  "Open Prepmate from Launchpad or the Applications folder and sign in.",
+  "Download your JAMB subjects once, then practise offline anytime.",
 ];
 
 export const metadata: Metadata = makeMetadata({
@@ -197,19 +198,45 @@ export default function JambCbtPracticeSoftwareDownloadPage() {
             <h2 id="pc-install" className="h2">
               How to install the JAMB CBT software on your PC or laptop
             </h2>
-            {PC_INSTALL.map(({ os, steps }) => (
-              <div key={os}>
-                <h3>On a {os}</h3>
-                <ol className={seo.steps}>
-                  {steps.map((step) => (
-                    <li key={step}>{step}</li>
-                  ))}
-                </ol>
-              </div>
-            ))}
+            <h3 id="install-windows">On a Windows PC or laptop</h3>
+            <p>
+              Install Prepmate from the Microsoft Store. It&apos;s free, safe (no
+              &ldquo;unknown publisher&rdquo; warning) and keeps Prepmate up to date
+              automatically.
+            </p>
+            <WindowsDownload />
+            <ol className={seo.steps}>
+              {WINDOWS_STORE_STEPS.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+
+            <h3 id="windows-installer">Can&apos;t use the Microsoft Store?</h3>
+            <p>
+              Some school and office PCs don&apos;t have the Microsoft Store, or block it.{" "}
+              <InstallerLink placement="install_steps">Download the installer (.exe)</InstallerLink>{" "}
+              instead, then:
+            </p>
+            <ol className={seo.steps}>
+              {WINDOWS_INSTALLER_STEPS.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+
+            <h3>On a Mac (MacBook or iMac)</h3>
+            <ol className={seo.steps}>
+              {MAC_STEPS.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+
             <h3>What you need</h3>
             <ul className={`${seo.subjectList} ${seo.checkList}`}>
-              <li>A Windows 10 or 11 (64-bit) PC or laptop, or a Mac on macOS</li>
+              <li>
+                A 64-bit (x64) PC or laptop with Windows 10 version 1809 or later, or
+                Windows 11. On Windows, Prepmate is published by Veracone Technologies Ltd.
+              </li>
+              <li>Or a Mac on macOS</li>
               <li>Internet only for the first download and sign-in</li>
               <li>Free storage space for your JAMB subjects</li>
             </ul>

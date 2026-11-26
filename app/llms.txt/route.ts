@@ -25,7 +25,8 @@ Prepmate is made by Veracone Technologies Ltd. in Nigeria. It helps students pre
 
 - [Android (Google Play)](${DOWNLOAD_LINKS.googlePlay})
 - [iPhone (App Store)](${DOWNLOAD_LINKS.appStore})
-- [Windows PC and laptop](${DOWNLOAD_LINKS.windows})
+- [Windows PC and laptop (Microsoft Store)](${DOWNLOAD_LINKS.windows})
+- [Windows installer (.exe), for PCs without the Microsoft Store](${DOWNLOAD_LINKS.windowsInstaller})
 - [macOS (Mac App Store)](${DOWNLOAD_LINKS.mac})
 
 ## Key pages

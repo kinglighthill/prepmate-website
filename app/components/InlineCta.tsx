@@ -7,7 +7,7 @@ export default function InlineCta({ title, text }: { title: string; text: string
     <aside className={`card card-tint ${styles.cta}`} aria-label={title}>
       <p className={styles.title}>{title}</p>
       <p className={styles.text}>{text}</p>
-      <HeroDownload />
+      <HeroDownload placement="inline_cta" />
     </aside>
   );
 }

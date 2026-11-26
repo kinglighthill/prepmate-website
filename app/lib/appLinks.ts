@@ -4,7 +4,6 @@ export const APP_LINKS: Record<string, string> = {
   ios: "https://apps.apple.com/ng/app/prepmate-jamb-cbt-waec-prep/id6742456994",
   macos:
     "https://apps.apple.com/ng/app/prepmate-jamb-cbt-waec-prep/id6742456994",
-  windows:
-    "https://prepmate.fra1.cdn.digitaloceanspaces.com/apps/windows/prepmate-x86_64.exe",
+  windows: "https://apps.microsoft.com/detail/9N4LXHRVS59S",
   web: "https://web.myprepmate.com/",
 };

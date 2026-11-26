@@ -48,6 +48,8 @@ export const IMG = {
   storeAppStore: "/images/store/app-store.svg",
   storeWindows: "/images/store/windows.png",
   storeMac: "/images/store/mac.png",
+  // Microsoft's official "Get it from Microsoft" badge, unmodified (apps.microsoft.com/badge)
+  badgeMicrosoft: "/images/store/get-it-from-microsoft.svg",
 
   // CBT for schools
   venlearnCbtLan: "/images/venlearn/cbt-lan-generated.webp",
@@ -201,7 +203,8 @@ export const DOWNLOAD_LINKS = {
     "https://play.google.com/store/apps/details?id=com.veracone.prepmate",
   appStore:
     "https://apps.apple.com/ng/app/prepmate-jamb-cbt-waec-prep/id6742456994",
-  windows:
+  windows: "https://apps.microsoft.com/detail/9N4LXHRVS59S",
+  windowsInstaller:
     "https://prepmate.fra1.cdn.digitaloceanspaces.com/apps/windows/prepmate-x86_64.exe",
   mac: "https://apps.apple.com/ng/app/prepmate-jamb-cbt-waec-prep/id6742456994",
 };
@@ -219,7 +222,7 @@ export const STORES: {
 }[] = [
   { platform: "android", icon: IMG.storeGooglePlay, small: "Get It On", big: "Google Play", href: DOWNLOAD_LINKS.googlePlay },
   { platform: "ios", icon: IMG.storeAppStore, small: "Download on the", big: "App Store", href: DOWNLOAD_LINKS.appStore },
-  { platform: "windows", icon: IMG.storeWindows, small: "Download for", big: "Windows PC", href: DOWNLOAD_LINKS.windows },
+  { platform: "windows", icon: IMG.storeWindows, small: "Get it from", big: "Microsoft Store", href: DOWNLOAD_LINKS.windows },
   { platform: "macos", icon: IMG.storeMac, small: "Download for", big: "Mac OS", href: DOWNLOAD_LINKS.mac },
 ];
 
