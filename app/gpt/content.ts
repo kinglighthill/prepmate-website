@@ -12,8 +12,10 @@ export const GPT = {
   logo: "/images/partners/gpt/gpt-logo.png",
   /** Page hero illustration (4:3, no title: the page heading sits beside it). */
   heroImage: "/images/partners/gpt/gpt-hero.jpg",
-  /** Titled 16:9 banner: link previews and the app's featured banner_url. */
+  /** Titled 16:9 banner for the app's featured banner_url. */
   banner: "/images/partners/gpt/gpt-banner.jpg",
+  /** 1200 × 630 link-preview card (WhatsApp, social). */
+  shareImage: "/images/og/gpt-share.jpg",
 } as const;
 
 export const PRICE = "₦12,000";

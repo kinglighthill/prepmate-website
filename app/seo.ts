@@ -329,3 +329,59 @@ export function learningResourceJsonLd({
     },
   };
 }
+
+// A paid course with a live, online schedule (schema.org Course). Used for
+// partner classes such as /gpt; Google reads it for course rich results.
+export function courseJsonLd({
+  name,
+  description,
+  path,
+  provider,
+  price,
+  priceCurrency = "NGN",
+  schedule,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  provider: { name: string; url?: string };
+  price: number;
+  priceCurrency?: string;
+  // e.g. { days: ["Monday", ...], startTime: "18:00", endTime: "21:00" }
+  schedule: { days: string[]; startTime: string; endTime: string };
+}) {
+  const url = absoluteUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name,
+    description,
+    url,
+    inLanguage: "en",
+    provider: {
+      "@type": "Organization",
+      name: provider.name,
+      ...(provider.url && { url: provider.url }),
+    },
+    offers: {
+      "@type": "Offer",
+      category: "Subscription",
+      price,
+      priceCurrency,
+      availability: "https://schema.org/InStock",
+      url,
+    },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "Online",
+      location: { "@type": "VirtualLocation", url },
+      courseSchedule: {
+        "@type": "Schedule",
+        repeatFrequency: "Daily",
+        byDay: schedule.days.map((d) => `https://schema.org/${d}`),
+        startTime: schedule.startTime,
+        endTime: schedule.endTime,
+      },
+    },
+  };
+}

@@ -3,7 +3,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import JsonLd from "../components/JsonLd";
 import SectionHeader from "../components/SectionHeader";
-import { breadcrumbJsonLd, faqJsonLd, makeMetadata, webPageJsonLd } from "../seo";
+import { breadcrumbJsonLd, courseJsonLd, faqJsonLd, makeMetadata, webPageJsonLd } from "../seo";
 import AdmissionsMarquee from "./AdmissionsMarquee";
 import HighScorers from "./HighScorers";
 import { ADMISSIONS, EXPECTATIONS, FAQS, GPT, HIGH_SCORER_YEARS, PLATFORMS, RESULT_STATS, PRICE, SUBJECT_GROUPS } from "./content";
@@ -28,7 +28,7 @@ export const metadata: Metadata = makeMetadata({
     "GPT JAMB class",
     "online JAMB tutor",
   ],
-  image: GPT.banner,
+  image: GPT.shareImage,
 });
 
 // Placeholder total until GPT confirms its real count. The screenshots prove
@@ -69,6 +69,18 @@ export default function GptPage() {
             { name: TITLE, path: PATH },
           ]),
           webPageJsonLd({ name: `${TITLE} with ${partnerName}`, description, path: PATH }),
+          courseJsonLd({
+            name: TITLE,
+            description,
+            path: PATH,
+            provider: { name: partnerName },
+            price: 12000,
+            schedule: {
+              days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+              startTime: "18:00",
+              endTime: "21:00",
+            },
+          }),
           faqJsonLd([...FAQS]),
         ]}
       />
