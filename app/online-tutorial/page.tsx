@@ -93,8 +93,8 @@ export default function GptPage() {
             </div>
             <h1 className="h1">{TITLE}</h1>
             <p className="body-lg">
-              Live online classes with experienced JAMB tutors. Clear explanations, past-question
-              practice and regular tests to help you excel in UTME.
+              Prepmate helps you practise on your own. When you need a tutor for tough topics or
+              extra support for JAMB and post-UTME, Germane Primus Tutors runs live online classes.
             </p>
             <div className={styles.heroActions}>
               <RegisterButton />
