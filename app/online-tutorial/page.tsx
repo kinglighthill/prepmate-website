@@ -9,7 +9,7 @@ import HighScorers from "./HighScorers";
 import { ADMISSIONS, EXPECTATIONS, FAQS, GPT, HIGH_SCORER_YEARS, PLATFORMS, RESULT_STATS, PRICE, SUBJECT_GROUPS } from "./content";
 import styles from "./gpt.module.css";
 
-const PATH = "/gpt";
+const PATH = "/online-tutorial";
 const partnerName = GPT.fullName || GPT.name;
 const TITLE = "JAMB Online Preparatory Class";
 const description =
@@ -31,22 +31,18 @@ export const metadata: Metadata = makeMetadata({
   image: GPT.shareImage,
 });
 
-// Placeholder total until GPT confirms its real count. The screenshots prove
-// 47 offers (43 named, shown in the rows, plus 4 unnamed from 2024).
 const ADMISSIONS_SINCE_LABEL = "50+ since 2024";
 
-// Until GPT sends a sign-up link, the button scrolls to the pricing card.
-const joinHref = GPT.joinUrl || "#pricing";
-const joinExternal = Boolean(GPT.joinUrl);
 
-function JoinButton({ variant = "btn-primary" }: { variant?: string }) {
+function RegisterButton({ variant = "btn-primary" }: { variant?: string }) {
   return (
     <a
       className={`btn btn-lg ${variant}`}
-      href={joinHref}
-      {...(joinExternal ? { target: "_blank", rel: "noopener" } : {})}
+      href={GPT.registerUrl}
+      target="_blank"
+      rel="noopener"
     >
-      Join the class
+      Register now
     </a>
   );
 }
@@ -91,14 +87,8 @@ export default function GptPage() {
         <div className={`container ${styles.hero}`}>
           <div className={styles.heroText}>
             <div className={styles.partner}>
-              {GPT.logo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img className={styles.logo} src={GPT.logo} alt={`${partnerName} logo`} height={40} />
-              ) : (
-                <span className={`${styles.logo} ${styles.placeholder}`} aria-hidden="true">
-                  Logo
-                </span>
-              )}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className={styles.logo} src={GPT.logo} alt={`${partnerName} logo`} height={40} />
               <span className="tag">{partnerName} × Prepmate</span>
             </div>
             <h1 className="h1">{TITLE}</h1>
@@ -107,7 +97,7 @@ export default function GptPage() {
               practice and regular tests to help you excel in UTME.
             </p>
             <div className={styles.heroActions}>
-              <JoinButton />
+              <RegisterButton />
               <p className={styles.heroPrice}>
                 <strong>{PRICE}</strong> / 30 days
               </p>
@@ -224,7 +214,7 @@ export default function GptPage() {
               <p className="body-md">
                 Each payment covers <strong>30 days</strong> of access from the date you pay.
               </p>
-              <JoinButton />
+              <RegisterButton />
               <ul className={styles.priceNotes}>
                 <li>Instalment payment is not available.</li>
                 <li>Special Saturday classes may cost extra.</li>
@@ -264,7 +254,7 @@ export default function GptPage() {
             <p className={styles.ctaText}>
               Build your knowledge. Practise consistently. Prepare to perform.
             </p>
-            <JoinButton variant="btn-secondary" />
+            <RegisterButton variant="btn-secondary" />
             <p className={styles.ctaNote}>
               Practise on your own too with the <a href="/jamb-cbt-practice">Prepmate JAMB CBT app</a>.
             </p>

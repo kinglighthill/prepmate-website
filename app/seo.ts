@@ -48,7 +48,7 @@ export const CANONICAL_ROUTES = [
   { path: "/cbt-for-schools", priority: 0.9, changeFrequency: "monthly" },
   { path: "/lekki-headmaster", priority: 0.85, changeFrequency: "weekly" },
   { path: "/partner", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/gpt", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/online-tutorial", priority: 0.8, changeFrequency: "monthly" },
   { path: "/privacy-policy", priority: 0.35, changeFrequency: "yearly" },
   { path: "/terms-of-use", priority: 0.35, changeFrequency: "yearly" },
 ] as const;
@@ -331,7 +331,7 @@ export function learningResourceJsonLd({
 }
 
 // A paid course with a live, online schedule (schema.org Course). Used for
-// partner classes such as /gpt; Google reads it for course rich results.
+// partner classes such as /online-tutorial; Google reads it for course rich results.
 export function courseJsonLd({
   name,
   description,

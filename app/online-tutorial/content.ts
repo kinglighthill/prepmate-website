@@ -1,14 +1,12 @@
-// Content for the GPT JAMB Online Preparatory Class page (/gpt).
-// Placeholders: fill these in when GPT sends them. Empty values render a
-// labelled placeholder (images) or point the join button at the pricing card.
+// Content for the GPT JAMB Online Preparatory Class page (/online-tutorial).
 export const GPT = {
   /** Short name shown on the page. */
   name: "GPT",
   /** Full name of GPT (the acronym). Shown in the label and page title; falls back to `name`. */
   fullName: "Germane Primus Tutors",
-  /** Where "Join the class" goes: sign-up, payment or WhatsApp link. */
-  joinUrl: "",
-  /** GPT logo (square, e.g. /images/partners/gpt-logo.png). */
+  /** Google Form where students register ("Register now" buttons). */
+  registerUrl: "https://forms.gle/5VmVEeXuuLtbNkkx6",
+  /** GPT logo, cropped from GPT's 2025 flyer. */
   logo: "/images/partners/gpt/gpt-logo.png",
   /** Page hero illustration (4:3, no title: the page heading sits beside it). */
   heroImage: "/images/partners/gpt/gpt-hero.jpg",
@@ -40,7 +38,7 @@ export const SUBJECT_GROUPS = [
     subjects: ["Use of English", "Chemistry", "Biology", "Physics"],
   },
   {
-    title: "Physical Sciences",
+    title: "Physical Sciences & Engineering",
     subjects: ["Use of English", "Mathematics", "Physics", "Chemistry", "Biology"],
   },
 ] as const;
