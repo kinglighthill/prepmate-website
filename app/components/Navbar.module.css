@@ -47,6 +47,7 @@
 
 .links a {
   padding: 10px 14px;
+  white-space: nowrap;
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--ink);
@@ -149,7 +150,7 @@
   background: var(--accent-hover);
 }
 
-@media (max-width: 1180px) { /* five links need ~1180px on one line */
+@media (max-width: 1080px) { /* four links need ~1080px on one line */
   .links,
   .cta {
     display: none !important;

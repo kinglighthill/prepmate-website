@@ -14,11 +14,17 @@ const LINK_GROUPS = [
     ],
   },
   {
+    title: "Study",
+    links: [
+      { href: "/online-tutorial", label: "Online Classes" },
+      { href: "/wounds-to-wings", label: "Wounds to Wings" },
+      { href: "/lekki-headmaster", label: "Lekki Headmaster" },
+    ],
+  },
+  {
     title: "Prepmate",
     links: [
       { href: "/cbt-for-schools", label: "CBT for Schools" },
-      { href: "/wounds-to-wings", label: "Wounds to Wings" },
-      { href: "/lekki-headmaster", label: "Lekki Headmaster" },
       { href: "/partner", label: "Become a partner" },
       { href: "/jamb-cbt-practice-software-download", label: "Download for PC" },
     ],

@@ -10,6 +10,7 @@ import Testimonials from "./components/Testimonials";
 import ExploreScreens from "./components/ExploreScreens";
 import FAQ from "./components/FAQ";
 import PartnerPromo from "./components/PartnerPromo";
+import ClassesPromo from "./components/ClassesPromo";
 import CTA from "./components/CTA";
 import Footer from "./components/Footer";
 import JsonLd from "./components/JsonLd";
@@ -98,17 +99,23 @@ export default function Home() {
 
       <div className="section">
         <div className="container">
-          <ExploreScreens />
+          <ClassesPromo />
         </div>
       </div>
 
       <div className="section section-muted">
         <div className="container">
-          <PartnerPromo />
+          <ExploreScreens />
         </div>
       </div>
 
       <div className="section">
+        <div className="container">
+          <PartnerPromo />
+        </div>
+      </div>
+
+      <div className="section section-muted">
         <div className="container">
           <FAQ />
         </div>

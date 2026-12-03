@@ -307,18 +307,26 @@ export default function PartnerPage() {
             {SCREENSHOTS.map((shot) => (
               <li key={shot.title}>
                 <figure className={styles.shot}>
-                  <div className={styles.phone}>
-                    {shot.src ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img className={styles.phoneScreen} src={shot.src} alt={shot.title} loading="lazy" />
-                    ) : (
+                  {shot.src ? (
+                    // The screenshot carries its own phone frame.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      className={styles.framedShot}
+                      src={shot.src}
+                      alt={`Prepmate Partners app: ${shot.title}`}
+                      width={480}
+                      height={991}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className={styles.phone}>
                       <div className={`${styles.phoneScreen} ${styles.placeholder}`}>
                         <span>Screenshot coming soon</span>
                       </div>
-                    )}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className={styles.phoneFrame} src={IMG.phoneFrame} alt="" loading="lazy" />
-                  </div>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img className={styles.phoneFrame} src={IMG.phoneFrame} alt="" loading="lazy" />
+                    </div>
+                  )}
                   <figcaption>{shot.title}</figcaption>
                 </figure>
               </li>

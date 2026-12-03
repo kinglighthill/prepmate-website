@@ -3,10 +3,9 @@
 
 // Prepmate Partner app store links. While a link is empty its button renders
 // as "Coming soon" instead of linking anywhere.
-// TODO: add the App Store link.
 export const PARTNER_APP_LINKS = {
   googlePlay: "https://play.google.com/store/apps/details?id=com.veracone.prepmate.partner",
-  appStore: "",
+  appStore: "https://apps.apple.com/ng/app/prepmate-partners/id6830908864",
 };
 
 // Example used throughout the page: a PIN that sells for NGN 4,000
@@ -153,11 +152,13 @@ export const FAQS = [
 
 // Screenshots and short videos for the app. Leave `src` empty to show a
 // placeholder; drop files in /public/images/partner and point `src` at them.
+// Screenshots already include an iPhone frame (480 x 991), so the page shows
+// them as they are.
 export const SCREENSHOTS: { title: string; src?: string }[] = [
-  { title: "Home & earnings" },
-  { title: "Wallets" },
-  { title: "Buy activation PINs" },
-  { title: "Referrals" },
+  { title: "Home & earnings", src: "/images/partner/partner-app-home.webp" },
+  { title: "Wallets", src: "/images/partner/partner-app-wallet.webp" },
+  { title: "Buy activation PINs", src: "/images/partner/partner-app-pins.webp" },
+  { title: "Referrals", src: "/images/partner/partner-app-referral.webp" },
 ];
 
 export const VIDEOS: { title: string; src?: string; poster?: string }[] = [

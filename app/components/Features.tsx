@@ -5,7 +5,7 @@ import SectionHeader from "./SectionHeader";
 import styles from "./Features.module.css";
 
 // Stroke icons, one per FEATURES entry (same order).
-const ICONS = [
+export const FEATURE_ICONS = [
   <><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8" /><path d="M12 16v4" /></>,
   <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>,
   <><path d="M4 6h16" /><path d="M4 12h10" /><path d="M4 18h6" /><circle cx="18" cy="16" r="3" /></>,
@@ -27,7 +27,7 @@ export default function Features() {
             <li key={feature} className={styles.item}>
               <span className="icon-tile">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  {ICONS[i]}
+                  {FEATURE_ICONS[i]}
                 </svg>
               </span>
               <span>{feature}</span>

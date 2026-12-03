@@ -4,6 +4,8 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { GoogleTagManager } from '@next/third-parties/google';
 import { IMG } from "./data";
 import JsonLd from "./components/JsonLd";
+import DevHomeToggle from "./components/DevHomeToggle";
+import HomeVariantBeacon from "./components/HomeVariantBeacon";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_KEYWORDS,
@@ -102,6 +104,8 @@ export default function RootLayout({
         <GoogleTagManager gtmId="GTM-NF24M56G" />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         {children}
+        <HomeVariantBeacon />
+        {process.env.NODE_ENV === "development" && <DevHomeToggle />}
 
         {/* Analytics load once the page is idle so they don't compete with content. */}
         <Script id="gtag-init" strategy="lazyOnload">

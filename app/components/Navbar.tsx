@@ -7,13 +7,18 @@ import { IMG } from "../data";
 import DownloadButton from "./DownloadButton";
 import styles from "./Navbar.module.css";
 
+// `mobileOnly` links sit in the hamburger menu only, to keep the desktop bar
+// short (the download button and the homepage/footer cover them there).
 const LINKS = [
   { href: "/exams", label: "Exams" },
   { href: "/jamb-cbt-practice", label: "UTME 2027" },
-  { href: "/jamb-cbt-practice-software-download", label: "Download for PC" },
+  { href: "/jamb-cbt-practice-software-download", label: "Download for PC", mobileOnly: true },
+  { href: "/online-tutorial", label: "Online Classes", mobileOnly: true },
   { href: "/cbt-for-schools", label: "CBT for Schools" },
   { href: "/partner", label: "Become a Partner" },
 ];
+
+const DESKTOP_LINKS = LINKS.filter((l) => !l.mobileOnly);
 
 /** `minimal` (used on /signup) shows only the logo. */
 export default function Navbar({ minimal = false }: { minimal?: boolean }) {
@@ -37,7 +42,7 @@ export default function Navbar({ minimal = false }: { minimal?: boolean }) {
         {!minimal && (
           <>
             <div className={styles.links}>
-              {LINKS.map((l) => (
+              {DESKTOP_LINKS.map((l) => (
                 <Link key={l.href} href={l.href}>
                   {l.label}
                 </Link>

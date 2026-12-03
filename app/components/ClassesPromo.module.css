@@ -1,0 +1,119 @@
+/* Two-column promo: pitch on the left, tutor results on the right */
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-14);
+  align-items: center;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.copy h2,
+.copy p {
+  text-align: left;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 500;
+  color: var(--ink-strong);
+}
+
+.points svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+  margin-top: var(--space-2);
+}
+
+.price {
+  font-size: var(--text-sm);
+  color: var(--ink-subtle);
+}
+
+.price strong {
+  font-size: 20px;
+  color: var(--ink-strong);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-10) var(--space-8);
+  background: var(--bg);
+  box-shadow: 0 24px 48px -28px rgba(43, 44, 143, 0.35);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2xl);
+}
+
+.logo {
+  height: 48px;
+  width: auto;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.stats li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-6) var(--space-4);
+  background: var(--brand-50);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.stats strong {
+  font-family: var(--font-heading);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--brand-700);
+}
+
+.stats span {
+  font-size: var(--text-sm);
+  color: var(--ink-subtle);
+}
+
+.panelNote {
+  font-size: var(--text-sm);
+  color: var(--ink-subtle);
+}
+
+@media (max-width: 960px) {
+  .section {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+}
