@@ -47,6 +47,7 @@ export const CANONICAL_ROUTES = [
   },
   { path: "/cbt-for-schools", priority: 0.9, changeFrequency: "monthly" },
   { path: "/lekki-headmaster", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/wounds-to-wings", priority: 0.85, changeFrequency: "weekly" },
   { path: "/partner", priority: 0.8, changeFrequency: "monthly" },
   { path: "/online-tutorial", priority: 0.8, changeFrequency: "monthly" },
   { path: "/privacy-policy", priority: 0.35, changeFrequency: "yearly" },

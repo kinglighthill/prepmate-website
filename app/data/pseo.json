@@ -3419,6 +3419,37 @@
   }
  },
  "novels": {
+  "wounds-to-wings": {
+   "title": "Wounds to Wings",
+   "slug": "wounds-to-wings",
+   "author": "Samuel Adekoya",
+   "subjectSlug": "english-language",
+   "examSlugs": [
+    "jamb"
+   ],
+   "examYear": 2027,
+   "status": "coming-soon",
+   "landingPath": "/wounds-to-wings",
+   "outline": [
+    {
+     "title": "Chapter by chapter summary",
+     "slug": "chapter-summary"
+    },
+    {
+     "title": "Characters",
+     "slug": "characters"
+    },
+    {
+     "title": "Themes, setting and language",
+     "slug": "themes-setting-language"
+    },
+    {
+     "title": "Likely JAMB questions with answers",
+     "slug": "likely-questions"
+    }
+   ],
+   "outlineCount": 4
+  },
   "the-lekki-headmaster": {
    "title": "The Lekki Headmaster",
    "slug": "the-lekki-headmaster",
@@ -3500,7 +3531,9 @@
      "slug": "characterization"
     }
    ],
-   "outlineCount": 17
+   "outlineCount": 17,
+   "author": "Kabir Alabi Garba",
+   "landingPath": "/lekki-headmaster"
   },
   "antony-and-cleopatra": {
    "title": "Antony and Cleopatra",
@@ -6530,7 +6563,7 @@
     "yearCount": 23,
     "yearRange": "2004 to 2026",
     "questionFormat": "Objectives only",
-    "outlineSummary": "The Lekki Headmaster"
+    "outlineSummary": "Wounds to Wings, The Lekki Headmaster"
    },
    "content": {
     "examRef": "exams.jamb",
@@ -6549,10 +6582,12 @@
     "ctaTemplateRef": "templates.page.cta",
     "outlineType": "novels",
     "novelRefs": [
+     "novels.wounds-to-wings",
      "novels.the-lekki-headmaster"
     ],
-    "novelCount": 1,
+    "novelCount": 2,
     "outlineSummary": [
+     "Wounds to Wings",
      "The Lekki Headmaster"
     ],
     "practiceQuestionTotal": 200
@@ -12252,7 +12287,7 @@
   "featureCount": 4,
   "pageCount": 117,
   "faqTemplateCount": 11,
-  "novelCount": 20,
+  "novelCount": 21,
   "literatureTextCount": 19,
   "removedStandaloneLiteratureRoutes": true,
   "recommendedRouteTemplate": "/{examSlug}/{subjectSlug}/{featureSlug}",

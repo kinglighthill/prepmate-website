@@ -1,0 +1,235 @@
+/* Layout comes from ../lekki-headmaster/lekki.module.css; these are the
+   pieces only this page has. */
+
+.newsTag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 12px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--brand-800);
+  background: var(--brand-100);
+  border-radius: var(--radius-pill);
+}
+
+.newsDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-500);
+}
+
+/* Real cover (low-res source, so kept small) */
+.coverStage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-10) var(--space-6);
+  border-radius: var(--radius-2xl);
+  background: var(--brand-50);
+}
+
+.coverImg {
+  width: min(220px, 60%);
+  height: auto;
+  border-radius: 4px 10px 10px 4px;
+  box-shadow: 0 24px 48px -16px rgba(43, 44, 143, 0.45);
+  transform: rotate(-2deg);
+}
+
+.credit {
+  max-width: 280px;
+  font-size: 12px;
+  color: var(--ink-subtle);
+  text-align: center;
+}
+
+/* ----- Announcement ----- */
+.news {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-14);
+  align-items: start;
+}
+
+.news h2,
+.news p {
+  text-align: left;
+}
+
+.newsBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.fact {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--text-sm);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.fact dt {
+  color: var(--ink-subtle);
+}
+
+.fact dd {
+  font-weight: 600;
+  color: var(--ink-strong);
+  text-align: right;
+}
+
+/* ----- Get the book / question count ----- */
+.twoCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-8);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl, 20px);
+}
+
+.card h2,
+.card p {
+  text-align: left;
+}
+
+.card p a,
+.newsBody p a,
+.comingCopy p a {
+  color: var(--brand-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ----- What to study ----- */
+.studyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+}
+
+.studyItem {
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.studyItem h3 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-base, 16px);
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+.studyItem p {
+  font-size: var(--text-sm);
+  color: var(--ink-subtle);
+}
+
+/* ----- Coming soon ----- */
+.comingSoon {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-14);
+  align-items: center;
+  padding: var(--space-12, 48px);
+  border-radius: var(--radius-2xl);
+  background: var(--brand-50);
+}
+
+.comingCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.comingCopy h2,
+.comingCopy p {
+  text-align: left;
+}
+
+.soonBadge {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--brand-600);
+  border-radius: var(--radius-pill);
+}
+
+.comingList {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.comingList li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  font-weight: 600;
+  color: var(--ink-strong);
+  background: var(--bg);
+  border-radius: var(--radius-md);
+}
+
+.comingList svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--brand-500);
+}
+
+@media (max-width: 960px) {
+  .twoCol,
+  .comingSoon {
+    grid-template-columns: 1fr;
+  }
+  .studyGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .comingSoon {
+    gap: var(--space-8);
+    padding: var(--space-8);
+  }
+  .news {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+}
+
+@media (max-width: 520px) {
+  .studyGrid {
+    grid-template-columns: 1fr;
+  }
+  .comingSoon,
+  .card {
+    padding: var(--space-6);
+  }
+}

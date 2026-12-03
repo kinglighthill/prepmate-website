@@ -174,9 +174,23 @@ export default async function PseoLeafPage({
                     return (
                       <div key={novel.slug} className={styles.group}>
                         <h3 className={styles.groupTitle}>
-                          {novel.title}
+                          {novel.landingPath ? (
+                            <Link href={novel.landingPath}>{novel.title}</Link>
+                          ) : (
+                            novel.title
+                          )}
+                          {novel.author ? ` by ${novel.author}` : ""}
                           {label ? ` — ${label}` : ""}
                         </h3>
+                        {(novel.examYear || novel.status === "coming-soon") && (
+                          <p className={styles.textMeta}>
+                            {novel.examYear ? `Reading text for UTME ${novel.examYear}` : ""}
+                            {novel.examYear && novel.status === "coming-soon" ? " · " : ""}
+                            {novel.status === "coming-soon"
+                              ? "Coming soon to Prepmate"
+                              : ""}
+                          </p>
+                        )}
                         {novel.outline && (
                           <ul className={styles.topicList}>
                             {novel.outline.map((item) => (

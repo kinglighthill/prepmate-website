@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Testimonials from "../components/Testimonials";
@@ -71,6 +72,9 @@ export default function LekkiHeadmasterPage() {
       <section className="page-hero">
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
+            <Link href="/wounds-to-wings" className={styles.newTextLink}>
+              Writing UTME 2027? The new JAMB novel is <strong>Wounds to Wings</strong> →
+            </Link>
             <div className={styles.heroTitleRow}>
               <span className={styles.jambBadge}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}

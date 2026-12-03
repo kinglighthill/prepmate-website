@@ -37,6 +37,13 @@ export interface PseoNovel {
   examSlugs: string[];
   practiceQuestions?: { count?: number; maxCount?: number; basis: string };
   outline?: PseoNovelOutlineItem[];
+  author?: string;
+  /** UTME year the text is set for, when it changes year to year (JAMB reading text). */
+  examYear?: number;
+  /** "coming-soon": announced, but the study material is not in the app yet. */
+  status?: "available" | "coming-soon";
+  /** Standalone landing page for the text, linked from the novels listing. */
+  landingPath?: string;
 }
 
 export function novelQuestionLabel(novel: PseoNovel): string | null {
