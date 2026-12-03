@@ -1,6 +1,6 @@
 // Home page A/B test: v1 is app/page.tsx, v2 is app/home-v2/page.tsx.
 // proxy.ts assigns each visitor a variant and stores it in this cookie;
-// HomeVariantBeacon reads it to label the visit in Google Analytics.
+// HomeAnalytics reads it to label home page events in Google Analytics.
 // Turn the test on with the env var HOME_AB_TEST=on (Netlify site settings).
 
 export const HOME_VARIANT_COOKIE = "home_variant";
