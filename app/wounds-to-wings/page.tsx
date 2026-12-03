@@ -234,8 +234,10 @@ export default function WoundsToWingsPage() {
               If you are writing UTME 2027, Wounds to Wings is the book to read.
             </p>
             <p className="body-lg">
-              Full details, including the chapter by chapter summary, will be
-              added to this page shortly. Bookmark it and check back.
+              The full Wounds to Wings study guide, with chapter by chapter
+              summaries and likely questions, is coming soon to the{" "}
+              <strong>Prepmate app</strong>. Download it now and it will appear
+              in your app as soon as it&apos;s ready.
             </p>
             <p className="body-lg">
               The novel is examined in <strong>Use of English</strong>, which every
