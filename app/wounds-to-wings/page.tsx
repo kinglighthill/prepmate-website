@@ -211,10 +211,6 @@ export default function WoundsToWingsPage() {
               unoptimized
               className={own.coverImg}
             />
-            <figcaption className={own.credit}>
-              Cover of <cite>Wounds to Wings</cite> by Samuel Adekoya. Shown for
-              identification.
-            </figcaption>
           </figure>
         </div>
       </section>
