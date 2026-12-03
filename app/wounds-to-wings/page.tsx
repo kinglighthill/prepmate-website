@@ -44,6 +44,7 @@ export const metadata: Metadata = makeMetadata({
     "JAMB novel questions",
     "Lekki Headmaster replacement",
   ],
+  image: "/images/og/wounds-to-wings-share.jpg",
 });
 
 const PLATFORMS = [
