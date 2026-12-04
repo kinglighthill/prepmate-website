@@ -1,0 +1,678 @@
+/* /partner/webinar. Shares the partner page look (partner.module.css) and the
+   design tokens in globals.css; only webinar-specific pieces live here. */
+
+/* ----- Session list ----- */
+.register {
+  scroll-margin-top: 72px;
+}
+
+.sessionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-5);
+  width: 100%;
+}
+
+.sessionGrid > li {
+  display: flex;
+}
+
+.sessionCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-6);
+  color: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.sessionCard:hover {
+  border-color: var(--brand-300);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.sessionCard:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sessionCardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+/* Day and month, like a desk calendar */
+.dateTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  line-height: 1;
+}
+
+.dateTileDay {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.dateTileMonth {
+  margin-top: 4px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sessionName {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: var(--leading-snug);
+  color: var(--ink-strong);
+}
+
+.sessionDate {
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.sessionMeta,
+.sessionDesc {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.sessionDesc {
+  line-height: var(--leading-body);
+}
+
+.clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.sessionCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--space-4);
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.sessionCta svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.15s ease;
+}
+
+.sessionCard:hover .sessionCta svg {
+  transform: translateX(3px);
+}
+
+/* No sessions: centred waitlist form */
+.waitlist {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.waitlist .formCard {
+  width: 100%;
+  max-width: 560px;
+}
+
+/* ----- Session page ----- */
+.detailHeroInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 860px;
+  text-align: center;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.back:hover {
+  color: var(--accent-text);
+}
+
+.back svg {
+  width: 16px;
+  height: 16px;
+}
+
+.detailMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.detailMeta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detailMeta svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.detailMeta li:first-child {
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.registerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.details > section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.detailsTitle {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: var(--tracking-heading);
+  color: var(--ink-strong);
+}
+
+.detailsText {
+  line-height: var(--leading-body);
+  color: var(--ink);
+}
+
+.learnList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.learnList li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid var(--line-strong);
+}
+
+.timeline li {
+  position: relative;
+  padding: var(--space-2) 0 var(--space-2) var(--space-5);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--ink);
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.timeline strong {
+  color: var(--ink-strong);
+}
+
+.fullNotice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.others {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  scroll-margin-top: 96px;
+}
+
+.spots {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.spotsFull {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-subtle);
+}
+
+/* ----- Form ----- */
+.formCard {
+  padding: var(--space-8);
+}
+
+/* Keeps the form in view while the details scroll past (desktop only) */
+.formSticky {
+  position: sticky;
+  top: 96px;
+}
+
+.formHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.formSession {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+.formSession span {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+/* Reserves roughly the form's height while it loads (no layout shift). */
+.formFallback {
+  min-height: 900px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.formTitle {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: var(--tracking-heading);
+  color: var(--ink-strong);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  border: 0;
+}
+
+.field > label,
+.field legend {
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.field legend {
+  margin-bottom: var(--space-2);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 50px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font: inherit;
+  font-size: 16px; /* 16px stops iOS zooming in on focus */
+  color: var(--ink-strong);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.field select {
+  appearance: none;
+  padding-right: var(--space-10);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6378' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 18px;
+  cursor: pointer;
+}
+
+.field input::placeholder {
+  color: var(--ink-subtle);
+  opacity: 0.8;
+}
+
+.field input:hover,
+.field select:hover {
+  border-color: var(--brand-300);
+}
+
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: none;
+  border-color: var(--brand-500);
+  background-color: var(--bg);
+  box-shadow: var(--focus-ring);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: #c62828;
+}
+
+.hint {
+  font-size: var(--text-xs);
+  color: var(--ink-subtle);
+}
+
+.fieldError,
+.formError {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: #c62828;
+}
+
+.formError {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: #fdecec;
+}
+
+/* Yes / Not yet */
+.choices {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.choice {
+  position: relative;
+  flex: 1;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.choice span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.choice span:hover {
+  border-color: var(--brand-300);
+}
+
+.choice input:checked + span {
+  border-color: var(--accent);
+  background: var(--surface-tint);
+  color: var(--accent-text);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.choice input:focus-visible + span {
+  box-shadow: var(--focus-ring);
+}
+
+.sessionChoiceTitle {
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+
+/* SMS consent */
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.consent input {
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Off-screen, not display:none (some bots skip hidden fields) */
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.waitlistNote {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--ink);
+}
+
+.submit {
+  width: 100%;
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.legal {
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--ink-subtle);
+  text-align: center;
+}
+
+.legal a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ----- Success ----- */
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.successBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #16a34a;
+  box-shadow: 0 0 0 8px #f0fdf4;
+}
+
+.successTitle {
+  margin-top: var(--space-2);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: var(--tracking-heading);
+  color: var(--ink-strong);
+}
+
+.successTitle:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.successText {
+  max-width: 34em;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--ink-muted);
+}
+
+.successText strong {
+  color: var(--ink-strong);
+  overflow-wrap: anywhere;
+}
+
+.successSession {
+  width: 100%;
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--surface-tint);
+}
+
+.successDate {
+  margin-top: var(--space-1);
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.successLocal {
+  font-size: var(--text-xs);
+  color: var(--ink-subtle);
+}
+
+.manageLink {
+  font-weight: 600;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.calendarButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.successAppText {
+  margin-top: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+  width: 100%;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+/* ----- FAQ footer link ----- */
+.moreLink {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.moreLink a {
+  font-weight: 600;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 960px) {
+  .registerGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-10);
+  }
+  .formSticky {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .formCard {
+    padding: var(--space-6) var(--space-5);
+  }
+  .sessionCard {
+    padding: var(--space-5);
+  }
+  .sessionGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .calendarButtons {
+    flex-direction: column;
+    width: 100%;
+  }
+  .calendarButtons :global(.btn) {
+    width: 100%;
+  }
+}
