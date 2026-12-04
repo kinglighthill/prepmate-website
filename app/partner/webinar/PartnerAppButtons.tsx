@@ -2,15 +2,6 @@ import { IMG } from "../../data";
 import { PARTNER_APP_LINKS } from "../content";
 import styles from "../partner.module.css";
 
-// Uses the shared partner app links; the App Store listing is filled in here
-// until PARTNER_APP_LINKS.appStore is set in ../content.ts.
-const LINKS = {
-  googlePlay: PARTNER_APP_LINKS.googlePlay,
-  appStore:
-    PARTNER_APP_LINKS.appStore ||
-    "https://apps.apple.com/ng/app/prepmate-partners/id6830908864",
-};
-
 const STORE_BUTTONS = [
   { key: "googlePlay", icon: IMG.storeGooglePlay, small: "Get it on", big: "Google Play" },
   { key: "appStore", icon: IMG.storeAppStore, small: "Download on the", big: "App Store" },
@@ -24,7 +15,7 @@ export default function PartnerAppButtons({ tone = "light" }: { tone?: "light" |
         <a
           key={store.key}
           className={styles.store}
-          href={LINKS[store.key]}
+          href={PARTNER_APP_LINKS[store.key]}
           target="_blank"
           rel="noopener"
         >

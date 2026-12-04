@@ -623,14 +623,56 @@
   gap: var(--space-3);
 }
 
-.successAppText {
-  margin-top: var(--space-4);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--line);
+/* Partner app: download and sign-up prompt after registering */
+.appStep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
   width: 100%;
-  font-size: var(--text-sm);
-  font-weight: 600;
+  margin-top: var(--space-4);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.appStepPrompt {
+  padding: var(--space-6) var(--space-5);
+  border: 1px solid var(--brand-200);
+  border-radius: var(--radius-md);
+  background: var(--surface-tint);
+}
+
+.appStepTitle {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 20px;
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-heading);
   color: var(--ink-strong);
+}
+
+.appStepText {
+  max-width: 34em;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--ink);
+}
+
+.appStepList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-left: 1.4em;
+  list-style: decimal;
+  text-align: left;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--ink);
+}
+
+.appStepList li::marker {
+  font-weight: 700;
+  color: var(--accent-text);
 }
 
 /* ----- FAQ footer link ----- */

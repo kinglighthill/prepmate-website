@@ -144,7 +144,9 @@ export default function WebinarForm({ session }: { session: SessionOption | null
   };
 
   if (status === "success" && result) {
-    return <Success result={result} email={email} sms={smsOptIn} />;
+    return (
+      <Success result={result} email={email} sms={smsOptIn} isPartner={alreadyPartner === "Yes"} />
+    );
   }
 
   const submitting = status === "submitting";
@@ -423,7 +425,50 @@ function localTime(iso: string) {
   }
 }
 
-function Success({ result, email, sms }: { result: Result; email: string; sms: boolean }) {
+/** What to do next with the Partner app: people who aren't partners yet (or
+ * didn't say) are asked to download it and sign up before the session. */
+function AppNextStep({ isPartner }: { isPartner: boolean }) {
+  if (isPartner) {
+    return (
+      <div className={styles.appStep}>
+        <h3 className={styles.appStepTitle}>Have the Partner app ready</h3>
+        <p className={styles.appStepText}>
+          Open the Prepmate Partner app before the session and make sure it&apos;s up to date, so you
+          can follow along.
+        </p>
+        <PartnerAppButtons />
+      </div>
+    );
+  }
+  return (
+    <div className={`${styles.appStep} ${styles.appStepPrompt}`}>
+      <span className="tag">Next step</span>
+      <h3 className={styles.appStepTitle}>Download the Prepmate Partner app and sign up</h3>
+      <p className={styles.appStepText}>
+        Not a partner yet? Get the free app and create your account before the session, so you can
+        follow along and make your first sale straight after.
+      </p>
+      <ol className={styles.appStepList}>
+        <li>Download the Prepmate Partner app for Android or iPhone below.</li>
+        <li>Open it and create your free partner account.</li>
+        <li>Join the webinar and we&apos;ll show you the rest.</li>
+      </ol>
+      <PartnerAppButtons />
+    </div>
+  );
+}
+
+function Success({
+  result,
+  email,
+  sms,
+  isPartner,
+}: {
+  result: Result;
+  email: string;
+  sms: boolean;
+  isPartner: boolean;
+}) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     headingRef.current?.focus();
@@ -517,8 +562,7 @@ function Success({ result, email, sms }: { result: Result; email: string; sms: b
         </>
       )}
 
-      <p className={styles.successAppText}>Get the free Prepmate Partner app ready before the session:</p>
-      <PartnerAppButtons />
+      <AppNextStep isPartner={isPartner} />
     </section>
   );
 }
