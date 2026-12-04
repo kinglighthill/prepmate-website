@@ -50,6 +50,7 @@ export const CANONICAL_ROUTES = [
   { path: "/wounds-to-wings", priority: 0.85, changeFrequency: "weekly" },
   { path: "/partner", priority: 0.8, changeFrequency: "monthly" },
   { path: "/online-tutorial", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/partner/webinar", priority: 0.7, changeFrequency: "weekly" },
   { path: "/privacy-policy", priority: 0.35, changeFrequency: "yearly" },
   { path: "/terms-of-use", priority: 0.35, changeFrequency: "yearly" },
 ] as const;

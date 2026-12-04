@@ -121,6 +121,9 @@ export default function PartnerPage() {
             Partner app, sell them to students at the normal price, and earn profit.
           </p>
           <PartnerAppButtons />
+          <a href="/partner/webinar" className="btn btn-secondary btn-sm">
+            Join our free onboarding webinar
+          </a>
           <ul className={styles.heroFacts}>
             <li>Free to join</li>
             <li>Android &amp; iOS</li>
