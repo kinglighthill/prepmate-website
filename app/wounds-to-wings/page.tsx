@@ -24,7 +24,7 @@ const TITLE = "Wounds to Wings: JAMB 2027 Novel Summary and Questions";
 const COVER = "/images/wounds-to-wings/cover.jpg";
 
 const description =
-  "Wounds to Wings by Samuel Adekoya is the JAMB novel for UTME 2027. See what changed, how to get the book, what to study and how many questions to expect.";
+  "Wounds to Wings by Samuel Adekoya is the JAMB novel for UTME 2027. Study the summary and analysis of all 11 chapters and 220 practice questions on Prepmate.";
 
 export const metadata: Metadata = makeMetadata({
   title: TITLE,
@@ -35,6 +35,8 @@ export const metadata: Metadata = makeMetadata({
     "Wounds to Wings summary",
     "Wounds to Wings chapter summary",
     "Wounds to Wings questions and answers",
+    "Wounds to Wings practice questions",
+    "Wounds to Wings chapter analysis",
     "Wounds to Wings Samuel Adekoya",
     "JAMB novel 2027",
     "JAMB 2027 novel",
@@ -72,7 +74,7 @@ const FACTS = [
   { label: "Exam", value: "JAMB UTME 2027" },
   { label: "Paper", value: "Use of English (compulsory)" },
   { label: "Replaces", value: "The Lekki Headmaster" },
-  { label: "On Prepmate", value: "Coming soon" },
+  { label: "On Prepmate", value: "11 chapters · 220 questions" },
 ];
 
 const STUDY_AREAS = [
@@ -84,12 +86,11 @@ const STUDY_AREAS = [
   { title: "Small details", body: "Names, places and numbers. These are easy marks that many candidates miss." },
 ];
 
-const COMING = [
-  "Chapter by chapter summary",
-  "Character analysis",
-  "Themes, setting and language",
-  "Likely JAMB questions with answers",
-  "Timed CBT practice on the novel",
+const GUIDE = [
+  "Summary of all 11 chapters",
+  "Analysis of every chapter",
+  "20 practice questions per chapter",
+  "220 practice questions in total",
 ];
 
 const FAQS = [
@@ -119,11 +120,11 @@ const FAQS = [
   },
   {
     q: "Is there a Wounds to Wings summary and questions?",
-    a: "Prepmate is preparing a chapter by chapter summary, character and theme analysis, and likely questions with answers for Wounds to Wings. They will appear in the Prepmate app as soon as they are ready, without needing an app update.",
+    a: "Yes. The Prepmate app has a summary and analysis of all 11 chapters of Wounds to Wings, with 20 practice questions on each chapter: 220 questions in total. Download Prepmate on Android, iPhone, Windows or Mac to start.",
   },
   {
-    q: "Where can I practise JAMB Use of English questions now?",
-    a: "Prepmate has JAMB Use of English past questions with answers and timed CBT practice on Android, iPhone, Windows and Mac. You can start now and add Wounds to Wings when it arrives.",
+    q: "Where can I practise Wounds to Wings and JAMB Use of English questions?",
+    a: "On Prepmate. Alongside the 220 Wounds to Wings practice questions, it has JAMB Use of English past questions and timed CBT practice on Android, iPhone, Windows and Mac.",
   },
 ];
 
@@ -179,10 +180,10 @@ export default function WoundsToWingsPage() {
               <h1 className={`h1 ${styles.heroTitle}`}>Wounds to Wings</h1>
             </div>
             <p className={`body-lg ${styles.heroText}`}>
-              by Samuel Adekoya, the JAMB novel for the 2027 UTME. Chapter
-              summaries and likely questions are <strong>coming soon to
-              Prepmate</strong>. Download now and they will appear in your app
-              the moment they are ready.
+              by Samuel Adekoya, the JAMB novel for the 2027 UTME.
+              <br />
+              <strong>Chapter by chapter summary and analysis, including 220
+              practice questions</strong>, now on Prepmate.
             </p>
 
             <DownloadRow />
@@ -235,10 +236,9 @@ export default function WoundsToWingsPage() {
               If you are writing UTME 2027, Wounds to Wings is the book to read.
             </p>
             <p className="body-lg">
-              The full Wounds to Wings study guide, with chapter by chapter
-              summaries and likely questions, is coming soon to the{" "}
-              <strong>Prepmate app</strong>. Download it now and it will appear
-              in your app as soon as it&apos;s ready.
+              The full Wounds to Wings study guide is now in the{" "}
+              <strong>Prepmate app</strong>: a summary and analysis of all 11
+              chapters, with 20 practice questions on each chapter.
             </p>
             <p className="body-lg">
               The novel is examined in <strong>Use of English</strong>, which every
@@ -276,8 +276,8 @@ export default function WoundsToWingsPage() {
               JAMB does not publish a fixed number, but past reading texts have
               usually produced <strong>about four to six questions</strong> in Use
               of English, testing events, characters, themes and small details.
-              Read the full book and practise questions on it, rather than relying
-              on a summary alone.
+              Read the full book, then test yourself with the 220 practice
+              questions on Prepmate, rather than relying on a summary alone.
             </p>
           </section>
         </div>
@@ -298,33 +298,31 @@ export default function WoundsToWingsPage() {
         </section>
       </div>
 
-      {/* Coming soon on Prepmate */}
+      {/* Study guide on Prepmate */}
       <div className="section">
-        <section className={`container ${own.comingSoon}`} aria-labelledby="chapter-summary">
-          <div className={own.comingCopy}>
-            <span className={own.soonBadge}>Coming soon</span>
+        <section className={`container ${own.guide}`} aria-labelledby="chapter-summary">
+          <div className={own.guideCopy}>
+            <span className={own.guideBadge}>Now on Prepmate</span>
             <h2 id="chapter-summary" className="h2">
               Wounds to Wings chapter by chapter summary
             </h2>
             <p className="body-lg">
-              Our team is preparing a full Wounds to Wings study guide, just like our{" "}
-              <Link href="/lekki-headmaster">Lekki Headmaster guide</Link>. It
-              arrives inside the Prepmate app as a content update, so you
-              don&apos;t need to reinstall anything.
+              Study all 11 chapters of Wounds to Wings in the Prepmate app, each
+              with a summary and analysis, just like our{" "}
+              <Link href="/lekki-headmaster">Lekki Headmaster guide</Link>.
             </p>
             <p className="body-lg">
-              Download Prepmate today, start on{" "}
-              <Link href="/jamb-cbt-practice">JAMB Use of English and CBT practice</Link>,
-              and Wounds to Wings will be waiting for you when it lands.
+              Then test yourself with 20 practice questions per chapter, 220 in
+              total, alongside{" "}
+              <Link href="/jamb-cbt-practice">JAMB Use of English and CBT practice</Link>.
             </p>
             <DownloadRow />
           </div>
-          <ul className={own.comingList}>
-            {COMING.map((c) => (
+          <ul className={own.guideList}>
+            {GUIDE.map((c) => (
               <li key={c}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 7v5l3 2" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m5 12 5 5 9-10" />
                 </svg>
                 {c}
               </li>

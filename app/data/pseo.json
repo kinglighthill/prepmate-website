@@ -3428,27 +3428,59 @@
     "jamb"
    ],
    "examYear": 2027,
-   "status": "coming-soon",
+   "status": "available",
    "landingPath": "/wounds-to-wings",
    "outline": [
     {
-     "title": "Chapter by chapter summary",
-     "slug": "chapter-summary"
+     "title": "Chapter 1: summary and analysis",
+     "slug": "chapter-1"
     },
     {
-     "title": "Characters",
-     "slug": "characters"
+     "title": "Chapter 2: summary and analysis",
+     "slug": "chapter-2"
     },
     {
-     "title": "Themes, setting and language",
-     "slug": "themes-setting-language"
+     "title": "Chapter 3: summary and analysis",
+     "slug": "chapter-3"
     },
     {
-     "title": "Likely JAMB questions with answers",
-     "slug": "likely-questions"
+     "title": "Chapter 4: summary and analysis",
+     "slug": "chapter-4"
+    },
+    {
+     "title": "Chapter 5: summary and analysis",
+     "slug": "chapter-5"
+    },
+    {
+     "title": "Chapter 6: summary and analysis",
+     "slug": "chapter-6"
+    },
+    {
+     "title": "Chapter 7: summary and analysis",
+     "slug": "chapter-7"
+    },
+    {
+     "title": "Chapter 8: summary and analysis",
+     "slug": "chapter-8"
+    },
+    {
+     "title": "Chapter 9: summary and analysis",
+     "slug": "chapter-9"
+    },
+    {
+     "title": "Chapter 10: summary and analysis",
+     "slug": "chapter-10"
+    },
+    {
+     "title": "Chapter 11: summary and analysis",
+     "slug": "chapter-11"
     }
    ],
-   "outlineCount": 4
+   "outlineCount": 11,
+   "practiceQuestions": {
+    "count": 220,
+    "basis": "20 practice questions on each of the 11 chapters"
+   }
   },
   "the-lekki-headmaster": {
    "title": "The Lekki Headmaster",
@@ -6590,7 +6622,7 @@
      "Wounds to Wings",
      "The Lekki Headmaster"
     ],
-    "practiceQuestionTotal": 200
+    "practiceQuestionTotal": 420
    }
   },
   {
