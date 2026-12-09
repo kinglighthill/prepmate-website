@@ -5,6 +5,9 @@ import type { Webinar } from "../../lib/crm";
 
 export const WEBINARS_PATH = "/partner/webinar";
 export const webinarPath = (id: number) => `${WEBINARS_PATH}/${id}`;
+/** Confirmation after any sign-up: one fixed URL for every webinar (ads count
+ * sign-ups by it), so it carries no session id or query string. */
+export const REGISTERED_PATH = `${WEBINARS_PATH}/registered`;
 
 export const WEBINAR_TIMEZONE = "Africa/Lagos";
 export const WEBINAR_TZ_LABEL = "WAT";
