@@ -675,6 +675,16 @@
   color: var(--accent-text);
 }
 
+/* ----- Confirmation page (/partner/webinar/registered) ----- */
+.registered {
+  padding-bottom: var(--space-12);
+}
+
+.registeredCard {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
 /* ----- FAQ footer link ----- */
 .moreLink {
   font-size: var(--text-sm);
