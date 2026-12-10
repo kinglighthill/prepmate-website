@@ -15,7 +15,12 @@ import { WEBINAR_DESCRIPTION, eventJsonLd } from "./events";
 import partner from "../partner.module.css";
 import styles from "./webinar.module.css";
 
-export const revalidate = 60;
+// Rendered at request time, never during `next build`, so the build never calls
+// the CRM or needs its API key. The CRM response itself is still cached for 60s
+// (see getUpcomingWebinars), so visits don't each hit the CRM. `revalidate = 0`
+// rather than `dynamic = "force-dynamic"`: the latter would make that fetch
+// no-store too.
+export const revalidate = 0;
 
 export const metadata: Metadata = makeMetadata({
   title: "Free Prepmate Partner Webinar: Learn to Earn Selling PINs",
