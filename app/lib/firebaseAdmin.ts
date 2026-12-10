@@ -1,3 +1,6 @@
+// Server-only: holds service-account credentials. The build fails if a client
+// component ever imports this file.
+import "server-only";
 import { cert, getApps, initializeApp } from "firebase-admin/app";
 import { initializeFirestore, type Firestore } from "firebase-admin/firestore";
 

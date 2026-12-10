@@ -1,6 +1,8 @@
 // Server-only client for the Veracone CRM (partner webinars).
 // Never import this from a client component: it reads CRM_API_KEY, which must
 // stay on the server. The browser talks to /api/partner/webinar instead.
+// The import below makes the build fail if a client component ever imports it.
+import "server-only";
 
 export const WEBINAR_PRODUCT = "prepmate-partner";
 
