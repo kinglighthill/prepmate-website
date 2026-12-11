@@ -4,7 +4,10 @@ export const GPT = {
   name: "GPT",
   /** Full name of GPT (the acronym). Shown in the label and page title; falls back to `name`. */
   fullName: "Germane Primus Tutors",
-  /** Google Form where students register ("Register now" buttons). */
+  /** Class WhatsApp community: the page's main call to action. Payment
+   *  details, class links and updates are shared there. */
+  whatsappGroupUrl: "https://chat.whatsapp.com/LEVRXTg8Vb98zpvVJnCa4Y",
+  /** Google Form for students who prefer to register first (secondary link). */
   registerUrl: "https://forms.gle/5VmVEeXuuLtbNkkx6",
   /** GPT logo, cropped from GPT's 2025 flyer. */
   logo: "/images/partners/gpt/gpt-logo.png",
@@ -15,6 +18,14 @@ export const GPT = {
   /** 1200 × 630 link-preview card (WhatsApp, social). */
   shareImage: "/images/og/gpt-share.jpg",
 } as const;
+
+/** What students get in the WhatsApp group (shown beside the join buttons). */
+export const GROUP_PERKS = [
+  "Class timetable and Google Meet links",
+  "Free classes, announced only in the group",
+  "How to pay and start your 30 days",
+  "Updates and answers from the tutors",
+];
 
 export const PRICE = "₦12,000";
 

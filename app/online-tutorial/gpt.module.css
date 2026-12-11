@@ -69,6 +69,47 @@
   color: var(--ink-strong);
 }
 
+.groupInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  max-width: 440px;
+}
+
+.groupTitle {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.groupList {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.groupList li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.groupList li::before {
+  content: "✓";
+  color: #25d366;
+  font-weight: 700;
+}
+
+.priceJoinNote {
+  font-size: var(--text-sm);
+  color: var(--ink-subtle);
+}
+
 .heroFacts {
   display: flex;
   flex-wrap: wrap;

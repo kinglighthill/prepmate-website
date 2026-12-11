@@ -6,7 +6,7 @@ import SectionHeader from "../components/SectionHeader";
 import { breadcrumbJsonLd, courseJsonLd, faqJsonLd, makeMetadata, webPageJsonLd } from "../seo";
 import AdmissionsMarquee from "./AdmissionsMarquee";
 import HighScorers from "./HighScorers";
-import { ADMISSIONS, EXPECTATIONS, FAQS, GPT, HIGH_SCORER_YEARS, PLATFORMS, RESULT_STATS, PRICE, SUBJECT_GROUPS } from "./content";
+import { ADMISSIONS, EXPECTATIONS, FAQS, GPT, GROUP_PERKS, HIGH_SCORER_YEARS, PLATFORMS, RESULT_STATS, PRICE, SUBJECT_GROUPS } from "./content";
 import styles from "./gpt.module.css";
 
 const PATH = "/online-tutorial";
@@ -34,15 +34,20 @@ export const metadata: Metadata = makeMetadata({
 const ADMISSIONS_SINCE_LABEL = "50+ since 2024";
 
 
-function RegisterButton({ variant = "btn-primary" }: { variant?: string }) {
+/** Main call to action: the class WhatsApp group, where payment details,
+ *  class links and updates are shared. */
+function JoinGroupButton({ variant = "btn-primary" }: { variant?: string }) {
   return (
     <a
       className={`btn btn-lg ${variant}`}
-      href={GPT.registerUrl}
+      href={GPT.whatsappGroupUrl}
       target="_blank"
       rel="noopener"
     >
-      Register now
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.13c-.24.69-1.43 1.32-1.97 1.37-.5.05-.97.23-3.27-.68-2.77-1.09-4.53-3.93-4.67-4.11-.13-.18-1.11-1.48-1.11-2.83 0-1.34.71-2 .96-2.28.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.23.55.77 1.89.84 2.03.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.35Z" />
+      </svg>
+      Join the WhatsApp group
     </a>
   );
 }
@@ -97,10 +102,18 @@ export default function GptPage() {
               extra support for JAMB and post-UTME, Germane Primus Tutors runs live online classes.
             </p>
             <div className={styles.heroActions}>
-              <RegisterButton />
+              <JoinGroupButton />
               <p className={styles.heroPrice}>
                 <strong>{PRICE}</strong> / 30 days
               </p>
+            </div>
+            <div className={styles.groupInfo}>
+              <p className={styles.groupTitle}>In the group</p>
+              <ul className={styles.groupList}>
+                {GROUP_PERKS.map((perk) => (
+                  <li key={perk}>{perk}</li>
+                ))}
+              </ul>
             </div>
             <ul className={styles.heroFacts}>
               <li>Live on Google Meet</li>
@@ -214,7 +227,10 @@ export default function GptPage() {
               <p className="body-md">
                 Each payment covers <strong>30 days</strong> of access from the date you pay.
               </p>
-              <RegisterButton />
+              <JoinGroupButton />
+              <p className={styles.priceJoinNote}>
+                Payment details are shared in the WhatsApp group.
+              </p>
               <ul className={styles.priceNotes}>
                 <li>Instalment payment is not available.</li>
                 <li>Special Saturday classes may cost extra.</li>
@@ -254,7 +270,10 @@ export default function GptPage() {
             <p className={styles.ctaText}>
               Build your knowledge. Practise consistently. Prepare to perform.
             </p>
-            <RegisterButton variant="btn-secondary" />
+            <JoinGroupButton variant="btn-secondary" />
+            <p className={styles.ctaNote}>
+              Class links, free classes and updates are shared in the group.
+            </p>
             <p className={styles.ctaNote}>
               Practise on your own too with the <a href="/jamb-cbt-practice">Prepmate JAMB CBT app</a>.
             </p>
