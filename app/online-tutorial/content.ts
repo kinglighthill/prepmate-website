@@ -7,8 +7,8 @@ export const GPT = {
   /** Class WhatsApp community: the page's main call to action. Payment
    *  details, class links and updates are shared there. */
   whatsappGroupUrl: "https://chat.whatsapp.com/LEVRXTg8Vb98zpvVJnCa4Y",
-  /** Google Form for students who prefer to register first (secondary link). */
-  registerUrl: "https://forms.gle/5VmVEeXuuLtbNkkx6",
+  /** Sign-up page on Gettyversity (GPT's platform, with Prepmate's affiliate ID). */
+  registerUrl: "https://www.gettyversity.com/signUp?institution=2&affiliateId=1274",
   /** GPT logo, cropped from GPT's 2025 flyer. */
   logo: "/images/partners/gpt/gpt-logo.png",
   /** Page hero illustration (4:3, no title: the page heading sits beside it). */

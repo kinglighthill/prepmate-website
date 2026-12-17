@@ -150,7 +150,7 @@ export const FAQS = [
   },
 ];
 
-// Screenshots and short videos for the app. Leave `src` empty to show a
+// Screenshots for the app. Leave `src` empty to show a
 // placeholder; drop files in /public/images/partner and point `src` at them.
 // Screenshots already include an iPhone frame (480 x 991), so the page shows
 // them as they are.
@@ -161,9 +161,22 @@ export const SCREENSHOTS: { title: string; src?: string }[] = [
   { title: "Referrals", src: "/images/partner/partner-app-referral.webp" },
 ];
 
-export const VIDEOS: { title: string; src?: string; poster?: string }[] = [
-  { title: "What is Prepmate Partner?" },
-  { title: "Top up and get your PPD" },
-  { title: "Buy and sell your first PIN" },
-  { title: "Earn more with referrals" },
+// YouTube videos (Prepmate channel). `id` is the part after youtu.be/ or ?v=.
+export const VIDEO_OVERVIEW = {
+  id: "lfkST7hJ-xE",
+  title: "Prepmate Partner quick overview",
+  duration: "4:45",
+};
+
+// "Prepmate Partner Tutorials" playlist, in playlist order.
+export const VIDEO_PLAYLIST_URL = "https://www.youtube.com/playlist?list=PLTO8R3gTSTRA";
+export const VIDEOS: { id: string; title: string; duration?: string }[] = [
+  { id: "PdMjkLb7E2o", title: "Download and sign up", duration: "3:25" },
+  { id: "RxqHUQiEPlw", title: "App overview", duration: "5:35" },
+  { id: "vbgnvRLgknE", title: "Wallets", duration: "10:51" },
+  { id: "oLuZepekwEY", title: "Buy and use activation PINs", duration: "13:04" },
+  { id: "Kb8lyT6hUtU", title: "Referrals", duration: "12:13" },
+  { id: "rnWtOxXSHxA", title: "Earnings", duration: "4:04" },
+  { id: "ODxSCldtFnk", title: "Rewards", duration: "6:27" },
+  { id: "bKvSF3x7Kps", title: "Profile, settings and security", duration: "1:32" },
 ];

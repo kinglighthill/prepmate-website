@@ -6,6 +6,7 @@ import SectionHeader from "../components/SectionHeader";
 import { IMG } from "../data";
 import { breadcrumbJsonLd, faqJsonLd, makeMetadata, webPageJsonLd } from "../seo";
 import EarningsCalculator from "./EarningsCalculator";
+import VideoLibrary from "./VideoLibrary";
 import {
   EXAMS,
   FAQS,
@@ -16,6 +17,8 @@ import {
   STEPS,
   TIPS,
   VIDEOS,
+  VIDEO_OVERVIEW,
+  VIDEO_PLAYLIST_URL,
 } from "./content";
 import styles from "./partner.module.css";
 
@@ -338,43 +341,19 @@ export default function PartnerPage() {
         </div>
       </div>
 
-      {/* Short videos */}
+      {/* Videos */}
       <div className="section">
         <div className="container">
           <SectionHeader
             tag="Videos"
             title="Watch how partners earn"
-            subtitle="Short videos on getting started and making your first sale."
+            subtitle="Start with the quick overview, then follow the step-by-step tutorials."
           />
-          <ul className={styles.videos}>
-            {VIDEOS.map((video) => (
-              <li key={video.title}>
-                <figure className={styles.video}>
-                  {video.src ? (
-                    <video
-                      className={styles.videoMedia}
-                      src={video.src}
-                      poster={video.poster}
-                      controls
-                      playsInline
-                      preload="none"
-                      aria-label={video.title}
-                    />
-                  ) : (
-                    <div className={`${styles.videoMedia} ${styles.videoPlaceholder}`}>
-                      <span className={styles.play} aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
-                        </svg>
-                      </span>
-                      <span className={styles.soon}>Video coming soon</span>
-                    </div>
-                  )}
-                  <figcaption>{video.title}</figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
+          <VideoLibrary
+            overview={VIDEO_OVERVIEW}
+            tutorials={VIDEOS}
+            playlistUrl={VIDEO_PLAYLIST_URL}
+          />
         </div>
       </div>
 

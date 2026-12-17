@@ -583,43 +583,154 @@ a.store:hover {
   text-align: center;
 }
 
-/* ----- Short videos (9:16) ----- */
-.videos {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-5);
-  margin-top: var(--space-12);
-  list-style: none;
-}
-
-.video {
+/* ----- Videos (YouTube, 16:9) ----- */
+.videoLibrary {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-4);
+  margin-top: var(--space-12);
 }
 
-.video figcaption {
-  font-weight: 600;
-  font-size: var(--text-sm);
-  color: var(--ink-strong);
-}
-
-.videoMedia {
+.player {
+  position: relative;
   width: 100%;
-  aspect-ratio: 9 / 16;
+  max-width: 960px;
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius-xl);
+  overflow: hidden;
   background: var(--surface-inverse);
+  scroll-margin-top: 96px;
+}
+
+.player iframe,
+.playerCover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.playerCover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  background: var(--surface-inverse);
+}
+
+.playerCover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
-.videoPlaceholder {
+.playerCover .play {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  background: var(--accent);
+  color: #fff;
+  transition: transform 0.15s ease;
+}
+
+.playerCover:hover .play {
+  transform: scale(1.08);
+}
+
+.playerTitle {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.playerTitle strong {
+  color: var(--ink-strong);
+}
+
+.tutorials {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+  list-style: none;
+}
+
+.tutorial {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  background: linear-gradient(160deg, #23255f 0%, var(--surface-inverse) 70%);
-  color: var(--ink-on-brand);
+  gap: var(--space-2);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.tutorialThumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-inverse);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color 0.15s ease;
+}
+
+.tutorialThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.tutorial:hover .tutorialThumb img {
+  transform: scale(1.04);
+}
+
+.tutorialActive .tutorialThumb {
+  outline-color: var(--accent);
+}
+
+.duration {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.tutorialTitle {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.tutorialNum {
+  color: var(--accent-text);
+}
+
+.playlistLink {
+  align-self: center;
+  margin-top: var(--space-4);
+  font-weight: 600;
+  color: var(--accent-text);
 }
 
 .play {
@@ -637,12 +748,6 @@ a.store:hover {
   width: 24px;
   height: 24px;
   margin-left: 3px;
-}
-
-.soon {
-  font-size: var(--text-xs);
-  font-weight: 600;
-  opacity: 0.8;
 }
 
 /* ----- FAQ (matches the shared SEO FAQ look) ----- */
@@ -766,7 +871,7 @@ a.store:hover {
 /* ----- Responsive ----- */
 @media (max-width: 960px) {
   .shots,
-  .videos {
+  .tutorials {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -791,24 +896,8 @@ a.store:hover {
   }
 }
 
-/* Phones: videos become a swipeable strip, like a short-video feed */
+/* Phones */
 @media (max-width: 560px) {
-  .videos {
-    display: flex;
-    gap: var(--space-4);
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .videos::-webkit-scrollbar {
-    display: none;
-  }
-  .videos li {
-    flex: 0 0 62%;
-    scroll-snap-align: center;
-  }
   .storeButtons {
     width: 100%;
   }

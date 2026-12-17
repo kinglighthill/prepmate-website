@@ -688,6 +688,13 @@
   opacity: 0.9;
 }
 
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
 .ctaNote {
   margin-top: var(--space-2);
   font-size: var(--text-sm);
@@ -779,7 +786,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .heroActions :global(.btn) {
+  .heroActions :global(.btn),
+  .ctaActions :global(.btn) {
+    width: 100%;
+  }
+
+  .ctaActions {
     width: 100%;
   }
 
