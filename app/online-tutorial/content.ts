@@ -6,7 +6,7 @@ export const GPT = {
   fullName: "Germane Primus Tutors",
   /** Class WhatsApp community: the page's main call to action. Payment
    *  details, class links and updates are shared there. */
-  whatsappGroupUrl: "https://chat.whatsapp.com/JaK77SdkxmGJhKhIdndlSq",
+  whatsappGroupUrl: "https://chat.whatsapp.com/JELWRjgOplh3cyjFMHQxG9",
   /** Sign-up page on Gettyversity (GPT's platform, with Prepmate's affiliate ID). */
   registerUrl: "https://www.gettyversity.com/signUp?institution=2&affiliateId=1274",
   /** GPT logo, cropped from GPT's 2025 flyer. */
